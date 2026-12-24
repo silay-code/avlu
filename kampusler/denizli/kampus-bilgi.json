@@ -1,0 +1,458 @@
+{
+  "note": "Bina adları ve tabanları OpenStreetMap'ten. Bölüm ve hizmet listeleri Avlu ekibince elle yazıldı; okulun resmî listesiyle (pau.edu.tr) henüz karşılaştırılmadı. Yanlış görürsen düzeltme bildir.",
+  "unitsVerified": false,
+  "checkedAt": null,
+  "buildings": {
+    "osm-w-520793608": {
+      "name": "Mühendislik Fakültesi",
+      "short": "Mühendislik",
+      "kind": "fakulte",
+      "units": [
+        "Bilgisayar Mühendisliği",
+        "Elektrik-Elektronik Mühendisliği",
+        "Endüstri Mühendisliği",
+        "Makine Mühendisliği",
+        "Kimya Mühendisliği",
+        "Çevre Mühendisliği",
+        "Tekstil Mühendisliği",
+        "Metalurji ve Malzeme Mühendisliği",
+        "Biyomedikal Mühendisliği",
+        "Gıda Mühendisliği",
+        "Yapay Zeka ve Veri Mühendisliği"
+      ],
+      "services": [
+        "Dekanlık",
+        "Derslikler ve amfiler",
+        "Bilgisayar laboratuvarları"
+      ]
+    },
+    "osm-w-520339120": {
+      "name": "İnşaat ve Jeoloji Mühendisliği Binası",
+      "short": "İnşaat–Jeoloji",
+      "kind": "fakulte",
+      "desc": "Mühendislik Fakültesi'nin iki bölümü bu ayrı binada.",
+      "units": [
+        "İnşaat Mühendisliği",
+        "Jeoloji Mühendisliği"
+      ],
+      "services": [
+        "Bölüm laboratuvarları"
+      ]
+    },
+    "osm-w-520793607": {
+      "name": "Fen-Edebiyat Fakültesi",
+      "short": "Fen-Edebiyat",
+      "kind": "fakulte",
+      "units": [
+        "Matematik",
+        "Fizik",
+        "Kimya",
+        "Biyoloji",
+        "İstatistik",
+        "Türk Dili ve Edebiyatı",
+        "Tarih",
+        "Coğrafya",
+        "Sosyoloji",
+        "Psikoloji",
+        "Felsefe",
+        "Arkeoloji",
+        "Sanat Tarihi",
+        "İngiliz Dili ve Edebiyatı",
+        "Alman Dili ve Edebiyatı"
+      ],
+      "services": [
+        "Dekanlık",
+        "Derslikler",
+        "Botanik serası (binanın yakınında)"
+      ]
+    },
+    "osm-w-520349551": {
+      "name": "Eğitim Fakültesi",
+      "short": "Eğitim",
+      "kind": "fakulte",
+      "units": [
+        "Sınıf Öğretmenliği",
+        "Okul Öncesi Öğretmenliği",
+        "İlköğretim Matematik Öğretmenliği",
+        "Fen Bilgisi Öğretmenliği",
+        "Türkçe Öğretmenliği",
+        "Sosyal Bilgiler Öğretmenliği",
+        "İngilizce Öğretmenliği",
+        "Almanca Öğretmenliği",
+        "Rehberlik ve Psikolojik Danışmanlık",
+        "Özel Eğitim Öğretmenliği",
+        "Bilgisayar ve Öğretim Teknolojileri Eğitimi",
+        "Müzik Öğretmenliği",
+        "Resim-İş Öğretmenliği"
+      ],
+      "services": [
+        "Dekanlık",
+        "Derslikler"
+      ]
+    },
+    "osm-w-520971422": {
+      "name": "İktisadi ve İdari Bilimler Fakültesi",
+      "short": "İİBF",
+      "kind": "fakulte",
+      "units": [
+        "İktisat",
+        "İşletme",
+        "Kamu Yönetimi",
+        "Maliye",
+        "Ekonometri",
+        "Uluslararası İlişkiler",
+        "Çalışma Ekonomisi ve Endüstri İlişkileri",
+        "Siyaset Bilimi"
+      ],
+      "services": [
+        "Dekanlık",
+        "Derslikler ve amfiler"
+      ]
+    },
+    "osm-w-520341270": {
+      "name": "Teknoloji Fakültesi",
+      "short": "Teknoloji",
+      "kind": "fakulte",
+      "units": [
+        "Mekatronik Mühendisliği",
+        "Otomotiv Mühendisliği"
+      ],
+      "services": [
+        "Dekanlık",
+        "Atölyeler"
+      ]
+    },
+    "osm-w-520973537": {
+      "name": "Tıp Fakültesi",
+      "short": "Tıp",
+      "kind": "fakulte",
+      "units": [
+        "Temel Tıp Bilimleri",
+        "Dahili Tıp Bilimleri",
+        "Cerrahi Tıp Bilimleri"
+      ],
+      "services": [
+        "Dekanlık",
+        "Amfiler",
+        "Adli Tıp Anabilim Dalı (yakındaki binada)"
+      ]
+    },
+    "osm-w-520978052": {
+      "name": "PAÜ Hastanesi",
+      "short": "Hastane",
+      "kind": "saglik",
+      "desc": "Pamukkale Üniversitesi Tıp Fakültesi Hastanesi. En yakın durak: Üniversite Hastanesi (Üniversite Caddesi).",
+      "services": [
+        "Acil Servis",
+        "Poliklinikler"
+      ]
+    },
+    "osm-w-366974493": {
+      "name": "Sağlık Bilimleri Fakültesi",
+      "short": "Sağlık Bil.",
+      "kind": "fakulte",
+      "units": [
+        "Hemşirelik",
+        "Beslenme ve Diyetetik",
+        "Ebelik",
+        "Sosyal Hizmet",
+        "Sağlık Yönetimi"
+      ],
+      "services": [
+        "Dekanlık",
+        "Derslikler"
+      ]
+    },
+    "osm-w-1497718860": {
+      "name": "İlahiyat Fakültesi",
+      "short": "İlahiyat",
+      "kind": "fakulte",
+      "units": [
+        "Temel İslam Bilimleri",
+        "Felsefe ve Din Bilimleri",
+        "İslam Tarihi ve Sanatları"
+      ],
+      "services": [
+        "Dekanlık",
+        "Derslikler"
+      ]
+    },
+    "osm-w-520339115": {
+      "name": "Yabancı Diller Yüksekokulu",
+      "short": "YDYO",
+      "kind": "fakulte",
+      "units": [
+        "Yabancı Diller Bölümü",
+        "Modern Diller Bölümü"
+      ],
+      "services": [
+        "İngilizce hazırlık sınıfları",
+        "Yabancı dil yeterlik sınavı"
+      ]
+    },
+    "osm-w-520339123": {
+      "name": "Sosyal Bilimler Enstitüsü",
+      "short": "SBE",
+      "kind": "fakulte",
+      "services": [
+        "Lisansüstü öğrenci işleri",
+        "Tez teslimi"
+      ]
+    },
+    "osm-w-520793592": {
+      "name": "Rektörlük",
+      "short": "Rektörlük",
+      "kind": "idari",
+      "services": [
+        "Rektörlük makamı",
+        "Merkezi idari birimler"
+      ]
+    },
+    "osm-w-520793598": {
+      "name": "Merkezi Yemekhane",
+      "short": "Yemekhane",
+      "kind": "yemek",
+      "services": [
+        "Öğle yemeği (tabldot)"
+      ]
+    },
+    "osm-w-520971408": {
+      "name": "Morfoloji Yemekhanesi",
+      "short": "Morfoloji Yem.",
+      "kind": "yemek",
+      "services": [
+        "Öğle yemeği",
+        "Tıp kampüsü tarafına yakın"
+      ]
+    },
+    "osm-w-520793597": {
+      "name": "Ay Kafe",
+      "short": "Ay Kafe",
+      "kind": "yemek",
+      "services": [
+        "Kafe"
+      ]
+    },
+    "osm-w-1055055638": {
+      "name": "Havuzbaşı Kafe",
+      "short": "Havuzbaşı",
+      "kind": "yemek",
+      "services": [
+        "Kafe",
+        "Açık oturma alanı"
+      ]
+    },
+    "osm-w-520971412": {
+      "name": "Kongre ve Kültür Merkezi",
+      "short": "Kongre Mrk.",
+      "kind": "kultur",
+      "services": [
+        "Konferans salonları",
+        "Mezuniyet ve tören programları"
+      ]
+    },
+    "osm-w-520349527": {
+      "name": "Hasan Kasapoğlu Kültür Merkezi",
+      "short": "Kültür Mrk.",
+      "kind": "kultur",
+      "units": [
+        "Müzik ve Sahne Sanatları Fakültesi"
+      ],
+      "services": [
+        "Denizli Devlet Tiyatrosu sahnesi"
+      ]
+    },
+    "osm-w-520788242": {
+      "name": "PAÜ Arena Spor Merkezi",
+      "short": "Arena",
+      "kind": "spor",
+      "services": [
+        "Kapalı spor salonu"
+      ]
+    },
+    "osm-w-305490822": {
+      "name": "Şehit Ömer Halisdemir Spor Merkezi",
+      "short": "Spor Mrk.",
+      "kind": "spor",
+      "services": [
+        "Fitness salonu"
+      ]
+    },
+    "osm-w-520339140": {
+      "name": "Çadır Spor Salonu",
+      "short": "Çadır Salon",
+      "kind": "spor",
+      "services": [
+        "Voleybol"
+      ]
+    },
+    "osm-w-520339146": {
+      "name": "Pamukkale Teknokent",
+      "short": "Teknokent",
+      "kind": "arastirma",
+      "services": [
+        "Teknoloji şirketleri",
+        "Staj ve proje ofisleri"
+      ]
+    },
+    "osm-w-520793595": {
+      "name": "İleri Teknoloji Araştırma ve Uygulama Merkezi",
+      "short": "İleri Araştırma",
+      "kind": "arastirma",
+      "desc": "OpenStreetMap'te 'İleri Araştırmalar Laboratuarı' olarak kayıtlı.",
+      "services": [
+        "Ortak araştırma laboratuvarları"
+      ]
+    },
+    "osm-w-520339116": {
+      "name": "Deprem Araştırma Merkezi",
+      "short": "Deprem Mrk.",
+      "kind": "arastirma"
+    },
+    "osm-w-520341242": {
+      "name": "Otomotiv Teknolojileri Araştırma Laboratuvarı",
+      "short": "Otomotiv Lab.",
+      "kind": "arastirma"
+    },
+    "osm-w-520793576": {
+      "name": "Deney Hayvanları Laboratuvarı",
+      "short": "Deney Hay. Lab.",
+      "kind": "arastirma"
+    },
+    "osm-w-520341228": {
+      "name": "Fizik Tedavi ve Rehabilitasyon Merkezi",
+      "short": "Fizik Tedavi",
+      "kind": "saglik"
+    },
+    "osm-w-520971415": {
+      "name": "Habib Kızıltaş Psikiyatri Hastanesi",
+      "short": "Psikiyatri",
+      "kind": "saglik"
+    },
+    "osm-w-520339124": {
+      "name": "PAÜ Konukevi",
+      "short": "Konukevi",
+      "kind": "konaklama"
+    },
+    "osm-w-520793580": {
+      "name": "Kampüs Güvenlik",
+      "short": "Güvenlik",
+      "kind": "idari",
+      "services": [
+        "Kayıp eşya",
+        "Acil durumda ilk başvuru"
+      ]
+    },
+    "osm-w-376260675": {
+      "name": "PAÜ Anaokulu",
+      "short": "Anaokulu",
+      "kind": "fakulte"
+    },
+    "osm-w-520341249": {
+      "name": "Isınma Soğutma Merkezi",
+      "short": "Isı Merkezi",
+      "kind": "teknik"
+    }
+  },
+  "noktalar": [
+    {
+      "id": "kapi-bati",
+      "tur": "kapi",
+      "name": "Batı kapısı",
+      "at": [
+        37.739596,
+        29.093078
+      ],
+      "kaynak": "osm",
+      "osm": "node/5895206940",
+      "desc": "Hüseyin Yılmaz Caddesi'nden giriş. Giriş ve çıkış için ayrı bariyerli kontrol noktası var."
+    },
+    {
+      "id": "kapi-kuzey",
+      "tur": "kapi",
+      "name": "Kuzey kapısı",
+      "at": [
+        37.742922,
+        29.102845
+      ],
+      "kaynak": "osm",
+      "osm": "node/3775817697",
+      "desc": "Üniversite Caddesi'nden giriş (Bursa Caddesi tarafı). Giriş ve çıkış için ayrı bariyerli kontrol noktası var."
+    },
+    {
+      "id": "kapi-hastane",
+      "tur": "kapi",
+      "name": "Hastane kapısı",
+      "at": [
+        37.742965,
+        29.106784
+      ],
+      "kaynak": "osm",
+      "osm": "node/3441063192",
+      "desc": "Üniversite Caddesi'nden, hastane tarafından giriş. Bariyerli kontrol noktası var."
+    },
+    {
+      "id": "kapi-otopark",
+      "tur": "kapi",
+      "name": "Hastaneler otopark girişi",
+      "at": [
+        37.742773,
+        29.105896
+      ],
+      "kaynak": "osm",
+      "osm": "node/5900382917",
+      "desc": "PAÜ Hastaneleri otoparkının girişi. Ücretli; nakit ödeme kabul ediliyor."
+    },
+    {
+      "id": "guvenlik",
+      "tur": "guvenlik",
+      "name": "Kampüs Güvenlik",
+      "at": [
+        37.742823,
+        29.105354
+      ],
+      "kaynak": "osm",
+      "osm": "way/520793580",
+      "bina": "osm-w-520793580",
+      "desc": "PAÜ Güvenlik birimi. Kayıp eşya ve acil durumlarda ilk başvuru yeri."
+    },
+    {
+      "id": "acil",
+      "tur": "acil",
+      "name": "Hastane acil servis girişi",
+      "at": [
+        37.740438,
+        29.106816
+      ],
+      "kaynak": "osm",
+      "osm": "node/14318258698",
+      "desc": "Pamukkale Üniversitesi Hastanesi acil servis girişi. Acil durumda 112'yi ara."
+    }
+  ],
+  "programlar": {
+    "Mimarlık ve Tasarım Fakültesi": [
+      "Mimarlık",
+      "Peyzaj Mimarlığı",
+      "Şehir ve Bölge Planlama",
+      "Tekstil ve Moda Tasarımı",
+      "Endüstriyel Tasarım",
+      "İç Mimarlık"
+    ],
+    "Denizli Sosyal Bilimler Meslek Yüksekokulu": [
+      "Dış Ticaret",
+      "Otel Lokanta ve İkram Hizmetleri",
+      "Seyahat-Turizm ve Eğlence Hizmetleri"
+    ],
+    "Denizli Sağlık Hizmetleri Meslek Yüksekokulu": [
+      "Anestezi",
+      "Diyaliz",
+      "İlk ve Acil Yardım",
+      "Tıbbi Dokümantasyon ve Sekreterlik",
+      "Tıbbi Görüntüleme Teknikleri",
+      "Tıbbi Laboratuvar Teknikleri",
+      "Fizyoterapi",
+      "Çocuk Gelişimi",
+      "Yaşlı Bakımı"
+    ]
+  }
+}

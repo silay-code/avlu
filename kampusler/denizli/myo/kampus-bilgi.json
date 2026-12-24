@@ -1,0 +1,105 @@
+{
+  "note": "Denizli Teknik Bilimler Meslek Yüksekokulu binalarının tabanları OpenStreetMap'ten. OpenStreetMap'te bina adı kayıtlı olmadığı için binalar Avlu ekibince kuzeyden güneye 1'den 12'ye numaralandı; bu numaralar okulun resmî blok adları değildir. Yerinde olmadığı bildirilen 6, 7, 10, 11 ve 12 numaralı binalar listeden çıkarıldı; arka plan haritasında hâlâ gri olarak görünebilirler. Doğru adları biliyorsan bize bildir. Yerleşke okulun sitesindeki adrese göre (Kınıklı Mh. Fakülte Caddesi No: 38) Denizli Teknik Bilimler MYO'dur; programlar okulun sitesinden (Aralık 2026). Yerleşkenin çevresi çitle çevrilidir; girişler iki kapıdan.",
+  "unitsVerified": false,
+  "checkedAt": "2026-12-14",
+  "buildings": {
+    "osm-w-519110626": {
+      "name": "Meslek Yüksekokulu Bina 1",
+      "short": "Bina 1",
+      "kind": "fakulte"
+    },
+    "osm-w-519110625": {
+      "name": "Meslek Yüksekokulu Bina 2",
+      "short": "Bina 2",
+      "kind": "fakulte"
+    },
+    "osm-w-519110628": {
+      "name": "Meslek Yüksekokulu Bina 3",
+      "short": "Bina 3",
+      "kind": "fakulte"
+    },
+    "osm-w-519110627": {
+      "name": "Meslek Yüksekokulu Bina 4",
+      "short": "Bina 4",
+      "kind": "fakulte"
+    },
+    "osm-w-519110624": {
+      "name": "Meslek Yüksekokulu Bina 5",
+      "short": "Bina 5",
+      "kind": "fakulte"
+    },
+    "osm-w-519110618": {
+      "name": "Meslek Yüksekokulu Bina 8",
+      "short": "Bina 8",
+      "kind": "fakulte"
+    },
+    "osm-w-519110629": {
+      "name": "Meslek Yüksekokulu Bina 9",
+      "short": "Bina 9",
+      "kind": "fakulte"
+    }
+  },
+  "noktalar": [
+    {
+      "id": "myo-kapi-fakulte",
+      "tur": "kapi",
+      "name": "Fakülte Caddesi kapısı",
+      "at": [
+        37.749182,
+        29.090913
+      ],
+      "kaynak": "info",
+      "desc": "Kuzeybatı köşesindeki giriş, Fakülte Caddesi'nden. Hemen yanında güvenlik noktası var."
+    },
+    {
+      "id": "myo-guvenlik-fakulte",
+      "tur": "guvenlik",
+      "name": "Güvenlik (Fakülte Caddesi kapısı)",
+      "at": [
+        37.749081,
+        29.090854
+      ],
+      "kaynak": "info",
+      "desc": "Fakülte Caddesi kapısının içindeki güvenlik noktası."
+    },
+    {
+      "id": "myo-kapi-6022",
+      "tur": "kapi",
+      "name": "6022 Sokak kapısı",
+      "at": [
+        37.748391,
+        29.092505
+      ],
+      "kaynak": "info",
+      "desc": "Güneydoğu köşesindeki giriş, 6022 Sokak'tan (Doğan Demircioğlu Caddesi tarafı). Hemen yanında güvenlik noktası var."
+    },
+    {
+      "id": "myo-guvenlik-6022",
+      "tur": "guvenlik",
+      "name": "Güvenlik (6022 Sokak kapısı)",
+      "at": [
+        37.748419,
+        29.092376
+      ],
+      "kaynak": "info",
+      "desc": "6022 Sokak kapısının içindeki güvenlik noktası."
+    }
+  ],
+  "programlar": {
+    "Denizli Teknik Bilimler Meslek Yüksekokulu": [
+      "Bilgisayar Programcılığı",
+      "Elektrik",
+      "Elektronik Teknolojisi",
+      "Biyomedikal Cihaz Teknolojisi",
+      "Makine",
+      "Otomotiv Teknolojisi",
+      "Kimya Teknolojisi",
+      "Tekstil Teknolojisi",
+      "Giyim Üretim Teknolojisi",
+      "Moda Tasarımı",
+      "Grafik Tasarımı",
+      "İç Mekan Tasarımı",
+      "Geleneksel El Sanatları"
+    ]
+  }
+}

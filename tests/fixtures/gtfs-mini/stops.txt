@@ -1,0 +1,7 @@
+stop_id,stop_name,stop_lat,stop_lon,location_type
+A,Kampüs Kapısı,0.5000,0.5000,0
+B,Çarşı,0.5050,0.5000,0
+C,İskele,0.5100,0.5000,
+D,Uzak Şehir,1.5000,1.5000,0
+F,Karşı Kıyı,0.5100,0.5300,0
+ST,İstasyon binası,0.5000,0.5001,1

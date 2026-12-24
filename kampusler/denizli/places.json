@@ -1,0 +1,8191 @@
+[
+ {
+  "id": "osm-node-3708710230",
+  "name": "Halkbank",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.742331,
+   29.105621
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720253,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3709724566",
+  "name": "Cleon Adore Cafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.742786,
+   29.096056
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720253,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3709724567",
+  "name": "Ziraat Bankası",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.743048,
+   29.096866
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720253,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3709730362",
+  "name": "Pamukkale Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.743255,
+   29.107226
+  ],
+  "address": "10/A",
+  "hours": null,
+  "hoursText": "Mo-Fr 8:30-18:30",
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1674864000000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3709776767",
+  "name": "Kahve Diyarı",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.749412,
+   29.090948
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444003200000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3709776770",
+  "name": "Arif Usta Pide Izgara Salonu",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.750392,
+   29.092579
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1674000000000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3709776772",
+  "name": "Gün Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.747164,
+   29.088159
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678924800000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3709776779",
+  "name": "Etiler Mangal Restoran",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.746203,
+   29.087331
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3709776780",
+  "name": "Özsüt",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746995,
+   29.087101
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3709776783",
+  "name": "A&D Özkaymak Dondurma",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.749283,
+   29.08653
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1440288000000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3709776792",
+  "name": "Çamlık Hayat Kahvesi -Beltaş",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.740597,
+   29.088959
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1747872000000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3711051566",
+  "name": "Kahve Sokağı",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.74719,
+   29.087042
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3711051573",
+  "name": "MySoho Lounge Brasserie",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.746506,
+   29.088
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680307200000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3711064862",
+  "name": "Piramit Dondurma",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.747915,
+   29.086304
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3711064876",
+  "name": "Vitamin Kokoreç",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.751499,
+   29.105375
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1440288000000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3711117887",
+  "name": "Gülcenbay Accell Bisiklet",
+  "cat": "ihtiyac",
+  "kind": "tamir",
+  "at": [
+   37.752202,
+   29.091244
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3711117888",
+  "name": "Nasip 2 Bisiklet",
+  "cat": "ihtiyac",
+  "kind": "tamir",
+  "at": [
+   37.757155,
+   29.09199
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1440288000000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3711117889",
+  "name": "Yaşam Bisiklet",
+  "cat": "ihtiyac",
+  "kind": "tamir",
+  "at": [
+   37.763968,
+   29.091299
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1440288000000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3714127303",
+  "name": "PAÜ Morfoloji Yemekhanesi",
+  "cat": "kampus",
+  "kind": "kafe",
+  "at": [
+   37.739493,
+   29.106719
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1727308800000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3721884422",
+  "name": "Down Cafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.747057,
+   29.102732
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682726400000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3721884423",
+  "name": "Vakıfbank",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.744322,
+   29.109167
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3721884424",
+  "name": "Alo24 Restorant Denizli",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743738,
+   29.11042
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682640000000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3747275470",
+  "name": "Elit Fotokopi",
+  "cat": "ihtiyac",
+  "kind": "kirtasiye",
+  "at": [
+   37.749801,
+   29.091226
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1442448000000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3761759547",
+  "name": "Nergis Balık",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.751752,
+   29.085791
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3761759548",
+  "name": "Akbank",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.75468,
+   29.090569
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675123200000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3761759549",
+  "name": "Ziraat Bankası",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.755415,
+   29.090748
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": "Mo-Fr 09:00-12:30,13:30-17:00; Sa-Su off; PH off; PH eve 09:00-12:30",
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1746921600000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3761759550",
+  "name": "Garanti Bankası",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.754847,
+   29.092596
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680825600000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3761759552",
+  "name": "Sürat Kargo Çamlık",
+  "cat": "ihtiyac",
+  "kind": "kargo",
+  "at": [
+   37.756078,
+   29.094025
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3762532676",
+  "name": "Cafe Pi Çamlık",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.756925,
+   29.084253
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1443398400000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3762557967",
+  "name": "Çamlık Çorbacısı",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.744627,
+   29.087783
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902283",
+  "name": "Şükün Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.749959,
+   29.099086
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902284",
+  "name": "Tuğra Dürüm",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.749301,
+   29.098752
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680825600000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902295",
+  "name": "MM Migros",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.749001,
+   29.098525
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680393600000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902297",
+  "name": "BİM",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.749788,
+   29.09757
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1742083200000,
+  "createdAt": 1792091720254,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902298",
+  "name": "BİM",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.748952,
+   29.099236
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1742083200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902303",
+  "name": "CarrefourSA Express",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.751615,
+   29.094297
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1443657600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902312",
+  "name": "BİM",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.751843,
+   29.090961
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1742083200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902313",
+  "name": "Sicacik",
+  "cat": "yemek",
+  "kind": "firin",
+  "at": [
+   37.751361,
+   29.088253
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1654214400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902314",
+  "name": "Ceylan Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.75017,
+   29.088781
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902315",
+  "name": "Şirin Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.750254,
+   29.089163
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902316",
+  "name": "Pekdemir Kınıklı",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.749973,
+   29.087854
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1443657600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3767902318",
+  "name": "Türkiye İş Bankası",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.746779,
+   29.087314
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3772659939",
+  "name": "Limon Fast Food",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.744509,
+   29.095736
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1443916800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3772659940",
+  "name": "Machka",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.744574,
+   29.09586
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1443916800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773292867",
+  "name": "Eren Kokoreç",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.749921,
+   29.09179
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773311991",
+  "name": "Çıtır Kuruyemiş",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.751823,
+   29.091661
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773311994",
+  "name": "The Piano Cafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.748712,
+   29.093062
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676246400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773318787",
+  "name": "Migros",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.754911,
+   29.093148
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1735948800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773318788",
+  "name": "Burbella",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.754911,
+   29.09303
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680825600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773409915",
+  "name": "Pekdemir Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.759376,
+   29.09942
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680393600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773413530",
+  "name": "Ekmek Teknesi Unlu Mamülleri",
+  "cat": "yemek",
+  "kind": "firin",
+  "at": [
+   37.760129,
+   29.100097
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444003200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773413531",
+  "name": "İncilipınar Mesire Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.760253,
+   29.100251
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773416331",
+  "name": "Çelik Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.758818,
+   29.10075
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773416332",
+  "name": "Armağan Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.758423,
+   29.101421
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773456714",
+  "name": "Samet Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.756584,
+   29.100883
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444003200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773632156",
+  "name": "Kukuroğlu Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.761193,
+   29.099782
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444003200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773651957",
+  "name": "Kale Pide",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.761397,
+   29.099528
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680393600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773667719",
+  "name": "Burcu Pide",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.750291,
+   29.097434
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680393600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773669558",
+  "name": "Cezayir İskender",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.762479,
+   29.099253
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444003200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773669569",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.765044,
+   29.099059
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1602806400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773669570",
+  "name": "Efe Büfe Tekel Bayi",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.76454,
+   29.099001
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444003200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3773669571",
+  "name": "Türkiye İş Bankası",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.764608,
+   29.099926
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1633564800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3774516674",
+  "name": "Eczane",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.738817,
+   29.113797
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775293755",
+  "name": "Çamlık Dürüm",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.74435,
+   29.092429
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444089600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775294660",
+  "name": "Papyon Cafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.742598,
+   29.094636
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444089600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775294661",
+  "name": "Pizza Tomato",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.742263,
+   29.095522
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444089600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775294663",
+  "name": "Bayır Büfe",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.742007,
+   29.094977
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444089600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775295194",
+  "name": "Wafflecı Akın",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743031,
+   29.095642
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444089600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775730490",
+  "name": "PTT Kınıklı Şubesi",
+  "cat": "ihtiyac",
+  "kind": "kargo",
+  "at": [
+   37.748683,
+   29.098933
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1742083200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775730491",
+  "name": "Bardakçıoğlu Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.748293,
+   29.100121
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680825600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775738962",
+  "name": "Muhtar'ın Yeri",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.749669,
+   29.099128
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444089600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775753057",
+  "name": "Eyice Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.751344,
+   29.096031
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1681344000000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775777452",
+  "name": "Çamlık tır Kokoreç",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.747667,
+   29.107162
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775777453",
+  "name": "Yapı Kredi",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.747272,
+   29.107492
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   []
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775777454",
+  "name": "BİM",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.747169,
+   29.107532
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1742083200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775803407",
+  "name": "Garanti Bankası",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.743512,
+   29.105053
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   []
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3775803408",
+  "name": "File Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.743022,
+   29.109913
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1785369600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3779338325",
+  "name": "Şerife Bacı Börek",
+  "cat": "yemek",
+  "kind": "firin",
+  "at": [
+   37.75394,
+   29.105085
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444348800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787556553",
+  "name": "Gül Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.751659,
+   29.087883
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444867200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787556556",
+  "name": "Cadde Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.751873,
+   29.089063
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787557864",
+  "name": "PTT Çamlık",
+  "cat": "ihtiyac",
+  "kind": "kargo",
+  "at": [
+   37.753962,
+   29.086361
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1742083200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787585886",
+  "name": "Kurtuluş Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.755396,
+   29.087973
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444867200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787600912",
+  "name": "Pekdemir Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.75638,
+   29.089982
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444867200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787600913",
+  "name": "Yükseller Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.758689,
+   29.086174
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444867200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787612683",
+  "name": "Özge Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.759615,
+   29.083746
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787612684",
+  "name": "Alpler Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.759609,
+   29.084322
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787612688",
+  "name": "Elvan Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.75903,
+   29.083672
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787612689",
+  "name": "Çilek Izgara Tost Salonu",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.75979,
+   29.084091
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444867200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787612693",
+  "name": "Yayla Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.757187,
+   29.086122
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444867200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787613690",
+  "name": "Atılgan Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.757652,
+   29.088087
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444867200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787622377",
+  "name": "Point Cafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.754186,
+   29.090476
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673654400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787622378",
+  "name": "Kahve Dünyası",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.75403,
+   29.090756
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673654400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787622380",
+  "name": "Bizim Ev Mantı",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.754436,
+   29.089907
+  ],
+  "address": "İncilipınar Caddesi No: 98",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1710979200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3787622381",
+  "name": "Migros",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.753555,
+   29.089885
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1735948800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3788945264",
+  "name": "Garanti ATM",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.757552,
+   29.093426
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3788945265",
+  "name": "Merve Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.755966,
+   29.094075
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444953600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3789033496",
+  "name": "Görkem Büfe",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.75608,
+   29.095782
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1444953600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3789050916",
+  "name": "McDonald's",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.753255,
+   29.088974
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673654400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3789050917",
+  "name": "Burger King",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.753379,
+   29.088963
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673654400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3789050918",
+  "name": "Arby's",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.753525,
+   29.088732
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1568851200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3789050919",
+  "name": "Domino's",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.747159,
+   29.086632
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791230378",
+  "name": "Yüksektepe Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.761684,
+   29.090498
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445126400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791230380",
+  "name": "Koca Usta Etli Ekmek & Fırın Kebabı",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.760211,
+   29.091889
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445126400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791230381",
+  "name": "Kazım's Ocakbaşı",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.76034,
+   29.091784
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445126400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791230382",
+  "name": "Osmanlı Nargile Kafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.760527,
+   29.091571
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445126400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791230383",
+  "name": "Komagene Çiğköfte İncilipınar",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.759607,
+   29.092423
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445126400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791238457",
+  "name": "Beyoğlu Simit Sarayı",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.759913,
+   29.092667
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445126400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791238465",
+  "name": "Adanalı Dürümcüm",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.761963,
+   29.09021
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445126400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791238466",
+  "name": "PTT Kıbrıs Şehitleri Caddesi",
+  "cat": "ihtiyac",
+  "kind": "kargo",
+  "at": [
+   37.761514,
+   29.0911
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1742083200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791238469",
+  "name": "Çetin Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.763066,
+   29.090116
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791238475",
+  "name": "Evren Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.762538,
+   29.089555
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791238477",
+  "name": "Memişoğlu Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.759026,
+   29.085529
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445126400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791238478",
+  "name": "Ulus Pide",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.75895,
+   29.08572
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445126400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791691540",
+  "name": "Kardeşler Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.763915,
+   29.088443
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445126400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3791797917",
+  "name": "Pizzaly",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.760728,
+   29.091402
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445126400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3794135942",
+  "name": "Battalbey Çiğköfte",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.763399,
+   29.089964
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445299200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3794135943",
+  "name": "Çaputçu Unlu Mamüller",
+  "cat": "yemek",
+  "kind": "firin",
+  "at": [
+   37.764896,
+   29.091725
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445299200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3794135944",
+  "name": "Aksu Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.764874,
+   29.092218
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1445299200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3794156626",
+  "name": "Hürriyet Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.765607,
+   29.097435
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682294400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3794156627",
+  "name": "Yaren Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.765413,
+   29.098321
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680393600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3797024389",
+  "name": "Yaprak Kırtasiye",
+  "cat": "ihtiyac",
+  "kind": "kirtasiye",
+  "at": [
+   37.743935,
+   29.104589
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676505600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3797024390",
+  "name": "Nokta Kırtasiye",
+  "cat": "ihtiyac",
+  "kind": "kirtasiye",
+  "at": [
+   37.744559,
+   29.104052
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676505600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3797024391",
+  "name": "Gökçe Kitabevi & Kırtasiye",
+  "cat": "ihtiyac",
+  "kind": "kirtasiye",
+  "at": [
+   37.744469,
+   29.104121
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676505600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3809835949",
+  "name": "Özdemir Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.731607,
+   29.132034
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-3809839158",
+  "name": "Gönül Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.731633,
+   29.132165
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-4055486775",
+  "name": "Ziraat Bankası",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.739283,
+   29.102323
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-4375668817",
+  "name": "Popeyes",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.753563,
+   29.088826
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673654400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-4375668818",
+  "name": "Sbarro",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.753523,
+   29.089
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673654400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-4375668819",
+  "name": "HD İskender Döner",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.753321,
+   29.089159
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1516752000000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-4375668863",
+  "name": "Gökçe Eczanesi",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.753989,
+   29.089497
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560038400000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-4375683441",
+  "name": "Demokrasi Çay Bahçesi",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.755192,
+   29.091351
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1472515200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-4441290336",
+  "name": "Caribou Coffee",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.744197,
+   29.087859
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-4441290353",
+  "name": "Şahin Bisiklet",
+  "cat": "ihtiyac",
+  "kind": "tamir",
+  "at": [
+   37.761101,
+   29.105164
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1476057600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-4780144614",
+  "name": "Bike Store",
+  "cat": "ihtiyac",
+  "kind": "tamir",
+  "at": [
+   37.752378,
+   29.09163
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675123200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-4782087940",
+  "name": "Bizz Cafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.742826,
+   29.109455
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1785369600000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936734",
+  "name": "Tamirhane",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743688,
+   29.096938
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936739",
+  "name": "Ankara Dönercisi",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.74391,
+   29.096625
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936744",
+  "name": "İsos Döner",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743987,
+   29.096477
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936749",
+  "name": "İzmir Sandviç",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.744064,
+   29.096352
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936750",
+  "name": "Özlem Tekel",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.744086,
+   29.096328
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936761",
+  "name": "Wish Döner",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.744258,
+   29.09562
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720256,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936762",
+  "name": "Kampüs Büfe",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.74429,
+   29.095577
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936767",
+  "name": "Tefenlili",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.74351,
+   29.096806
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936768",
+  "name": "İş Bankası",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.743587,
+   29.096891
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936778",
+  "name": "Kızgın Döner",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743575,
+   29.096597
+  ],
+  "address": "6059 Sokak No: N:4",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1747872000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936783",
+  "name": "Nereye Döner",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743646,
+   29.096448
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1747872000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936993",
+  "name": "Balcı Büfe",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.743331,
+   29.096556
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938936998",
+  "name": "Reserve Social",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.74319,
+   29.096454
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1674864000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937018",
+  "name": "Kahve Dumanı",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.74263,
+   29.095878
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937023",
+  "name": "Lemar",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.742501,
+   29.095678
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937036",
+  "name": "Saloon",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.742174,
+   29.095359
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937075",
+  "name": "Kafka Kitap & Kafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.744018,
+   29.096001
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937084",
+  "name": "Hadi Gari Pide Salonu",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.74385,
+   29.095917
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1746144000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937089",
+  "name": "Zater Döner",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743628,
+   29.095833
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1747872000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937099",
+  "name": "Sezi",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743303,
+   29.095984
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937113",
+  "name": "Monte",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.74346,
+   29.096032
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937134",
+  "name": "Hatay Antakya Dönercisi",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743163,
+   29.096132
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937135",
+  "name": "Öküzefendi Burger House",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743034,
+   29.095941
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937160",
+  "name": "10. Köy Türkü Evi",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743419,
+   29.095236
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937161",
+  "name": "VIP Cafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743362,
+   29.095325
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937165",
+  "name": "Yakamoz",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.742743,
+   29.095716
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937220",
+  "name": "Adaness",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.744009,
+   29.095495
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-5938937227",
+  "name": "Duetto",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743813,
+   29.095393
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1538179200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-6159233702",
+  "name": "A101",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.749575,
+   29.10437
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1741651200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-6164919483",
+  "name": "Starbucks",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.75335,
+   29.086942
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1568851200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-6164952269",
+  "name": "Bamboo",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743273,
+   29.095447
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1545868800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-6164952271",
+  "name": "Columbia Cafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743155,
+   29.095698
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1747872000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-6383664251",
+  "name": "Carrefour",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.735266,
+   29.119006
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1650931200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-6558290985",
+  "name": "şaşkın bakkal",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.763938,
+   29.092603
+  ],
+  "address": "1171 Sokak",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560902400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-6558291085",
+  "name": "Yükseller Süpermarket",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.76467,
+   29.092493
+  ],
+  "address": "1196 Sokak",
+  "hours": [
+   [
+    [
+     480,
+     1320
+    ]
+   ],
+   [
+    [
+     480,
+     1320
+    ]
+   ],
+   [
+    [
+     480,
+     1320
+    ]
+   ],
+   [
+    [
+     480,
+     1320
+    ]
+   ],
+   [
+    [
+     480,
+     1320
+    ]
+   ],
+   [
+    [
+     480,
+     1320
+    ]
+   ],
+   [
+    [
+     480,
+     1320
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1560902400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-6558291185",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.7616,
+   29.090992
+  ],
+  "address": "Kıbrıs Şehitleri Caddesi",
+  "hours": [
+   [
+    [
+     510,
+     1260
+    ]
+   ],
+   [
+    [
+     510,
+     1260
+    ]
+   ],
+   [],
+   [],
+   [],
+   [],
+   [
+    [
+     510,
+     1260
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1634083200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-6976471286",
+  "name": "Minta",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.745659,
+   29.094977
+  ],
+  "address": "Mevlana Caddesi No: 14",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [
+   "Kablosuz internet"
+  ],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678060800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-7592904522",
+  "name": "Boston Drink & Dessert",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746107,
+   29.095309
+  ],
+  "address": "6081 Sokak No: 4A/1",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [
+   "Kablosuz internet"
+  ],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1698278400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-8551599417",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.763906,
+   29.090168
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1634083200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-8917434712",
+  "name": "Dos'c Coffee Patisserie",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.747855,
+   29.116729
+  ],
+  "address": "fevzi çakmak caddesi No: 10/A",
+  "hours": [
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ],
+   [
+    [
+     540,
+     1260
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1695340800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-9680506311",
+  "name": "Beltaş Demokrasi Kafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.75553,
+   29.09115
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1650412800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-9680590308",
+  "name": "Beltaş İncilipınar Kafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.759053,
+   29.098391
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680393600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-9963963699",
+  "name": "The Parsons Coffee",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746312,
+   29.090442
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1660867200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10143399317",
+  "name": "Ciğerci Bahattin",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743563,
+   29.110446
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682640000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10215306717",
+  "name": "Midas Pub",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746075,
+   29.09389
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1761523200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10225945317",
+  "name": "% Arabica",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.755212,
+   29.093079
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10250662409",
+  "name": "Reis balik restoran",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746064,
+   29.099084
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1679184000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10542448544",
+  "name": "Tölye",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.744874,
+   29.11308
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1679184000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10550790716",
+  "name": "Starbucks",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743733,
+   29.104766
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [],
+   [
+    [
+     540,
+     1440
+    ]
+   ],
+   [
+    [
+     540,
+     1440
+    ]
+   ],
+   [
+    [
+     540,
+     1440
+    ]
+   ],
+   [
+    [
+     540,
+     1440
+    ]
+   ],
+   [
+    [
+     540,
+     1440
+    ]
+   ],
+   []
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [
+   "Kablosuz internet"
+  ],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1756252800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10550790717",
+  "name": "Halkbank",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.743561,
+   29.104967
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   [
+    [
+     540,
+     1020
+    ]
+   ],
+   []
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10551333531",
+  "name": "Dr. Tom’s burger house",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.742937,
+   29.109409
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1785369600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10551680648",
+  "name": "Atalay",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.74391,
+   29.111418
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673740800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10551680649",
+  "name": "Aliverin Gari - 2",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.743687,
+   29.110859
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ],
+   [
+    [
+     0,
+     1440
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682640000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10554279028",
+  "name": "Ata ekmek",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.733854,
+   29.122225
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673654400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10554279029",
+  "name": "Alaçati Garden Gold",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.733554,
+   29.122733
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673740800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10554315681",
+  "name": "Kampus",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.743433,
+   29.105283
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673654400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10554315687",
+  "name": "Pellini",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.752257,
+   29.091629
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1738281600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10554315688",
+  "name": "Papağanlı Burger",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.752914,
+   29.091859
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673654400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10554339341",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.736297,
+   29.119429
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673654400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10554573279",
+  "name": "A 101",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.747039,
+   29.107646
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675468800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10555253661",
+  "name": "Umul",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.747697,
+   29.104055
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680825600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10556653118",
+  "name": "10 line",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.745463,
+   29.110568
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1679184000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10557065368",
+  "name": "Pellini",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743081,
+   29.109326
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [
+   "Kablosuz internet"
+  ],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1785369600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10557065370",
+  "name": "Roico",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746078,
+   29.094871
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": "10:00-02:00",
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680307200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10557065371",
+  "name": "Moxxa",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745907,
+   29.094718
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1679097600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10557116070",
+  "name": "Mesken",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.745231,
+   29.109922
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1679184000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10565800873",
+  "name": "Burger King",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.746493,
+   29.092863
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1761523200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10565805247",
+  "name": "Lokum Steak House",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.754844,
+   29.092714
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1712793600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10568199633",
+  "name": "Fahham",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.745234,
+   29.09546
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1681862400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10568606122",
+  "name": "Opiac",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745423,
+   29.096984
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1674086400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10568606123",
+  "name": "Miss",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.745355,
+   29.110315
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10568606124",
+  "name": "Çamlıoğlu",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.745809,
+   29.111968
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1674086400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10570828382",
+  "name": "Etçi Kısmet",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.744521,
+   29.109035
+  ],
+  "address": "Süleyman Demirel Caddesi No: 50/A",
+  "hours": null,
+  "hoursText": "08:00-00:00",
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1755216000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10570828383",
+  "name": "Ziyafet",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.744423,
+   29.109071
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682294400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10570828384",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.744217,
+   29.1092
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682294400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10570828385",
+  "name": "CEVO Ocakbaşı",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743195,
+   29.109819
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1785369600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10573148169",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.750637,
+   29.096907
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680393600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10573178175",
+  "name": "Kervan",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.747477,
+   29.103206
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680825600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10574313303",
+  "name": "Eczane Üniversite",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.742982,
+   29.108943
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1674345600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10574340289",
+  "name": "Elmallı Pide",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746354,
+   29.098835
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680393600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10584050471",
+  "name": "Bim",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.746505,
+   29.115481
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680739200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10584050472",
+  "name": "A 101",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.746327,
+   29.115825
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680739200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10584050473",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.746489,
+   29.11573
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680739200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10584065471",
+  "name": "Yayın",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.745383,
+   29.113462
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680739200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10584065472",
+  "name": "Pink burger",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.745378,
+   29.1134
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10588927431",
+  "name": "Selda Merkat",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.753681,
+   29.100422
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1674864000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10588927433",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.751722,
+   29.100156
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680825600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10588944625",
+  "name": "Gözde",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.743295,
+   29.106899
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1674864000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10588944627",
+  "name": "Demiroğlu",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.743217,
+   29.107444
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682640000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10588944628",
+  "name": "Saygın",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.743227,
+   29.107368
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682640000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10589091319",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.74631,
+   29.09413
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680652800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10589091320",
+  "name": "101 Plus",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746294,
+   29.094203
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680652800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10594550092",
+  "name": "A 101",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.740611,
+   29.115739
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675036800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10606162318",
+  "name": "Hamdi usta",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746167,
+   29.108144
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675468800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10606288562",
+  "name": "Çamlıca",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.748319,
+   29.107917
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682208000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10606769309",
+  "name": "Tirbuşon shop",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.74571,
+   29.10601
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675468800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10612202770",
+  "name": "A101",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.752962,
+   29.101144
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675641600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10612280486",
+  "name": "Köfteci Yusuf",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.749276,
+   29.106425
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1741824000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10612280487",
+  "name": "Burger King",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.749232,
+   29.106451
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1741824000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10614421059",
+  "name": "Eczane İnanöz",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.743242,
+   29.107765
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682640000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10614421061",
+  "name": "Kızıltaş",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.74323,
+   29.1073
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10614421062",
+  "name": "Candan",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.74328,
+   29.107127
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10614432922",
+  "name": "Eczane Soylu",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.742964,
+   29.108722
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10614456671",
+  "name": "Merve Yamuç",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.743415,
+   29.105723
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10614988553",
+  "name": "Tantuni Kumpir",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743737,
+   29.105565
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10614988554",
+  "name": "Cajun Corner",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743796,
+   29.105476
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10615207048",
+  "name": "Nida Copy",
+  "cat": "ihtiyac",
+  "kind": "kirtasiye",
+  "at": [
+   37.745801,
+   29.103231
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10615207051",
+  "name": "Evim",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.748025,
+   29.100468
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10615207052",
+  "name": "Azizoğlu Fırın & Cafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.747905,
+   29.099935
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10615207053",
+  "name": "Neslihan",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.748387,
+   29.09987
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10615422370",
+  "name": "Cool drink tekel",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.750389,
+   29.102086
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10615422371",
+  "name": "Sandviç time",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.749477,
+   29.103577
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10615551802",
+  "name": "Hatay Antakya Dönercisi",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.748897,
+   29.106163
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675728000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10621335339",
+  "name": "Roof Cafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743445,
+   29.105732
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1675814400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648800881",
+  "name": "Eva",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.750298,
+   29.109998
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648800885",
+  "name": "Nirvana",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.75063,
+   29.109813
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648803664",
+  "name": "A•1",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.749606,
+   29.10895
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648805379",
+  "name": "Olivia cafe",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.748437,
+   29.112354
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648805380",
+  "name": "Öykü cafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.748804,
+   29.111706
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648817335",
+  "name": "Nentor",
+  "cat": "kampus",
+  "kind": "fastfood",
+  "at": [
+   37.740398,
+   29.108068
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1738281600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648817336",
+  "name": "Alfa",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.745542,
+   29.113091
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682812800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648837777",
+  "name": "İnci tekel",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.746702,
+   29.113138
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648837778",
+  "name": "Ömer aybak",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.746957,
+   29.113309
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648845928",
+  "name": "Bon Jardin",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.748903,
+   29.111584
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648845930",
+  "name": "Rize cafe",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.749009,
+   29.111474
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648845931",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.748899,
+   29.111281
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10648867444",
+  "name": "A101",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.750475,
+   29.109652
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10649004860",
+  "name": "Öner",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.750549,
+   29.105179
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10649013584",
+  "name": "BarduckAltı",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.749726,
+   29.107823
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10649415059",
+  "name": "Kaburga usta",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.751088,
+   29.091883
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10649415060",
+  "name": "Lifano",
+  "cat": "yemek",
+  "kind": "firin",
+  "at": [
+   37.75053,
+   29.092477
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1757289600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10649415061",
+  "name": "Mayland",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.750117,
+   29.091748
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10649415062",
+  "name": "Mercan",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.749781,
+   29.091471
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10649430061",
+  "name": "Urfalı dürümcü",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.749288,
+   29.092933
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10649430062",
+  "name": "Acıktım kokoreç",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.749177,
+   29.09293
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10649448694",
+  "name": "Analog",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745862,
+   29.093334
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10649448695",
+  "name": "Çorba’da Çorba",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745416,
+   29.09336
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676073600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10651321499",
+  "name": "Berlin döner",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.744186,
+   29.106132
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676160000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10651374514",
+  "name": "Maydonoz Döner",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.74491,
+   29.095959
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676160000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10655604800",
+  "name": "Kampüs Döner",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.746675,
+   29.096971
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678060800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10655604801",
+  "name": "Bedonun yeri",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.746494,
+   29.09679
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676246400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10655618170",
+  "name": "Sevgi",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.747889,
+   29.097716
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676246400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10655618173",
+  "name": "Hayal pide",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.747565,
+   29.098212
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678060800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10655618174",
+  "name": "Alperen",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.747256,
+   29.097463
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1771372800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10655642819",
+  "name": "Pamuk kafe",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745825,
+   29.096792
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676246400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10671234886",
+  "name": "Yaprak Kırtasiye",
+  "cat": "ihtiyac",
+  "kind": "kirtasiye",
+  "at": [
+   37.744288,
+   29.104311
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1676505600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10709277849",
+  "name": "Titanik Kokoreç",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.755692,
+   29.095694
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1677888000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10716601288",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.748086,
+   29.10365
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1694390400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10716632312",
+  "name": "Simitçi Dünyası",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.745641,
+   29.095416
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678838400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10716632313",
+  "name": "MackBear Cofee Co",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745548,
+   29.095206
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678060800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10716632314",
+  "name": "Dnc Tekel",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.74545,
+   29.095315
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678060800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10716632315",
+  "name": "Zeus",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745788,
+   29.095274
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678060800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10717301688",
+  "name": "MackBear Cofee Co",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745548,
+   29.095206
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [
+   "Kablosuz internet"
+  ],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678060800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10717301689",
+  "name": "Nefis Ekmek",
+  "cat": "yemek",
+  "kind": "firin",
+  "at": [
+   37.745562,
+   29.095516
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678060800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10717301690",
+  "name": "Colombia Coffee Co",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745624,
+   29.094738
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678060800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10721153828",
+  "name": "Bonavias",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746439,
+   29.09333
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678233600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10721153831",
+  "name": "Forum Döner",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.753771,
+   29.091667
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678233600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10727796112",
+  "name": "Ege copy",
+  "cat": "ihtiyac",
+  "kind": "kirtasiye",
+  "at": [
+   37.745893,
+   29.098629
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678492800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10729516479",
+  "name": "A101",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.745342,
+   29.105561
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10729776389",
+  "name": "Little Caesar Pizza",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.750608,
+   29.086257
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10729776392",
+  "name": "Pellini",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.74786,
+   29.08642
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10729788153",
+  "name": "BigChefs",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.745956,
+   29.086989
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678924800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10729788154",
+  "name": "Peanut",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746097,
+   29.088396
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1747872000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10729788155",
+  "name": "Noice",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.745377,
+   29.087668
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10729797757",
+  "name": "Ziraat Bankası",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.74827,
+   29.086243
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10729797758",
+  "name": "Espresso fabrikası",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.748319,
+   29.086684
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10729820191",
+  "name": "Pinar",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.744712,
+   29.087351
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678579200000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10729820192",
+  "name": "Cadı'nın Evi",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.744365,
+   29.087458
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1747872000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10729820194",
+  "name": "Dönerci Yaşar",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.744792,
+   29.087658
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1747872000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10737462968",
+  "name": "BoaVista Coffee",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745137,
+   29.092996
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678838400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10737543214",
+  "name": "Ufuk",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.746528,
+   29.097359
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678838400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10737742354",
+  "name": "Sushimi",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.745352,
+   29.09718
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678838400000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10739751738",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.747665,
+   29.088632
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1678924800000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10744010591",
+  "name": "Açil Servis Burger",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.746142,
+   29.094616
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1679097600000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10745027358",
+  "name": "Seç",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.740599,
+   29.122453
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1679184000000,
+  "createdAt": 1792091720257,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10745139711",
+  "name": "Pide Sokaği",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.740336,
+   29.118032
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1679184000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10745139712",
+  "name": "Kuzey motor bisiklet",
+  "cat": "ihtiyac",
+  "kind": "tamir",
+  "at": [
+   37.740432,
+   29.116875
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1679184000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10745139714",
+  "name": "Karakaya",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.740705,
+   29.115276
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1679184000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10777719422",
+  "name": "Pause",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.744045,
+   29.087953
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680307200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10777719423",
+  "name": "Nova",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.744419,
+   29.087443
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680307200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10777732765",
+  "name": "Other",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.743193,
+   29.088413
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680307200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10777804947",
+  "name": "Holly Stone",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745681,
+   29.087597
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680307200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10777804948",
+  "name": "Reserve",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.745651,
+   29.087079
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680307200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10777885140",
+  "name": "Baykuş",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746239,
+   29.088048
+  ],
+  "address": "6015 Sokak No: 14",
+  "hours": [
+   [
+    [
+     600,
+     30
+    ]
+   ],
+   [
+    [
+     600,
+     30
+    ]
+   ],
+   [
+    [
+     600,
+     30
+    ]
+   ],
+   [
+    [
+     600,
+     30
+    ]
+   ],
+   [
+    [
+     600,
+     30
+    ]
+   ],
+   [
+    [
+     600,
+     30
+    ]
+   ],
+   [
+    [
+     600,
+     30
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [
+   "Kablosuz internet"
+  ],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1740873600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10779857539",
+  "name": "Win Burger",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.756637,
+   29.0973
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680393600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10779857540",
+  "name": "Şok",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.755605,
+   29.09539
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680393600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10779857544",
+  "name": "Ege d Life",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.75024,
+   29.09753
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680393600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10789650764",
+  "name": "Altınçağ ızgara",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.746773,
+   29.115255
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680739200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10789650765",
+  "name": "Çığ köfte sarayı",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.74681,
+   29.115241
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680739200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10789650766",
+  "name": "Mahzen Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.746829,
+   29.115622
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680739200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10789660476",
+  "name": "Çavuşun Yeri",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.745838,
+   29.115689
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680739200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10792390042",
+  "name": "Ekomini",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.748293,
+   29.103103
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1684540800000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10792474016",
+  "name": "N'joy",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.755339,
+   29.093666
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680825600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10792657312",
+  "name": "Mutlu günler",
+  "cat": "ihtiyac",
+  "kind": "eczane",
+  "at": [
+   37.750312,
+   29.097018
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680825600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10792658727",
+  "name": "Son çare kokoreç",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.752837,
+   29.095535
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680825600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10792658728",
+  "name": "Komagene",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.752458,
+   29.095742
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1680825600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10794737554",
+  "name": "Migros",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.749347,
+   29.106375
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1735948800000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10806927008",
+  "name": "Farfalle Makarna",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743418,
+   29.095773
+  ],
+  "address": "6061 Sokak No: 12/A",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1681344000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10807454182",
+  "name": "Lahmacun Fırını",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.751177,
+   29.096169
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1681344000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10807524571",
+  "name": "Rüzgar",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.752688,
+   29.095621
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1681344000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10832320704",
+  "name": "Şah dürüm",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.74587,
+   29.095187
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682121600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10833907412",
+  "name": "Envoy's",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.748351,
+   29.106366
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682208000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10836894938",
+  "name": "PTT",
+  "cat": "ihtiyac",
+  "kind": "kargo",
+  "at": [
+   37.744341,
+   29.108874
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1742083200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10836999182",
+  "name": "Paşa market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.763973,
+   29.097085
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682294400000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10836999183",
+  "name": "Derici shop",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.765355,
+   29.09843
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682294400000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10852303063",
+  "name": "Garanti Bankası",
+  "cat": "ihtiyac",
+  "kind": "atm",
+  "at": [
+   37.743355,
+   29.107996
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682640000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-10853147111",
+  "name": "Nadu",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.745179,
+   29.105788
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1682640000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-12563362463",
+  "name": "A101",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.732244,
+   29.114892
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ],
+   [
+    [
+     540,
+     1290
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1741651200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-12690974531",
+  "name": "Inn",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.732814,
+   29.115307
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1742601600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-12754807301",
+  "name": "ŞOK",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.761018,
+   29.086249
+  ],
+  "address": "Inönü Caddesi",
+  "hours": [
+   [
+    [
+     480,
+     1350
+    ]
+   ],
+   [
+    [
+     480,
+     1350
+    ]
+   ],
+   [
+    [
+     480,
+     1350
+    ]
+   ],
+   [
+    [
+     480,
+     1350
+    ]
+   ],
+   [
+    [
+     480,
+     1350
+    ]
+   ],
+   [
+    [
+     480,
+     1350
+    ]
+   ],
+   [
+    [
+     480,
+     1350
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1744588800000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-12837075146",
+  "name": "Savora Restaurant",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.74847,
+   29.09411
+  ],
+  "address": "6202 Sokak No: 11",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1781049600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-12855477462",
+  "name": "Paü Döner",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.744061,
+   29.096312
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1747872000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-12946464799",
+  "name": "A101",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.750289,
+   29.090651
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1750636800000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-12946464800",
+  "name": "L'amour",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.750126,
+   29.090348
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1750636800000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-12985591918",
+  "name": "A101",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.736797,
+   29.119517
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1751846400000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-12985591919",
+  "name": "Zeytinyağlı Cevizli Çiğköfte",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.736778,
+   29.119287
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1751846400000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-12985591920",
+  "name": "BİM",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.737761,
+   29.120815
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1751846400000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-13260957652",
+  "name": "Starbucks",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.74613,
+   29.092753
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1769817600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-13260957653",
+  "name": "Popeyes",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.746435,
+   29.092876
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1761523200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-13260957654",
+  "name": "Pandora",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.746154,
+   29.09354
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1761523200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-13260975955",
+  "name": "Popeyes",
+  "cat": "yemek",
+  "kind": "fastfood",
+  "at": [
+   37.748443,
+   29.106883
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1761523200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-13260975956",
+  "name": "Kahve Dünyası",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.748337,
+   29.106861
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1761523200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-13260975957",
+  "name": "Kale-Tavas Sofrası",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.754202,
+   29.099413
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1761523200000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-13503769080",
+  "name": "Sun Brothers",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.753314,
+   29.086814
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1769472000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-13503795237",
+  "name": "Berkant Mobilya",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.746378,
+   29.108064
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1769472000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-14061451421",
+  "name": "Kavumacı İlker",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743141,
+   29.109301
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1785369600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-14061451424",
+  "name": "Paulin",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.743046,
+   29.10934
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1785369600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-node-14246446902",
+  "name": "Verace Napolitan Pizza",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.747277,
+   29.090554
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": [
+   [
+    [
+     780,
+     1320
+    ]
+   ],
+   [
+    [
+     780,
+     1320
+    ]
+   ],
+   [
+    [
+     780,
+     1320
+    ]
+   ],
+   [
+    [
+     780,
+     1320
+    ]
+   ],
+   [
+    [
+     780,
+     1320
+    ]
+   ],
+   [
+    [
+     780,
+     1320
+    ]
+   ],
+   [
+    [
+     780,
+     1320
+    ]
+   ]
+  ],
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1790985600000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-way-519110643",
+  "name": "Çamlık Beyaz",
+  "cat": "kahve",
+  "kind": "kafe",
+  "at": [
+   37.752327,
+   29.085469
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1650412800000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-way-520793597",
+  "name": "PAÜ Ay Kafe",
+  "cat": "kampus",
+  "kind": "kafe",
+  "at": [
+   37.739029,
+   29.102597
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1504310400000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-way-662199219",
+  "name": "Pekdemir",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.732412,
+   29.133558
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1747872000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-way-1055055638",
+  "name": "PAÜ Havuzbaşı Kafe",
+  "cat": "kampus",
+  "kind": "kafe",
+  "at": [
+   37.742763,
+   29.104885
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1673568000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-way-1109614101",
+  "name": "Mesken Balık",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.745221,
+   29.109919
+  ],
+  "address": "6617 Sokak No: 3",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1737244800000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-way-1341331438",
+  "name": "Migros",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.732165,
+   29.129961
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1733702400000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-way-1388781429",
+  "name": "File Market",
+  "cat": "ihtiyac",
+  "kind": "market",
+  "at": [
+   37.732399,
+   29.132735
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1747872000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ },
+ {
+  "id": "osm-way-1471606665",
+  "name": "Sokağın Tostçusu",
+  "cat": "yemek",
+  "kind": "lokanta",
+  "at": [
+   37.74393,
+   29.095467
+  ],
+  "address": "Adres bilgisi yok",
+  "hours": null,
+  "hoursText": null,
+  "desc": "",
+  "features": [],
+  "status": "active",
+  "source": "osm",
+  "checkedAt": 1769472000000,
+  "createdAt": 1792091720258,
+  "updates": []
+ }
+]

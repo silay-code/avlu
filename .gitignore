@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-preview
+data
+*.db
+*.db-*
+.env
+.env.*
+.claude
+.jury
+.impeccable/config.local.json

@@ -1,0 +1,21 @@
+{
+  "name": "Avlu: kampüsün ortak alanı",
+  "short_name": "Avlu",
+  "description": "Etkinlikler, duyurular, takas, yardımlaşma ve kampüsün çevresi tek yerde.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#121417",
+  "theme_color": "#121417",
+  "icons": [
+    { "src": "/icons/avlu-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/avlu-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/avlu-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/avlu-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Etkinlikler", "url": "/etkinlikler", "icons": [{ "src": "/icons/avlu-192.png", "sizes": "192x192" }] },
+    { "name": "Rota bul", "url": "/civar/ulasim", "icons": [{ "src": "/icons/avlu-192.png", "sizes": "192x192" }] }
+  ]
+}
