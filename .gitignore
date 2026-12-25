@@ -7,5 +7,3 @@ data
 .env
 .env.*
 .claude
-.jury
-.impeccable/config.local.json

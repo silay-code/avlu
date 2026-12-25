@@ -17,6 +17,7 @@ import { inPolygon, mergeCampus, fold } from '../../shared/kampus.js';
  */
 const DAY = 86400000;
 const MAP_SHAPES_MAX = 40; // haritaya bütün hat çizgileri en fazla bu kadar güzergâhta gönderilir
+const EVENT_RADIUS = 25000; // etkinlik kampüs dışında da olabilir (gezi, buluşma) ama aynı şehirde (m)
 const SERVICE_RADIUS = 4000; // öneriler kampüs referans noktasına en fazla bu kadar uzak olabilir (m)
 
 export function sampleCivar() {
@@ -121,7 +122,7 @@ export function createCivar(ctx, civar = sampleCivar()) {
     const nearest = nearbyStops(ix, p.at, { maxMin: 12, limit: 3 }).map((n) => ({ id: n.stop.id, name: n.stop.name, min: n.min, routes: [...(ix.routesAtStop.get(n.stop.id) || [])] }));
     return {
       ...placeLite(p), desc: p.desc, features: p.features || [], updates: p.updates || [], publishedAt: p.publishedAt || null,
-      suggestedBy: p.suggestedBy ? publicPerson(p.suggestedBy) : null,
+      suggestedBy: p.suggestedBy ? publicPerson(p.suggestedBy) : null, isMine: !!actor && p.source === 'ogrenci' && p.suggestedBy === actor,
       tipList: activeTips('place', id).sort((a, b) => b.usefulBy.length - a.usefulBy.length || b.createdAt - a.createdAt).map((t) => tipView(t, actor)),
       myPrice: mine?.level || null,
       myTip: actor ? !!activeTips('place', id).find((t) => t.authorId === actor) : false,
@@ -208,7 +209,7 @@ export function createCivar(ctx, civar = sampleCivar()) {
     return { ok: true };
   }
 
-  /* ---------- yeni mekân önerisi ---------- */
+  /* ---------- yer ekleme: onay beklemeden yayımlanır; yanlışsa ekleyen kaldırır ya da şikâyetle kaldırılır ---------- */
   function suggest(actor, body) {
     const u = requireFeature(actor, 'civar.suggest');
     body = body && typeof body === 'object' ? body : {};
@@ -223,19 +224,43 @@ export function createCivar(ctx, civar = sampleCivar()) {
     const near = (at) => distance(at, body.at) < 80;
     const same = (other) => { const o = normName(other); return o === n || o.includes(n) || n.includes(o); };
     if (data.places.some((p) => p.status === 'active' && near(p.at) && same(p.name))) throw conflict('Bu mekân haritada zaten var gibi görünüyor.');
-    if (data.placeSuggestions.some((s) => s.status === 'pending' && near(s.at) && same(s.name))) throw conflict('Bu mekân başka bir öğrenci tarafından önerildi; moderatör kontrolünü bekliyor.');
-    if (data.placeSuggestions.filter((s) => s.suggestedBy === u.id && s.status === 'pending').length >= 3) throw conflict('Aynı anda en fazla 3 önerin moderatör kontrolünde bekleyebilir.');
     rate(u.id, 'suggest', 3, DAY);
     const s = {
       id: newId(), status: 'pending', suggestedBy: u.id, createdAt: now(), name, cat: body.cat, kind, at: [Number(body.at[0].toFixed(6)), Number(body.at[1].toFixed(6))],
       address: opt(body.address, 100, 'Adres tarifi'), desc, hoursText: opt(body.hoursText, 80, 'Çalışma saatleri'),
     };
     data.placeSuggestions.push(s);
+    // Puan verilmez: puan yalnızca başka birinin doğruladığı katkıdan gelir.
+    publishSuggestion(s, null);
+    s.decidedAt = now();
     store.save();
     return suggestionView(s);
   }
 
-  const suggestionView = (s) => ({ id: s.id, status: s.status, name: s.name, cat: s.cat, kind: s.kind, at: s.at, address: s.address, desc: s.desc, hoursText: s.hoursText, createdAt: s.createdAt, decidedAt: s.decidedAt || null, decisionNote: s.decisionNote || null, placeId: s.placeId || null });
+  function publishSuggestion(s, by) {
+    const p = {
+      id: newId(), name: s.name, cat: s.cat, kind: s.kind, at: s.at, address: s.address || 'Adres tarifi yok', desc: s.desc,
+      hours: null, hoursText: s.hoursText || null, features: [], status: 'active', source: 'ogrenci', suggestedBy: s.suggestedBy,
+      checkedAt: null, createdAt: s.createdAt, publishedAt: now(), publishedBy: by, updates: [],
+    };
+    data.places.push(p);
+    s.status = 'published'; s.placeId = p.id;
+    return p;
+  }
+
+  /** Öğrenci kendi eklediği yeri haritadan kaldırır. */
+  function deletePlace(actor, id) {
+    const u = mustUser(actor);
+    const p = placeById(id);
+    if (!p) throw notFound('Mekân bulunamadı.');
+    if (p.source !== 'ogrenci' || p.suggestedBy !== u.id) throw forbidden('Yalnızca kendi eklediğin yeri kaldırabilirsin.');
+    removeTarget('place', id);
+    store.save();
+    return { ok: true };
+  }
+
+  // Yayımlanan yer sonradan haritadan kalktıysa ekleyenin listesinde "Kaldırıldı" görünür.
+  const suggestionView = (s) => ({ id: s.id, status: s.status === 'published' && !placeById(s.placeId) ? 'removed' : s.status, name: s.name, cat: s.cat, kind: s.kind, at: s.at, address: s.address, desc: s.desc, hoursText: s.hoursText, createdAt: s.createdAt, decidedAt: s.decidedAt || null, decisionNote: s.decisionNote || null, placeId: s.placeId || null });
 
   function mySuggestions(actor) {
     const u = mustUser(actor);
@@ -421,13 +446,7 @@ export function createCivar(ctx, civar = sampleCivar()) {
     if (s.suggestedBy === u.id) throw forbidden('Kendi önerin hakkında karar veremezsin.');
     let earned = null;
     if (body.action === 'publish') {
-      const p = {
-        id: newId(), name: s.name, cat: s.cat, kind: s.kind, at: s.at, address: s.address || 'Adres tarifi yok', desc: s.desc,
-        hours: null, hoursText: s.hoursText || null, features: [], status: 'active', source: 'ogrenci', suggestedBy: s.suggestedBy,
-        checkedAt: null, createdAt: s.createdAt, publishedAt: now(), publishedBy: u.id, updates: [],
-      };
-      data.places.push(p);
-      s.status = 'published'; s.placeId = p.id;
+      const p = publishSuggestion(s, u.id);
       earned = award({ userId: s.suggestedBy, rule: 'place_published', ref: p.id });
       notify(s.suggestedBy, 'civar', `Önerdiğin "${s.name}" haritada yayımlandı.${earned?.entry.points ? ` +${earned.entry.points} puan.` : ''}`, `/civar/yer/${p.id}`);
     } else if (body.action === 'reject') {
@@ -561,6 +580,13 @@ export function createCivar(ctx, civar = sampleCivar()) {
     return out;
   }
 
+  /** Etkinlik için haritadan seçilen nokta: geçerli ve şehrin çevresinde mi? */
+  function checkSpot(at) {
+    if (!isLatLng(at)) throw bad('Etkinlik yerini haritada işaretle.');
+    if (distance(at, ref.at) > EVENT_RADIUS) throw bad('İşaretlediğin yer kampüsten çok uzakta.');
+    return at.map((v) => Number(v.toFixed(6)));
+  }
+
   /* ---------- kampüs binaları (3B görünüm ve bina rehberi) ---------- */
   // Bütün yerleşkelerin binaları (etkinlik yeri eşleştirmesi için); tek kampüste yalnızca civar.campus.
   const allBuildings = () => (civar.yerleskeler ? civar.yerleskeler.flatMap((y) => y.campus.buildings) : civar.campus?.buildings || []);
@@ -585,7 +611,7 @@ export function createCivar(ctx, civar = sampleCivar()) {
   }
 
   return {
-    locate, mapData, campusData, listPlaces, getPlace, reportPrice, addTip, markTipUseful, deleteTip, reportFix, suggest, mySuggestions,
+    locate, checkSpot, mapData, campusData, listPlaces, getPlace, reportPrice, addTip, markTipUseful, deleteTip, reportFix, suggest, deletePlace, mySuggestions,
     planTrip, stopInfo, nearby, routesInfo, cbsOverview, cbsLine, cbsStop, modCivar, decideSuggestion, decideFix,
     reportTarget, removeTarget, earnedVia, refTitle, civarPulse,
   };

@@ -239,7 +239,14 @@ test('yerleşkeler: meslek yüksekokulu ayrı bölüm olarak yüklenir, binalar�
   assert.equal(myo.yerleske, 'myo');
   assert.equal(myo.buildings.length, 7, 'yerinde olmayan 5 bina (6, 7, 10, 11, 12) kaldırıldı');
   assert.ok(!myo.buildings.some((b) => ['Bina 6', 'Bina 7', 'Bina 10', 'Bina 11', 'Bina 12'].includes(b.short)));
-  assert.ok(myo.buildings.every((b) => b.name && b.kind === 'fakulte'));
+  assert.ok(myo.buildings.every((b) => b.name));
+  const by = (n) => myo.buildings.find((b) => b.name.includes(`Bina ${n}`));
+  assert.equal(by(3).short, 'PAÜSEM');
+  assert.equal(by(4).kind, 'idari');
+  assert.match(by(5).services.join(), /DTMYO-E-Z-3/);
+  assert.deepEqual(by(9).units, ['Makine']);
+  assert.equal(myo.points.find((p) => p.type === 'kafe').name, 'Uçak Kafe');
+  assert.equal(civar.config.basemap.hide.length, 5, 'kaldırılan binalar harita altlığında da çizilmez');
   const anaIds = new Set(ana.buildings.map((b) => b.id));
   assert.ok(myo.buildings.every((b) => !anaIds.has(b.id)), 'bina kimlikleri yerleşkeler arasında çakışmaz');
   assert.equal(svc.campusData('bilinmeyen').yerleske, 'ana', 'bilinmeyen kimlik ana kampüse düşer');
@@ -251,5 +258,6 @@ test('yerleşkeler: meslek yüksekokulu ayrı bölüm olarak yüklenir, binalar�
   assert.ok(ana.buildings.some((b) => b.id === g.building), 'güvenlik noktası binasına bağlı');
   assert.ok(ana.points.every((p) => p.source === 'osm' && p.osm));
   // Etkinlik yeri eşleştirmesi MYO binalarını da bulur.
-  assert.equal(svc.locate('Meslek Yüksekokulu Bina 3')?.buildingId, myo.buildings.find((b) => b.short === 'Bina 3').id);
+  assert.equal(svc.locate('PAÜSEM')?.buildingId, by(3).id);
+  assert.equal(svc.locate('Meslek Yüksekokulu Bina 5')?.buildingId, by(5).id);
 });

@@ -96,6 +96,39 @@ export function roadClass(p) {
 }
 const ROAD_ORDER = ['path', 'track', 'service', 'pedestrian', 'minor', 'tertiary', 'secondary', 'primary', 'trunk', 'motorway'];
 
+/**
+ * Yıkılmış ama harita verisinde kalmış binaları karodan çıkarır.
+ * hide: [[enlem, boylam], ...] tabanları. Halkanın bütün köşeleri bu tabanların içinde ya da kenarında
+ * (~2,5 m) ise çizilmez; böylece karo sınırında bölünmüş ya da bitişikleriyle birleştirilmiş parçalar da düşer.
+ */
+export function dropBuildings(tile, z, x, y, hide) {
+  const feats = tile.building?.features;
+  if (!feats || !hide?.length) return tile;
+  const ext = 4096, n = 2 ** z, tol = 5;
+  const polys = hide.map((p) => p.map(([la, lo]) => {
+    const s = Math.sin((la * Math.PI) / 180);
+    return [((lo + 180) / 360 * n - x) * ext, ((0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n - y) * ext];
+  })).filter((p) => p.some(([a, b]) => a > -ext && a < 2 * ext && b > -ext && b < 2 * ext));
+  if (!polys.length) return tile;
+  const near = (px, py) => polys.some((p) => {
+    let inside = false;
+    for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+      const [ax, ay] = p[i], [bx, by] = p[j], dx = bx - ax, dy = by - ay;
+      const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1)));
+      if (Math.hypot(ax + dx * t - px, ay + dy * t - py) <= tol) return true;
+      if ((ay > py) !== (by > py) && px < (dx * (py - ay)) / dy + ax) inside = !inside;
+    }
+    return inside;
+  });
+  const gone = (ring) => { for (let i = 0; i < ring.length; i += 2) if (!near(ring[i], ring[i + 1])) return false; return true; };
+  tile.building.features = feats.map((ft) => {
+    if (ft.type !== 3) return ft;
+    const geom = ft.geom.filter((r) => !gone(r));
+    return geom.length === ft.geom.length ? ft : { ...ft, geom, bb: undefined };
+  }).filter((ft) => ft.geom.length);
+  return tile;
+}
+
 /* ---------- karo çizimi ---------- */
 /**
  * g: 2B bağlam (size×size piksel, dpr dahil). tile: decodeTile çıktısı (veri karosu).

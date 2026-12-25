@@ -9,8 +9,8 @@ import { CODE_PERIOD, CODE_ALPHABET } from '../shared/checkin.js';
 test('yoklama kodunu yalnızca düzenleyen kulübün görevlisi görür', () => {
   const { svc } = fresh();
   const c = svc.eventCode('u2', 'e1'); // Elif, Yazılım Kulübü görevlisi
-  assert.equal(c.code.length, 6);
-  assert.ok([...c.code].every((ch) => CODE_ALPHABET.includes(ch)));
+  assert.equal(c.entry.code.length, 6);
+  assert.ok([...c.entry.code].every((ch) => CODE_ALPHABET.includes(ch)));
   assert.ok(!/[IO01]/.test(CODE_ALPHABET), 'alfabede karışan karakter var');
   assert.throws(() => svc.eventCode('u1', 'e1'), { status: 403 });
   assert.throws(() => svc.eventCode(null, 'e1'), { status: 401 });
@@ -20,16 +20,17 @@ test('yoklama kodunu yalnızca düzenleyen kulübün görevlisi görür', () => 
   assert.equal(svc.getEvent('u1', 'e1').canManage, false);
 });
 
-test('kod 5 dakikada bir değişir; önceki kod bir dilim daha geçerli, daha eskisi reddedilir', () => {
+test('kod 30 saniyede bir değişir; önceki kod bir dilim daha geçerli, daha eskisi reddedilir', () => {
   const { svc, data, advance, now } = fresh();
-  const old = svc.eventCode('u2', 'e1').code;
+  assert.equal(CODE_PERIOD, 30000);
+  const old = svc.eventCode('u2', 'e1').entry.code;
   advance(CODE_PERIOD);
-  const cur = svc.eventCode('u2', 'e1').code;
+  const cur = svc.eventCode('u2', 'e1').entry.code;
   assert.notEqual(old, cur);
-  assert.equal(svc.checkin('u1', 'e1', old).award.points, 20, 'bir önceki dilimin kodu kabul edilmeli');
+  assert.equal(svc.checkin('u1', 'e1', { code: old }).kind, 'giris', 'bir önceki dilimin kodu kabul edilmeli');
   advance(CODE_PERIOD * 2);
-  assert.throws(() => svc.checkin('u4', 'e1', cur), { status: 400 });
-  assert.equal(svc.checkin('u4', 'e1', codeFor(data, 'e1', now())).award.points, 20);
+  assert.throws(() => svc.checkin('u4', 'e1', { code: cur }), { status: 400 });
+  assert.equal(svc.checkin('u4', 'e1', { code: codeFor(data, 'e1', now()) }).kind, 'giris');
 });
 
 test('yoklama süresi dışında görevli de kod alamaz', () => {
@@ -170,7 +171,7 @@ test('etkinlik mesajını yalnızca sahibi siler; şikâyet edilip moderatörce 
   svc.createReport('u1', { targetType: 'event_message', targetId: 'm3', reason: 'saygisiz' });
   const q = svc.modQueue('u3').queue.find((x) => x.targetId === 'm3');
   assert.equal(q.kind, 'Etkinlik mesajı');
-  assert.equal(q.link, '/etkinlikler/bahar-konseri');
+  assert.equal(q.link, '/etkinlikler/yeni-yil-konseri');
   assert.deepEqual(q.atStake, []);
   svc.modResolve('u3', 'event_message', 'm3', 'remove');
   const left = svc.eventMessages(null, 'e2');

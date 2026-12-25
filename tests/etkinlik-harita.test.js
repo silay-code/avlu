@@ -25,9 +25,9 @@ test('eşleşmeyen yer haritaya konmaz; genel bir sözcükle yanlış binaya gid
 
 test('düzenleyen açık konum verdiyse o kullanılır', () => {
   const { svc, data } = fresh();
-  const e = data.events.find((x) => x.slug === 'bahar-konseri');
+  const e = data.events.find((x) => x.slug === 'yeni-yil-konseri');
   e.loc = { at: [0.001, 0.002], name: 'Amfi Tiyatro' };
-  assert.deepEqual(locOf(svc, 'bahar-konseri'), { at: [0.001, 0.002], name: 'Amfi Tiyatro', exact: true });
+  assert.deepEqual(locOf(svc, 'yeni-yil-konseri'), { at: [0.001, 0.002], name: 'Amfi Tiyatro', exact: true });
 });
 
 test('kısa sözcük başka bir adın başına uyduğu için eşleşmez ("Ana kapı" -> "Anaokulu" değil)', async () => {
@@ -40,5 +40,5 @@ test('kısa sözcük başka bir adın başına uyduğu için eşleşmez ("Ana ka
   civar.config.reference = { ...civar.config.reference, name: 'Kampüs ortası' }; // giriş değil
   civar.campus.buildings.push({ ...civar.campus.buildings[0], id: 'x-ana', name: 'Anaokulu' });
   const svc = createService(new MemoryStore(() => seed(Date.now(), sha256)), { sha256, civar });
-  assert.equal(svc.listEvents(null).find((e) => e.slug === 'sahil-temizligi').loc, null);
+  assert.equal(svc.listEvents(null).find((e) => e.slug === 'camlik-temizligi').loc, null);
 });

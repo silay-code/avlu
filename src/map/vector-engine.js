@@ -1,12 +1,12 @@
 import { decodeTile } from './mvt.js';
-import { paintTile, extractLabels, DATA_MAX_ZOOM } from './vector-style.js';
+import { paintTile, extractLabels, dropBuildings, DATA_MAX_ZOOM } from './vector-style.js';
 
 /*
  * Vektör karo motoru: indir → çöz → çiz. Web Worker'da çalışır (vector-worker.js); Worker ya da
  * OffscreenCanvas yoksa aynı kod ana iş parçacığında çalışır (vector-basemap.js).
  *
  * Gelen iletiler:
- *   { type: 'init', url }                          TileJSON adresi ya da {z}/{x}/{y} şablonu
+ *   { type: 'init', url, hide }                    TileJSON adresi ya da {z}/{x}/{y} şablonu; çizilmeyecek binalar
  *   { type: 'theme', colors, ver }                 renkler değişince
  *   { type: 'bake', key, z, x, y, size, px, ver }  bir görüntü karosu iste (z: tam sayı yakınlık)
  *   { type: 'cancel', key }                        artık gerekmeyen isteği bırak
@@ -17,7 +17,7 @@ import { paintTile, extractLabels, DATA_MAX_ZOOM } from './vector-style.js';
  *   { type: 'fail', key }                          ağ hatası: ana taraf sonra yeniden ister
  */
 export function createEngine(post, { makeCanvas, finish }) {
-  let template = null, maxzoom = DATA_MAX_ZOOM, colors = null, ver = 0;
+  let template = null, maxzoom = DATA_MAX_ZOOM, colors = null, ver = 0, hide = [];
   const data = new Map();     // dkey -> { state, tile, ctrl, waiting: Set(job) }
   const DATA_CACHE = 48;
   const queue = [];           // çizilmeye hazır işler (verisi gelmiş)
@@ -96,7 +96,7 @@ export function createEngine(post, { makeCanvas, finish }) {
       // 204/404: o karoda veri yok (ör. deniz); boş karo çizilir.
       const tile = res.status === 204 || res.status === 404 ? {} : res.ok ? decodeTile(await res.arrayBuffer()) : null;
       if (!tile) throw new Error(`karo ${res.status}`);
-      d.state = 'ready'; d.tile = tile;
+      d.state = 'ready'; d.tile = dropBuildings(tile, z, x, y, hide);
       post({ type: 'labels', dkey, list: extractLabels(tile, z, x, y) });
       for (const job of d.waiting) queue.push(job);
       d.waiting = null;
@@ -145,7 +145,7 @@ export function createEngine(post, { makeCanvas, finish }) {
   }
 
   return function handle(m) {
-    if (m.type === 'init') init(m.url);
+    if (m.type === 'init') { hide = m.hide || []; init(m.url); }
     else if (m.type === 'theme') { colors = m.colors; ver = m.ver; }
     else if (m.type === 'bake') want({ key: m.key, z: m.z, x: m.x, y: m.y, size: m.size, px: m.px, ver: m.ver ?? ver });
     else if (m.type === 'cancel') cancel(m.key);

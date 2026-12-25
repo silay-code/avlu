@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { constants as osConstants } from 'node:os';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
+import { BlockList, isIP } from 'node:net';
 import { readFile, stat } from 'node:fs/promises';
 import { join, extname, normalize, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,12 +11,12 @@ import { newSecret } from '../shared/checkin.js';
 import { createService } from './core/service.js';
 import { loadCivar } from './civar-config.js';
 import { createPauDuyuru } from './providers/pau-duyuru.js';
+import { createSehirEtkinlik } from './providers/sehir-etkinlik.js';
 import { match } from './core/routes.js';
 import { ApiError } from './core/errors.js';
 import { createAuth } from './auth.js';
 import { createOidc, oidcFromEnv, OidcError } from './oidc.js';
 import { diskPhotos } from './photos.js';
-import { passwords } from './passwords.js';
 import { PHOTO_MAX, PHOTO_MAX_BYTES, NOTE_FILES_MAX, PDF_MAX_BYTES } from '../shared/photo.js';
 
 /*
@@ -32,13 +33,14 @@ import { PHOTO_MAX, PHOTO_MAX_BYTES, NOTE_FILES_MAX, PDF_MAX_BYTES } from '../sh
  *   AVLU_DB=./data/avlu.db     -> SQLite veritabanı dosyası (server/db/)
  *   AVLU_DATA=./data/avlu.json -> eski JSON veri dosyası: veritabanı boşsa veriler bir kez buradan aktarılır
  *   AVLU_ORIGIN=https://avlu.okul.edu.tr -> izin verilen kaynak (CSRF kontrolü)
- *   AVLU_KAYIT=acik -> öğrencinin kendi kaydını yapması (okul e-postası + yetkili onayı); varsayılan kapalı, okul hesabıyla giriş beklenir
- *   AVLU_EMAIL_DOMAINS=ogr.okul.edu.tr -> kayıtta kabul edilen e-posta alan adları (virgülle; varsayılan edu.tr)
  *   AVLU_OIDC_ISSUER, AVLU_OIDC_CLIENT_ID, AVLU_OIDC_CLIENT_SECRET... -> okul hesabıyla giriş (server/oidc.js)
  *   Civar (harita ve ulaşım): civar.config.json (npm run kampus -- denizli yazar) ya da AVLU_CAMPUS, AVLU_MAP_TILES,
  *   AVLU_MAP_ATTRIBUTION, AVLU_TRANSIT, AVLU_PLACES
  *   AVLU_OKUL_DUYURU=pau|kopya|kapali -> okulun sitesindeki duyurular: pau (varsayılan) saatte bir okur,
  *     kopya yalnızca projeyle gelen anlık kopyayı gösterir (ağa çıkmaz), kapali bölümü gizler
+ *   AVLU_SEHIR_ETKINLIK=acik|kopya|kapali -> Denizli'deki konser ve sahne etkinlikleri: acik (varsayılan) 6 saatte bir okur
+ *   AVLU_PROXY=1 -> sunucu bir ters vekilin (nginx vb.) arkasında: ağ adresi X-Forwarded-For'un son değerinden okunur
+ *   AVLU_ORTAK_AG=10.0.0.0/8,193.140.1.5 -> kampüs Wi-Fi gibi ortak ağlar: "aynı ağdan çok yoklama" işareti konmaz
  *   (ayrıntılar server/civar-config.js ve docs/MIMARI.md)
  */
 
@@ -60,10 +62,10 @@ for (const sig of ['SIGINT', 'SIGTERM', 'SIGBREAK', 'SIGHUP'].filter((x) => x in
 }
 process.on('exit', () => store.close());
 
-// Örnek verideki tarihler ilk çalıştırma anına göre hesaplanır. Demo verisi 12 saatten eskiyse
+// Örnek verideki tarihler ilk çalıştırma anına göre hesaplanır. Demo verisi 4 saatten eskiyse
 // etkinlikler geçmişte kalır ve yoklama kodları çalışmaz; bu yüzden demo modunda yeniden oluşturulur.
 // Gerçek veride (demo hesap içermeyen) hiçbir şey değişmez.
-const DEMO_TTL = 12 * 3600000;
+const DEMO_TTL = 4 * 3600000; // yoklamalı örnek etkinlik 5 saat sürer; ondan kısa olmalı
 const isDemoData = store.data.users?.some((u) => u.demo);
 const staleDemo = Date.now() - (store.data.seededAt || 0) > DEMO_TTL;
 const oldDemo = (store.data.seedVersion || 1) < SEED_VERSION;
@@ -114,8 +116,6 @@ if (civar.placesFile) {
 // Belediyenin CBS servisi: ilk ziyaretçi beklemesin diye açılışta arka planda alınır (hata olursa ilk istekte yeniden denenir).
 civar.cbs?.warm();
 
-// Kayıtta kabul edilen okul e-posta alan adları; ör. AVLU_EMAIL_DOMAINS=ogr.pau.edu.tr,pau.edu.tr
-const emailDomains = process.env.AVLU_EMAIL_DOMAINS ? process.env.AVLU_EMAIL_DOMAINS.split(',') : undefined;
 // Okulun sitesindeki duyurular: son kopya data/ altında; o da yoksa projeyle gelen anlık kopya gösterilir.
 const okulMode = process.env.AVLU_OKUL_DUYURU || 'pau';
 const school = okulMode === 'kapali' ? null : createPauDuyuru({
@@ -125,7 +125,16 @@ const school = okulMode === 'kapali' ? null : createPauDuyuru({
   log: (m) => console.log(m),
 });
 school?.refresh();
-const svc = createService(store, { sha256, civar, photos: diskPhotos(join(dirname(dbFile), 'photos')), passwords, emailDomains, selfRegister: process.env.AVLU_KAYIT === 'acik', school });
+// Şehirdeki konser ve sahne etkinlikleri (belediyenin sayfaları).
+const sehirMode = process.env.AVLU_SEHIR_ETKINLIK || 'acik';
+const city = sehirMode === 'kapali' ? null : createSehirEtkinlik({
+  cacheFile: join(dirname(dbFile), 'sehir-etkinlik.json'),
+  fallbackFile: join(root, 'kampusler', 'denizli', 'sehir-etkinlik.json'),
+  offline: sehirMode === 'kopya',
+  log: (m) => console.log(m),
+});
+city?.refresh();
+const svc = createService(store, { sha256, civar, photos: diskPhotos(join(dirname(dbFile), 'photos')), school, city });
 const auth = createAuth(store, { secure: prod, demoEnabled });
 const allowedOrigin = process.env.AVLU_ORIGIN || null;
 // Okul hesabıyla giriş: AVLU_OIDC_* tanımlıysa açılır (bkz. server/oidc.js ve docs/MIMARI.md bölüm 4).
@@ -141,6 +150,38 @@ const readCookie = (req, name) => {
   }
   return null;
 };
+
+/*
+ * Yoklamanın şüpheli durum işaretleri için istek bilgisi. İstek gövdesinden değil, bağlantıdan ve HttpOnly
+ * çerezden alınır. Çerez ilk yoklamada verilir; kimlik kanıtı değildir (silinebilir), yalnızca bir işarettir.
+ */
+const DEVICE_COOKIE = 'avlu_cihaz';
+const trustProxy = process.env.AVLU_PROXY === '1';
+const sharedNets = new BlockList();
+for (const item of (process.env.AVLU_ORTAK_AG || '').split(',').map((x) => x.trim()).filter(Boolean)) {
+  const [ip, bits] = item.split('/');
+  const type = isIP(ip) === 6 ? 'ipv6' : 'ipv4';
+  try { if (bits) sharedNets.addSubnet(ip, Number(bits), type); else sharedNets.addAddress(ip, type); }
+  catch { console.error(`AVLU_ORTAK_AG: "${item}" geçerli bir adres değil, atlandı.`); }
+}
+const plainIp = (ip) => String(ip || '').trim().replace(/^::ffff:/i, '');
+function networkOf(req) {
+  const direct = plainIp(req.socket.remoteAddress);
+  // Geliştirmede istek Vite'ın yerel vekilinden gelir; asıl adresi o ekler (vite.config.js, xfwd).
+  const viaProxy = trustProxy || (!prod && /^(127\.|::1$)/.test(direct));
+  const ip = (viaProxy && plainIp((req.headers['x-forwarded-for'] || '').split(',').pop())) || direct;
+  const v = isIP(ip);
+  return v && !sharedNets.check(ip, v === 6 ? 'ipv6' : 'ipv4') ? ip : null;
+}
+function attendanceContext(req) {
+  let device = readCookie(req, DEVICE_COOKIE);
+  let cookie = null;
+  if (!/^[\w-]{32}$/.test(device || '')) {
+    device = randomBytes(24).toString('base64url');
+    cookie = [`${DEVICE_COOKIE}=${device}`, 'Path=/api/events', 'HttpOnly', 'SameSite=Lax', `Max-Age=${180 * 86400}`, ...(prod ? ['Secure'] : [])].join('; ');
+  }
+  return { ctx: { device, net: networkOf(req) }, cookie };
+}
 const redirect = (res, location, cookies = []) => { res.writeHead(302, { location, 'cache-control': 'no-store', ...(cookies.length ? { 'set-cookie': cookies } : {}) }); res.end(); };
 
 const send = (res, status, body, headers = {}) => {
@@ -189,8 +230,6 @@ async function handleApi(req, res, url) {
   if (url.pathname === '/api/auth/providers' && req.method === 'GET') {
     const list = auth.providers.map((p) => ({ id: p.id, label: p.label, accounts: p.accounts?.() }));
     if (oidc) list.unshift({ id: 'oidc', label: oidc.label, url: '/api/auth/oidc/start' });
-    const pw = svc.authOptions();
-    if (pw.login) list.unshift({ id: 'password', label: 'E-posta ve şifre', domains: pw.domains, register: pw.register });
     return send(res, 200, list);
   }
   // Okul hesabıyla giriş: tarayıcı sağlayıcıya yönlendirilir, dönüşte oturum açılıp ana sayfaya gelir.
@@ -230,13 +269,6 @@ async function handleApi(req, res, url) {
     const token = auth.createSession(uid);
     return send(res, 200, svc.me(uid), { 'set-cookie': auth.cookieFor(token, auth.TTL) });
   }
-  // E-posta ve şifreyle kayıt ve giriş: başarılıysa oturum açılır.
-  if ((url.pathname === '/api/auth/register' || url.pathname === '/api/auth/login') && req.method === 'POST') {
-    const body = await readBody(req);
-    const uid = url.pathname.endsWith('register') ? svc.register(body) : svc.loginWithPassword(body);
-    const token = auth.createSession(uid);
-    return send(res, 200, svc.me(uid), { 'set-cookie': auth.cookieFor(token, auth.TTL) });
-  }
   if (url.pathname === '/api/auth/logout' && req.method === 'POST') {
     return send(res, 200, { ok: true }, { 'set-cookie': auth.logout(req) });
   }
@@ -262,8 +294,9 @@ async function handleApi(req, res, url) {
   const body = req.method === 'GET' ? {} : await readBody(req, BIG_BODY[`${req.method} ${m.route.path}`]);
   const query = Object.fromEntries(url.searchParams);
   // Belediye servisi gibi dış kaynaklara giden işleyiciler söz (Promise) döndürür.
-  const out = await m.route.handler(svc, actor, { params: m.params, query, body });
-  send(res, 200, out);
+  const { ctx, cookie } = m.route.path === '/api/events/:id/checkin' ? attendanceContext(req) : {};
+  const out = await m.route.handler(svc, actor, { params: m.params, query, body, ctx });
+  send(res, 200, out, cookie ? { 'set-cookie': cookie } : {});
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
@@ -306,8 +339,12 @@ const server = createServer(async (req, res) => {
   }
 });
 
-// Etkinlik hatırlatmaları: dakikada bir, başlamasına 1 saatten az kalan etkinlikler için bildirim.
-setInterval(() => { try { svc.sendReminders(); } catch (e) { console.error('Hatırlatma gönderilemedi:', e.message); } }, 60000).unref();
+// Dakikada bir: başlamasına 1 saatten az kalan etkinlikler için hatırlatma; biten etkinliklerin yoklama işleri.
+setInterval(() => {
+  try { svc.sendReminders(); } catch (e) { console.error('Hatırlatma gönderilemedi:', e.message); }
+  try { svc.settleAttendance(); } catch (e) { console.error('Yoklama sonuçları işlenemedi:', e.message); }
+}, 60000).unref();
+svc.settleAttendance(); // sunucu kapalıyken süresi dolanlar
 
 server.listen(PORT, () => {
   console.log(`Avlu API: http://localhost:${PORT}  (${prod ? 'üretim' : 'geliştirme'}, demo giriş ${auth.providers.length ? 'açık' : 'kapalı'})`);

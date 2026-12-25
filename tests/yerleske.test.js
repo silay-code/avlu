@@ -12,8 +12,12 @@ test('bölümden yerleşke ve bina: binalardaki bölüm listesi, sonra yerleşke
   assert.equal(a.building.name, 'Mühendislik Fakültesi');
   const m = homeOf(campuses, 'Bilgisayar Programcılığı Programı (İÖ)');
   assert.equal(m.yerleske, 'myo');
-  assert.equal(m.building, null);
-  assert.equal(m.school, 'Denizli Teknik Bilimler Meslek Yüksekokulu');
+  assert.equal(m.building.name, 'Meslek Yüksekokulu Bina 5');
+  // Binası henüz bilinmeyen program: yalnızca yerleşke ve okul döner.
+  const t = homeOf(campuses, 'Tekstil Teknolojisi');
+  assert.equal(t.yerleske, 'myo');
+  assert.equal(t.building, null);
+  assert.equal(t.school, 'Denizli Teknik Bilimler Meslek Yüksekokulu');
   assert.equal(homeOf(campuses, 'Elektrik-Elektronik Müh.').building.name, 'Mühendislik Fakültesi');
   // Tam eşleşme: MYO'nun "Makine" programı ile "Makine Mühendisliği" karışmaz.
   assert.equal(homeOf(campuses, 'Makine Mühendisliği').yerleske, 'ana');

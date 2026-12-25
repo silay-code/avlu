@@ -42,14 +42,24 @@ export async function mount(root, params) {
   let ribbonList = [];
   const listEl = h('div.wrap.calendar');
   const countEl = h('p.fine', { 'aria-live': 'polite' });
+  // Kampüs kategorileri ve (varsa) şehir etkinliklerinin türleri tek sırada.
+  const catBox = h('div');
+  let catKey = null;
+  const renderCats = () => {
+    const opts = [...new Set([...session.rules.catalog.EVENT_CATEGORIES, ...all.filter((e) => e.city).map((e) => e.category)])];
+    if (opts.join() === catKey) return;
+    catKey = opts.join();
+    if (!opts.includes(category)) category = '';
+    fill(catBox, chipGroup({ label: 'Kategori', options: opts, value: category, onChange: (v) => { category = v; render(); } }));
+  };
 
   el.append(
     h('div.wrap', sectionHead({
       domain: 'etkinlik', title: 'Etkinlikler',
-      lead: 'Kulüplerin, bölümlerin ve öğrenci konseyinin düzenlediği her şey. Katılımın etkinlikteki yoklama koduyla doğrulandığında 20 puan kazanırsın.',
+      lead: 'Kampüste kulüplerin ve bölümlerin düzenledikleri, Denizli\'de konserler ve oyunlar. Kampüs etkinliğinde yoklama verirsen puan kazanırsın.',
       aside: proposeBtn,
     })),
-    h('div.wrap.filters', whenTabs, chipGroup({ label: 'Kategori', options: session.rules.catalog.EVENT_CATEGORIES, value: '', onChange: (v) => { category = v; render(); } }), countEl),
+    h('div.wrap.filters', whenTabs, catBox, countEl),
     ribbonEl,
     captionEl,
     listEl,
@@ -65,11 +75,28 @@ export async function mount(root, params) {
   };
 
 
+  let loadNo = 0;
   async function load() {
-    try { all = await api.get('/api/events', past ? { past: 1 } : null); if (past) all.reverse(); }
-    catch (e) { errorToast(e); all = []; }
+    const no = ++loadNo, wasPast = past;
+    // Şehir etkinlikleri gelmezse kampüs takvimi yine açılır.
+    const [own, city] = await Promise.allSettled([api.get('/api/events', past ? { past: 1 } : null), past ? null : api.get('/api/events/sehir')]);
+    if (no !== loadNo) return; // bu arada sekme değişti
+    if (own.status === 'rejected') errorToast(own.reason);
+    all = own.value || [];
+    if (wasPast) all.reverse();
+    else all = [...all, ...(city.value?.items || [])].sort((a, b) => a.startsAt - b.startsAt);
     ribbonEl.hidden = past; captionEl.hidden = past;
+    renderCats();
     render();
+  }
+
+  function byDay(list) {
+    const groups = [];
+    for (const ev of list) {
+      const g = groups[groups.length - 1];
+      if (g && sameDay(g.t, ev.startsAt)) g.items.push(ev); else groups.push({ t: ev.startsAt, items: [ev] });
+    }
+    return groups;
   }
 
   function filtered() { return all.filter((e) => !category || e.category === category); }
@@ -104,17 +131,13 @@ export async function mount(root, params) {
       h('p.caption-title', ev.title),
       h('p.caption-meta', `${ev.place}. ${ev.org}.`),
       h('div.caption-actions',
-        h('button.btn.btn-ink', { type: 'button', onClick: () => open(ev) }, 'Ayrıntılar ve katılım'),
+        h('button.btn.btn-ink', { type: 'button', onClick: () => open(ev) }, ev.city ? 'Ayrıntılar' : 'Ayrıntılar ve katılım'),
         mapButton(ev))));
   }
 
   function renderList() {
     const list = filtered();
-    const groups = [];
-    for (const ev of list) {
-      const g = groups[groups.length - 1];
-      if (g && sameDay(g.t, ev.startsAt)) g.items.push(ev); else groups.push({ t: ev.startsAt, items: [ev] });
-    }
+    const groups = byDay(list);
     const now = Date.now();
     fill(listEl, h('h2.block-title.calendar-title', past ? 'Geçmiş etkinlikler' : 'Takvim'), ...groups.map((g) => h('section.day', { 'aria-label': dayLabel(g.t) },
       h('h3.day-label', dayLabel(g.t)),
@@ -132,7 +155,7 @@ export async function mount(root, params) {
               ev.proposed ? h('span.tag', 'Öğrenci önerisi') : null,
               h('span.tag', ev.category),
               ev.mine?.checkedIn ? h('span.tag.tag-ink', 'Katıldın') : ev.mine?.going ? h('span.tag.tag-ink', 'Katılıyorsun') : null,
-              h('span.ev-going', ev.capacity ? `${ev.going}/${ev.capacity}` : `${ev.going} kişi`))),
+              ev.city ? h('span.ev-going', 'Şehirde') : h('span.ev-going', ev.capacity ? `${ev.going}/${ev.capacity}` : `${ev.going} kişi`))),
           mapButton(ev, { compact: true }));
         if (ev.featured) {
           const p = posterComposite(ev, 260);

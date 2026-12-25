@@ -2,22 +2,16 @@ import { h, fill } from '../lib/dom.js';
 import { placeIcon } from '../ui/map-icons.js';
 import { api } from '../lib/api.js';
 import { session, refreshSession } from '../lib/session.js';
-import { ago, dateShort } from '../lib/format.js';
+import { ago } from '../lib/format.js';
 import { toast, errorToast, lockPanel, reportBox, confirmAction } from '../ui/components.js';
 import { CATS, KINDS, TIP_TAGS, FIX_FIELDS, PRICE_LABEL, PRICE_MIN_REPORTS, openState, openLabel, hoursText, dayName, kindsOf } from '../../shared/civar.js';
 
 /*
  * Mekân kartı: haritada seçilen yerin ayrıntıları.
- * Bilginin kaynağı her zaman yazılır: ekip ya da okul bilgisi, OpenStreetMap ya da öğrenci önerisi.
+ * Kaynak notu yazılmaz (atıf haritanın köşesinde); yalnızca öğrencilerin eklediği yerler etiketlenir.
  * Öğrencilerin bildirimleri (fiyat, etiketler) sayılarıyla gösterilir; tek bir kişinin bildirimi
  * kesin bilgi gibi sunulmaz.
  */
-
-export function sourceInfo(p, cfg) {
-  if (p.source === 'ogrenci') return { badge: 'Öğrenci önerisi', tone: 'community', text: 'Bir öğrenci önerdi, moderatör yayımladı. Bilgiler yerinde doğrulanmadı.' };
-  if (p.source === 'osm') return { badge: 'OpenStreetMap', tone: 'osm', text: 'Kaynak: OpenStreetMap katkıcıları (ODbL lisansı).' };
-  return { badge: cfg.dataKind === 'sample' ? 'Örnek veri' : 'Ekip bilgisi', tone: 'team', text: cfg.dataKind === 'sample' ? 'Avlu örnek verisi: bu yer ve bilgileri hayalidir.' : 'Bilgiler Avlu ekibi ve okul birimlerinden.' };
-}
 
 export async function renderPlace(body, id, ctx) {
   const lite = ctx.st.places.find((p) => p.id === id);
@@ -35,7 +29,6 @@ export async function renderPlace(body, id, ctx) {
   if (ctx.st.sel?.id !== id) return; // bu arada başka bir yer seçildi
   const k = KINDS[p.kind] || KINDS.diger;
   const cat = CATS[p.cat];
-  const src = sourceInfo(p, ctx.cfg);
   const os = openState(p.hours);
   const walk = ctx.walkFrom(p.at);
   const today = new Date().getDay();
@@ -44,7 +37,7 @@ export async function renderPlace(body, id, ctx) {
   const card = h('article.cv-card', { dataset: { ink: cat.ink } },
     back,
     h('p.cv-card-kicker', h('span.cv-glyph', { 'aria-hidden': 'true', class: p.source === 'ogrenci' ? 'is-community' : '' }, placeIcon(p.kind)), `${cat.label} · ${k.label}`,
-      h('span.src-badge', { dataset: { tone: src.tone } }, src.badge)),
+      p.source === 'ogrenci' ? h('span.src-badge', { dataset: { tone: 'community' } }, 'Öğrenci ekledi') : null),
     h('h2.cv-card-title', { tabindex: '-1' }, p.name),
     h('p.cv-open', { class: os.known ? (os.open ? 'is-open' : 'is-closed') : '' }, h('span.open-dot', { 'aria-hidden': 'true' }), openLabel(os)),
     h('p.cv-addr', p.address),
@@ -53,17 +46,20 @@ export async function renderPlace(body, id, ctx) {
       h('button.btn.btn-ink', { type: 'button', onClick: () => ctx.planTo({ placeId: p.id, name: p.name, at: p.at }) }, 'Buraya nasıl giderim?'),
       h('button.btn.btn-quiet', { type: 'button', onClick: () => ctx.flyTo(p.at, 17.4) }, 'Haritada göster')),
     h('dl.cv-facts',
-      h('div', h('dt', 'Yürüme'), h('dd', `yaklaşık ${walk} dk`, h('small', `Başlangıç: ${ctx.origin().label}. ${ctx.walkNote(p.at)}`))),
+      h('div', h('dt', 'Yürüme'), h('dd', `yaklaşık ${walk} dk`, h('small', `Başlangıç: ${ctx.origin().label}`))),
       p.nearestStops.length ? h('div', h('dt', 'En yakın durak'), h('dd', `${p.nearestStops[0].name}, ${p.nearestStops[0].min} dk`,
         h('span.route-chips', p.nearestStops[0].routes.map((rid) => routeChip(ctx.routesById.get(rid)))))) : null),
     ctx.walkBlock?.(p.at, p.name),
     p.updates.length ? h('section.cv-updates', { 'aria-label': 'Güncellemeler' }, p.updates.slice().reverse().map((u) => h('p', h('b', `Güncelleme, ${ago(u.at)}: `), u.text))) : null,
-    hoursBlock(p, today, src),
+    hoursBlock(p, today),
     priceBlock(p, rerender, ctx),
-    p.features.length ? h('section.cv-sec', h('h3.cv-sec-title', 'Bilgiler'), h('ul.cv-features', p.features.map((f) => h('li', f))), h('p.fine', src.text)) : null,
+    p.features.length ? h('section.cv-sec', h('h3.cv-sec-title', 'Bilgiler'), h('ul.cv-features', p.features.map((f) => h('li', f)))) : null,
     tipsBlock(p, 'place', rerender, ctx),
     fixBlock(p, rerender, ctx),
-    h('p.cv-source', src.text, p.checkedAt ? ` Son kontrol: ${dateShort(p.checkedAt)}.` : ' Henüz yerinde kontrol edilmedi.'),
+    p.isMine
+      ? confirmAction({ label: 'Yeri kaldır', question: 'Eklediğin yer haritadan kalkar.', confirmLabel: 'Evet, kaldır',
+        onConfirm: async () => { try { await api.post(`/api/civar/places/${p.id}/delete`); toast('Yer haritadan kaldırıldı.'); ctx.back(); ctx.refresh(); } catch (e) { errorToast(e); } } })
+      : p.source === 'ogrenci' && session.me ? reportBox('place', p.id) : null,
   );
   fill(body, card);
 }
@@ -75,18 +71,17 @@ export const routeChip = (r) => (r ? h('span.route-chip', {
   style: r.color ? { '--c': `#${r.color}`, '--on-c': onColor(r.color) } : null,
 }, r.short) : null);
 
-function hoursBlock(p, today, src) {
+function hoursBlock(p, today) {
   if (!p.hours) {
     return h('section.cv-sec', h('h3.cv-sec-title', 'Çalışma saatleri'),
-      p.hoursText ? h('p', h('b', p.source === 'ogrenci' ? 'Öneren öğrenciye göre: ' : 'Kaynakta yazan: '), p.hoursText) : h('p.fine', 'Saat bilgisi yok. Biliyorsan aşağıdan bildirebilirsin.'));
+      p.hoursText ? h('p', p.hoursText) : h('p.fine', 'Saat bilgisi yok. Biliyorsan aşağıdan bildirebilirsin.'));
   }
   const order = [1, 2, 3, 4, 5, 6, 0];
   return h('section.cv-sec', h('h3.cv-sec-title', 'Çalışma saatleri'),
     h('table.cv-hours', h('caption.sr-only', 'Haftalık çalışma saatleri'),
       h('tbody', order.map((d) => h('tr', { class: d === today ? 'is-today' : '' },
         h('th', { scope: 'row' }, dayName(d), d === today ? h('span.sr-only', ' (bugün)') : null),
-        h('td', hoursText(p.hours[d])))))),
-    h('p.fine', src.tone === 'team' && p.source !== 'osm' ? 'Saatler değişmiş olabilir; tatillerde farklı olabilir.' : 'Saatler kaynağındaki bilgiye göre; değişmiş olabilir.'));
+        h('td', hoursText(p.hours[d])))))));
 }
 
 function priceBlock(p, rerender, ctx) {
@@ -108,8 +103,7 @@ function priceBlock(p, rerender, ctx) {
         catch (err) { errorToast(err); btn.disabled = false; }
       },
     }, `${'₺'.repeat(lv)} ${PRICE_LABEL[lv]}`)));
-  return h('section.cv-sec', h('h3.cv-sec-title', 'Fiyat'), summary, control,
-    h('p.fine', 'Fiyatlar ve öğrenci indirimleri doğrulanmadığı için tutar gösterilmez; yalnızca öğrencilerin bildirdiği seviye.'));
+  return h('section.cv-sec', h('h3.cv-sec-title', 'Fiyat'), summary, control);
 }
 
 /** Öğrenci notları: hem mekânlar hem duraklar için. */
@@ -148,7 +142,6 @@ export function tipsBlock(p, targetType, rerender, ctx) {
     : h('p.fine', targetType === 'place' ? 'Henüz not yok. İlk notu sen yaz: neyi önerirsin, nelere dikkat etmeli?' : 'Bu durak için henüz ipucu yok.');
 
   return h('section.cv-sec', h('h3.cv-sec-title', targetType === 'place' ? 'Öğrencilerin notları' : 'Öğrencilerin ipuçları'),
-    h('p.fine', 'Notlar öğrencilerin kişisel deneyimidir; ekip tarafından doğrulanmaz.'),
     head, tags, items, tipForm(p, targetType, rerender, ctx));
 }
 
@@ -214,9 +207,10 @@ function fixBlock(p, rerender, ctx) {
   return wrap;
 }
 
-/* ---------- yeni yer önerisi ---------- */
+/* ---------- yer ekleme ---------- */
 export function renderSuggest(body, ctx) {
   let at = null;
+  const setAt = (c) => { at = c; ctx.setDraft(c); renderWhere(); };
   const err = h('p.form-error', { role: 'alert' });
   const where = h('p.cv-where');
   const name = h('input.input', { id: 'sg-name', maxlength: '60', required: true, autocomplete: 'off' });
@@ -231,13 +225,14 @@ export function renderSuggest(body, ctx) {
   fillKinds();
   const address = h('input.input', { id: 'sg-addr', maxlength: '100', placeholder: 'Ör. Fırın Sokak girişi, eczanenin yanı' });
   const hours = h('input.input', { id: 'sg-hours', maxlength: '80', placeholder: 'Ör. Hafta içi 08.00 ile 20.00 arası' });
-  const desc = h('textarea.textarea', { id: 'sg-desc', rows: '3', maxlength: '300', placeholder: 'Neden öneriyorsun? Öğrenciler için neden faydalı?' });
-  const send = h('button.btn.btn-c', { type: 'submit' }, 'Öneriyi gönder');
+  const desc = h('textarea.textarea', { id: 'sg-desc', rows: '3', maxlength: '300', minlength: '10', required: true, placeholder: 'Ör. Ucuz fotokopi, öğle arasında da açık.' });
+  const send = h('button.btn.btn-c', { type: 'submit' }, 'Haritaya ekle');
   const renderWhere = () => fill(where, at
     ? h('span', h('b', 'Yeri işaretlendi. '), h('button.link-btn', { type: 'button', onClick: pick }, 'Yeniden işaretle'))
     : h('span', 'Yer henüz işaretlenmedi. ', h('button.btn.btn-quiet', { type: 'button', onClick: pick }, 'Haritada işaretle')));
   function pick() {
-    ctx.startPick({ title: 'Önerdiğin yer nerede?', confirm: 'Yer burası', at: at || ctx.map.center(), onPick: (c) => { at = c; renderWhere(); ctx.expand(); name.focus(); } });
+    ctx.setDraft(null);
+    ctx.startPick({ title: 'Yer nerede?', confirm: 'Yer burası', at: at || ctx.map.center(), onPick: (c) => { setAt(c); ctx.expand(); name.focus(); }, onCancel: () => ctx.setDraft(at) });
   }
   renderWhere();
   const form = h('form.form', {
@@ -246,10 +241,11 @@ export function renderSuggest(body, ctx) {
       if (!at) { err.textContent = 'Önce yeri haritada işaretle.'; return; }
       send.disabled = true;
       try {
-        await api.post('/api/civar/suggestions', { name: name.value, cat: cat.value, kind: kind.value, at, address: address.value, hoursText: hours.value, desc: desc.value });
-        toast('Önerin moderatörlere iletildi. Yayımlanırsa 10 puan kazanırsın.');
-        renderMine();
-        form.reset(); at = null; renderWhere(); fillKinds(); send.disabled = false;
+        const r = await api.post('/api/civar/suggestions', { name: name.value, cat: cat.value, kind: kind.value, at, address: address.value, hoursText: hours.value, desc: desc.value });
+        toast('Yer haritaya eklendi.');
+        ctx.setDraft(null);
+        await ctx.refresh();
+        ctx.select('place', r.placeId);
       } catch (ex) { err.textContent = ex.message; send.disabled = false; }
     },
   },
@@ -258,20 +254,19 @@ export function renderSuggest(body, ctx) {
   h('div.form-row', h('div.field', h('label', { for: 'sg-cat' }, 'Kategori'), cat), h('div.field', h('label', { for: 'sg-kind' }, 'Türü'), kind)),
   h('div.field', h('label', { for: 'sg-addr' }, 'Adres tarifi'), address),
   h('div.field', h('label', { for: 'sg-hours' }, 'Çalışma saatleri (biliyorsan)'), hours),
-  h('div.field', h('label', { for: 'sg-desc' }, 'Açıklama'), desc, h('p.hint', 'Reklam, bağlantı ve telefon numarası içeren öneriler yayımlanmaz.')),
+  h('div.field', h('label', { for: 'sg-desc' }, 'Açıklama'), desc, h('p.hint', 'En az 10 karakter. Reklam, bağlantı ve telefon numarası yayımlanmaz.')),
   err, send);
   const mine = h('div.cv-mine');
   async function renderMine() {
     try {
       const list = await api.get('/api/civar/suggestions/mine');
-      const S = { pending: 'Moderatör kontrolünde', published: 'Yayımlandı', rejected: 'Yayımlanmadı' };
-      fill(mine, list.length ? [h('h3.cv-sec-title', 'Önerilerim'), h('ul.cv-mine-list', list.map((s) => h('li', h('b', s.name), h('span', { dataset: { status: s.status } }, S[s.status]), s.decisionNote ? h('span.fine', `Neden: ${s.decisionNote}`) : null)))] : null);
+      const S = { pending: 'Moderatör kontrolünde', published: 'Haritada', rejected: 'Yayımlanmadı', removed: 'Kaldırıldı' };
+      fill(mine, list.length ? [h('h3.cv-sec-title', 'Eklediklerim'), h('ul.cv-mine-list', list.map((s) => h('li', h('b', s.name), h('span', { dataset: { status: s.status } }, S[s.status]), s.decisionNote ? h('span.fine', `Neden: ${s.decisionNote}`) : null)))] : null);
     } catch { /* öneri listesi yüklenemezse form yine çalışır */ }
   }
   fill(body, h('article.cv-card',
     h('button.cv-back', { type: 'button', onClick: () => { ctx.stopPick(); ctx.back(); } }, h('span', { 'aria-hidden': 'true' }, '←'), ' Tüm yerler'),
-    h('h2.cv-card-title', 'Yeni yer öner'),
-    h('p.fine', 'Önerin moderatör kontrolünden sonra haritada "öğrenci önerisi" olarak görünür. Bilgiler yerinde doğrulanmadığı için kartında bu açıkça yazar.'),
+    h('h2.cv-card-title', 'Yer ekle'),
     form, mine));
   renderMine();
   pick();

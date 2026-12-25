@@ -22,7 +22,7 @@ import { parseYear } from '../shared/sinif.js';
  *   AVLU_OIDC_NUMBER_CLAIM   öğrenci numarasının alanı (ör. "employeeId", "preferred_username")
  *   AVLU_OIDC_DEPT_CLAIM     bölüm alanı (ör. "department")
  *   AVLU_OIDC_YEAR_CLAIM     sınıf alanı (ör. "extension_sinif"; 3, "3. sınıf", "Hazırlık", "Yüksek lisans" anlaşılır)
- *   Bölüm ve sınıf her girişte okuldan güncellenir; okuldan geliyorsa öğrenci profilde değiştiremez.
+ *   Bölüm ve sınıf her girişte okuldan güncellenir; öğrenci profilde değiştiremez.
  */
 const STATE_TTL = 10 * 60000;
 const CLOCK_SKEW = 120; // sn

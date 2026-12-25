@@ -8,8 +8,7 @@ import { placeIcon, buildingIcon, pointIcon } from '../ui/map-icons.js';
  * Kampüs: bina rehberi. "Bilgisayar Mühendisliği hangi binada?", "Yemekhane nerede?" sorularına cevap.
  * Liste her zaman haritayla eş: 2B'de bina tabanları, 3B'de yükseltilmiş binalar aynı seçimi gösterir.
  *
- * Kaynak dürüstçe yazılır: bina tabanı ve adı OpenStreetMap'ten, bölüm ve hizmet listeleri okulun ya da
- * ekibin bilgi dosyasından. Bölüm listesi okulun resmî listesiyle karşılaştırılmadıysa kartta söylenir.
+
  */
 
 const GROUP_ORDER = ['fakulte', 'yemek', 'saglik', 'idari', 'kultur', 'spor', 'arastirma', 'konaklama', 'ibadet', 'teknik', 'diger'];
@@ -68,7 +67,8 @@ export function renderKampus(body, ctx) {
     countEl.textContent = `${list.length} bina`;
     const groups = GROUP_ORDER.map((k) => [k, list.filter((b) => b.kind === k).sort((a, b) => a.name.localeCompare(b.name, 'tr', { numeric: true }))]).filter(([, l]) => l.length);
     fill(listEl,
-      ...(!f.kind && points.length ? [h('li.kp-group', { 'aria-hidden': 'true' }, 'Giriş ve güvenlik'), ...points.map((pt) => pointRow(pt, ctx))] : []),
+      ...(f.kind ? [] : [['Giriş ve güvenlik', points.filter((pt) => pt.type !== 'kafe')], ['Yeme içme', points.filter((pt) => pt.type === 'kafe')]]
+        .flatMap(([title, l]) => (l.length ? [h('li.kp-group', { 'aria-hidden': 'true' }, title), ...l.map((pt) => pointRow(pt, ctx))] : []))),
       ...groups.flatMap(([k, l]) => [
       f.kind ? null : h('li.kp-group', { 'aria-hidden': 'true' }, BUILDING_KINDS[k].label),
       ...l.map((b) => buildingRow(b, ctx)),
@@ -103,19 +103,13 @@ export function renderKampus(body, ctx) {
         : h('p.kp-home-note', 'Binası haritada henüz işaretli değil.'))
     : me?.dept && me.year && ys.length > 1 ? h('p.kp-home-miss.fine', `"${me.dept}" için yerleşke bilgisi bulunamadı; ana kampüs gösteriliyor.`) : null;
 
-  const unnamed = c.buildings.length - named.length;
   fill(body,
     switcher,
     homeCard,
     view3d,
     h('div.cv-filters', h('label.sr-only', { for: 'kp-q' }, 'Bina ya da bölüm ara'), input, chips),
     h('div.cv-list-head', countEl, h('span', 'Haritada da seçebilirsin')),
-    listEl,
-    h('section.cv-sec.kp-about',
-      h('h2.cv-sub', 'Bu rehber nereden geliyor?'),
-      c.note ? h('p.fine', c.note) : null,
-      h('p.fine', `Haritada ${c.buildings.length} bina var; ${unnamed ? `${unnamed} tanesinin adı henüz kayıtlı değil. ` : ''}Kat sayısı kaynakta yoksa türüne göre tahmin edildi.`),
-      c.source?.attribution ? h('p.fine', `Bina tabanları: ${c.source.attribution}${c.source.license ? ` (${c.source.license})` : ''}.`) : null));
+    listEl);
   renderRows();
   // Yürüme süreleri sonradan gelince yalnızca satırlar yenilenir (arama kutusundaki odak ve yazı korunur).
   ctx.refreshKampusRows = renderRows;
@@ -135,7 +129,7 @@ function pointRow(pt, ctx) {
   h('span.cv-row-main', h('span.cv-row-name', pt.name), h('span.cv-row-meta', [t.label, `${ctx.walkFrom(pt.at)} dk yürüme`].join(' · ')))));
 }
 
-/** Kapı, güvenlik ya da acil girişi kartı. */
+/** Kapı, güvenlik, acil girişi ya da kafe kartı. */
 export function renderPoint(body, id, ctx) {
   const c = ctx.campus();
   const back = h('button.cv-back', { type: 'button', onClick: () => ctx.back() }, h('span', { 'aria-hidden': 'true' }, '←'), ' Kampüs');
@@ -147,8 +141,7 @@ export function renderPoint(body, id, ctx) {
   const b = pt.building ? c.buildings.find((x) => x.id === pt.building) : null;
   fill(body, h('article.cv-card', { dataset: { ink: t.ink } },
     back,
-    h('p.cv-card-kicker', h('span.cv-glyph', { 'aria-hidden': 'true' }, pointIcon(pt.type)), t.label,
-      h('span.src-badge', { dataset: { tone: pt.source === 'osm' ? 'osm' : 'team' } }, pt.source === 'osm' ? 'OpenStreetMap' : 'Okul bilgisi')),
+    h('p.cv-card-kicker', h('span.cv-glyph', { 'aria-hidden': 'true' }, pointIcon(pt.type)), t.label),
     h('h2.cv-card-title', { tabindex: '-1' }, pt.name),
     pt.desc ? h('p.cv-desc', pt.desc) : null,
     h('div.cv-actions',
@@ -157,11 +150,8 @@ export function renderPoint(body, id, ctx) {
         : h('button.btn.btn-quiet', { type: 'button', onClick: () => ctx.flyTo(pt.at, 18) }, 'Haritada göster')),
     h('dl.cv-facts',
       pt.hours ? h('div', h('dt', 'Saat'), h('dd', pt.hours)) : null,
-      h('div', h('dt', 'Yürüme'), h('dd', `yaklaşık ${ctx.walkFrom(pt.at)} dk`, h('small', `Başlangıç: ${ctx.origin().label}. ${ctx.walkNote(pt.at)}`))),
-      stop ? h('div', h('dt', 'En yakın durak'), h('dd', stop.name, h('small', `${stop.min} dk yürüme`))) : null),
-    h('p.cv-source', pt.source === 'osm'
-      ? `Konum: OpenStreetMap katkıcıları${pt.osm ? ` (${pt.osm})` : ''}. Kapının açık olduğu saatler kaynakta yok.`
-      : 'Konum ve açıklama: okulun ya da Avlu ekibinin bilgisi.')));
+      h('div', h('dt', 'Yürüme'), h('dd', `yaklaşık ${ctx.walkFrom(pt.at)} dk`, h('small', `Başlangıç: ${ctx.origin().label}`))),
+      stop ? h('div', h('dt', 'En yakın durak'), h('dd', stop.name, h('small', `${stop.min} dk yürüme`))) : null)));
   body.querySelector('.cv-card-title')?.focus();
 }
 
@@ -206,31 +196,27 @@ export function renderBuilding(body, id, ctx) {
 
   fill(body, h('article.cv-card.kp-card', { dataset: { ink: k.ink } },
     back,
-    h('p.cv-card-kicker', h('span.cv-glyph', { 'aria-hidden': 'true' }, buildingIcon(b.kind)), k.label,
-      h('span.src-badge', { dataset: { tone: b.source === 'info' ? 'team' : 'osm' } }, b.source === 'info' ? (ctx.cfg.dataKind === 'sample' ? 'Örnek veri' : 'Okul bilgisi') : 'OpenStreetMap')),
+    h('p.cv-card-kicker', h('span.cv-glyph', { 'aria-hidden': 'true' }, buildingIcon(b.kind)), k.label),
     h('h2.cv-card-title', { tabindex: '-1' }, name),
     b.desc ? h('p.cv-desc', b.desc) : null,
-    !b.name ? h('p.cv-desc', 'Bu binanın adı ne OpenStreetMap\'te ne de okulun bilgi dosyasında var. Biliyorsan Avlu ekibine yazabilirsin.') : null,
+    !b.name ? h('p.cv-desc', 'Bu binanın adını biliyorsan Avlu ekibine yazabilirsin.') : null,
     h('div.cv-actions',
       h('button.btn.btn-ink', { type: 'button', onClick: () => ctx.planTo({ name, at: b.at }) }, 'Buraya nasıl giderim?'),
       ctx.can3d()
         ? h('button.btn.btn-quiet', { type: 'button', onClick: () => ctx.show3d(b.id) }, ctx.st.view3d ? '3B\'de yaklaş' : '3B\'de göster')
         : h('button.btn.btn-quiet', { type: 'button', onClick: () => ctx.flyTo(b.at, 17.6) }, 'Haritada göster')),
     h('dl.cv-facts',
-      h('div', h('dt', 'Kat'), h('dd', `${b.levels} kat`, h('small', b.levelsEstimated ? 'Tahmini: kaynakta kat sayısı yok.' : 'Kaynakta yazan kat sayısı.'))),
-      h('div', h('dt', 'Yürüme'), h('dd', `yaklaşık ${ctx.walkFrom(b.at)} dk`, h('small', `Başlangıç: ${ctx.origin().label}. ${ctx.walkNote(b.at)}`))),
+      h('div', h('dt', 'Kat'), h('dd', `${b.levels} kat`, b.levelsEstimated ? h('small', 'Tahmini') : null)),
+      h('div', h('dt', 'Yürüme'), h('dd', `yaklaşık ${ctx.walkFrom(b.at)} dk`, h('small', `Başlangıç: ${ctx.origin().label}`))),
       stop ? h('div', h('dt', 'En yakın durak'), h('dd', stop.name, h('small', `${stop.min} dk yürüme`))) : null),
     b.units.length ? h('section.cv-sec',
       h('h3.cv-sec-title', `Bölümler ve birimler (${b.units.length})`),
-      h('ul.kp-units', b.units.map((u) => h('li', u))),
-      c.unitsVerified ? null : h('p.cv-tnote', 'Bu liste okulun resmî bölüm listesiyle henüz karşılaştırılmadı. Bir bölüm başka binaya taşındıysa ya da eksikse bize bildir.')) : null,
+      h('ul.kp-units', b.units.map((u) => h('li', u)))) : null,
     b.services.length ? h('section.cv-sec', h('h3.cv-sec-title', 'Binada neler var?'), h('ul.cv-features', b.services.map((s) => h('li', s)))) : null,
     b.places?.length ? h('section.cv-sec', h('h3.cv-sec-title', 'Bu binadaki yerler'),
       h('ul.kp-chips', b.places.map((p) => h('li', h('button.chip', { type: 'button', onClick: () => ctx.select('place', p.id) }, placeIcon(p.kind), ` ${p.name}`))))) : null,
     near.length ? h('section.cv-sec', h('h3.cv-sec-title', 'Yakındaki binalar'),
-      h('ul.kp-near', near.map(({ x, d }) => h('li', h('button.link-btn', { type: 'button', onClick: () => ctx.select('building', x.id) }, x.short || x.name), h('small', ` ${Math.round(d / 10) * 10} m`))))) : null,
-    h('p.cv-source', b.source === 'info' ? 'Ad, bölümler ve hizmetler: okulun bilgi dosyası. ' : 'Ad: OpenStreetMap. ',
-      `Bina tabanı: ${c.source?.attribution || 'OpenStreetMap katkıcıları'}.`)));
+      h('ul.kp-near', near.map(({ x, d }) => h('li', h('button.link-btn', { type: 'button', onClick: () => ctx.select('building', x.id) }, x.short || x.name), h('small', ` ${Math.round(d / 10) * 10} m`))))) : null));
 }
 
 function nearestStop(at, ctx) {

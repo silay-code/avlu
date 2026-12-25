@@ -49,7 +49,7 @@ export function sheet({ title, ink = 'ink', onClose, wide = false, label }) {
 export const closeSheet = () => openSheet?.close('replace');
 
 /* ---------- Bildirim: katkı damgası ---------- */
-export const RULE_INK = { event_checkin: 'pink', help_resolved: 'green', answer_accepted: 'green', note_useful: 'green', swap_completed: 'yellow', place_published: 'orange', tip_useful: 'orange', place_fix: 'orange', task: 'ink', reversal: 'ink' };
+export const RULE_INK = { event_checkin: 'pink', event_full: 'pink', help_resolved: 'green', answer_accepted: 'green', note_useful: 'green', swap_completed: 'yellow', place_published: 'orange', tip_useful: 'orange', place_fix: 'orange', task: 'ink', reversal: 'ink' };
 export function toast(message, { award, tone } = {}) {
   // Açık bir panel varsa bildirim onun içine yazılır; aksi hâlde modal katmanın altında kalırdı.
   const layer = document.querySelector('dialog[open]:not(.is-leaving)') || document.body;

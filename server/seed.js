@@ -2,16 +2,17 @@
  * ÖRNEK VERİ. Gerçek öğrenci, etkinlik veya duyuru içermez.
  * Tarihler çalıştırma anına göre hesaplanır; böylece prototip her açıldığında "yaklaşan" etkinlikler görünür.
  *
- * Yoklama kodları: her etkinliğin rastgele bir gizli anahtarı var; kod bu anahtardan 5 dakikada bir
- * yeniden üretilir (shared/checkin.js). Kodu yalnızca etkinliği düzenleyen kulübün görevlisi görür.
- * Demo: Elif Kaya, Yazılım Kulübü görevlisidir; "Gece Kodlama Maratonu" panelinde güncel kodu görür.
+ * Yoklama (shared/checkin.js): Elif Kaya, Yazılım Kulübü görevlisidir ve üç örneği de o yönetir:
+ *   "Gece Kodlama Maratonu"  büyük, sürüyor: giriş kodunu yansıtır
+ *   "Kod Okuma Buluşması"    küçük, sürüyor: öğrencilerin QR kodunu okutur
+ *   "Açık Kaynak Atölyesi"   büyük, bitti: yoklama sonuçlarını değerlendirip kesinleştirir
  * Mert Demir, Öğrenci Konseyi moderatörüdür.
  */
 import { newSecret } from '../shared/checkin.js';
 import * as civar from './civar-data.js';
 
 /** Örnek verinin yapısı değişince artar; sunucu eski sürümdeki demo verisini yeniden oluşturur. */
-export const SEED_VERSION = 10;
+export const SEED_VERSION = 13;
 
 const H = 3600000, D = 24 * H, M = 60000;
 
@@ -22,7 +23,7 @@ export function seed(now, sha256) {
 
   const users = [
     { id: 'u1', firstName: 'Deniz', lastName: 'Aydın', studentNo: '2025001', dept: 'Mimarlık', year: 1, demo: true, demoNote: 'İki günlük hesap. Takas henüz kilitli.', createdAt: now - 2 * D, verified: true },
-    { id: 'u2', firstName: 'Elif', lastName: 'Kaya', studentNo: '2023114', dept: 'Bilgisayar Mühendisliği', year: 3, demo: true, demoNote: 'Yazılım Kulübü görevlisi: Gece Kodlama Maratonu\'nun yoklama kodunu görür. Takas teklifi verebilir, ilan açamaz.', organizes: ['Yazılım Kulübü'], createdAt: now - 41 * D, verified: true },
+    { id: 'u2', firstName: 'Elif', lastName: 'Kaya', studentNo: '2023114', dept: 'Bilgisayar Mühendisliği', year: 3, demo: true, demoNote: 'Yazılım Kulübü görevlisi: kulübün etkinliklerinde yoklama alır ve sonuçları kesinleştirir. Takas teklifi verebilir, ilan açamaz.', organizes: ['Yazılım Kulübü'], createdAt: now - 41 * D, verified: true },
     { id: 'u3', firstName: 'Mert', lastName: 'Demir', studentNo: '2022087', dept: 'İktisat', year: 4, demo: true, demoNote: 'Öğrenci Konseyi moderatörü: şikâyetleri inceler, Konsey adına duyuru yayımlar. Tüm özellikler açık.', roles: ['moderator', 'duyuru_yayinci'], publishesAs: 'Öğrenci Konseyi', createdAt: now - 400 * D, verified: true },
     { id: 'u4', firstName: 'Zeynep', lastName: 'Arslan', studentNo: '2024031', dept: 'Moleküler Biyoloji', year: 2, createdAt: now - 200 * D, verified: true },
     { id: 'u5', firstName: 'Can', lastName: 'Yıldız', studentNo: '2023205', dept: 'Elektrik-Elektronik Müh.', year: 3, createdAt: now - 300 * D, verified: true },
@@ -31,11 +32,10 @@ export function seed(now, sha256) {
     { id: 'u8', firstName: 'Selin', lastName: 'Öztürk', studentNo: '2024099', dept: 'Endüstri Mühendisliği', year: 2, createdAt: now - 150 * D, verified: true },
     // Ana kampüs dışındaki yerleşkeden bir öğrenci: Civar'ın Kampüs bölümü Teknik Bilimler MYO ile açılır.
     { id: 'u12', firstName: 'Kaan', lastName: 'Erdem', studentNo: '2026071', dept: 'Bilgisayar Programcılığı', year: 1, demo: true, demoNote: 'Denizli Teknik Bilimler MYO öğrencisi: Civar\'ın Kampüs bölümü kendi yerleşkesiyle açılır.', createdAt: now - 9 * D, verified: true },
-    // Yetkili: öğrenci değil, okulun görevlendirdiği personel. Kayıtları onaylar, görev verir.
-    { id: 'u9', firstName: 'Hülya', lastName: 'Tekin', email: 'ogrenci.isleri@ornek.edu.tr', dept: 'Öğrenci İşleri', demo: true, demoNote: 'Yetkili (Öğrenci İşleri): yeni kayıtları onaylar ya da reddeder, moderatör, duyuru yayıncısı ve kulüp görevlisi atar.', roles: ['yetkili'], createdAt: now - 900 * D, verified: true, approval: 'approved' },
-    // Kendi kaydını yapmış, yetkili onayını bekleyen öğrenciler (Yönetim sayfasındaki kuyruk).
-    { id: 'u10', firstName: 'Burak', lastName: 'Çelik', studentNo: '2026012', dept: 'Makine Mühendisliği', year: 1, createdAt: now - 3 * H, verified: false, approval: 'pending' },
-    { id: 'u11', firstName: 'Ece', lastName: 'Yalçın', studentNo: '2026048', dept: 'Hemşirelik', year: 1, createdAt: now - 26 * H, verified: false, approval: 'pending' },
+    // Yetkili: öğrenci değil, okulun görevlendirdiği personel. Görev verir.
+    { id: 'u9', firstName: 'Hülya', lastName: 'Tekin', email: 'ogrenci.isleri@ornek.edu.tr', dept: 'Öğrenci İşleri', demo: true, demoNote: 'Yetkili (Öğrenci İşleri): moderatör, duyuru yayıncısı ve kulüp görevlisi atar.', roles: ['yetkili'], createdAt: now - 900 * D, verified: true },
+    { id: 'u10', firstName: 'Burak', lastName: 'Çelik', studentNo: '2026012', dept: 'Makine Mühendisliği', year: 1, createdAt: now - 3 * H, verified: true },
+    { id: 'u11', firstName: 'Ece', lastName: 'Yalçın', studentNo: '2026048', dept: 'Hemşirelik', year: 1, createdAt: now - 26 * H, verified: true },
   ].map((u) => ({ email: `${u.studentNo}@ogrenci.ornek.edu.tr`, interests: [], follows: [], roles: [], organizes: [], ...u }));
   users[0].interests = ['Fotoğraf', 'Maket']; users[0].follows = ['Akademik takvim', 'Ulaşım'];
   users[1].interests = ['Yazılım', 'Fotoğraf']; users[1].follows = ['Akademik takvim', 'Kütüphane'];
@@ -47,12 +47,12 @@ export function seed(now, sha256) {
     return { id: 'e' + n, slug: o.slug, featured: false, capacity: null, ...o, checkinSecret: newSecret() };
   };
   const events = [
-    ev({ slug: 'gece-kodlama', title: 'Gece Kodlama Maratonu', org: 'Yazılım Kulübü', category: 'Kulüp', startsAt: now - 40 * M, endsAt: now + 5 * H, place: 'Mühendislik Fakültesi, Z-12', capacity: 80, featured: true,
+    ev({ slug: 'gece-kodlama', title: 'Gece Kodlama Maratonu', org: 'Yazılım Kulübü', category: 'Kulüp', startsAt: now - 40 * M, endsAt: now + 5 * H, place: 'Mühendislik Fakültesi, Z-12', capacity: 80, featured: true, size: 'buyuk', checkRadius: 150,
       summary: 'Sabaha kadar kendi projen üzerinde çalış; mentörler masa masa geziyor, çorba gece yarısı.',
       art: { ink: 'pink', shape: 'grid', word: 'GECE' } }),
-    ev({ slug: 'bahar-konseri', title: 'Bahar Şenliği Açılış Konseri', org: 'Öğrenci Konseyi', category: 'Kültür', startsAt: at(1, 19), endsAt: at(1, 22), place: 'Amfi Tiyatro', capacity: 1200, featured: true,
+    ev({ slug: 'yeni-yil-konseri', title: 'Yeni Yıl Konseri', org: 'Öğrenci Konseyi', category: 'Kültür', startsAt: at(1, 19), endsAt: at(1, 22), place: 'Amfi Tiyatro', capacity: 1200, featured: true,
       summary: 'Kampüs gruplarının ardından sürpriz bir konuk. Giriş öğrenci kimliğiyle.',
-      art: { ink: 'yellow', shape: 'sun', word: 'BAHAR' } }),
+      art: { ink: 'yellow', shape: 'sun', word: 'MÜZİK' } }),
     ev({ slug: 'cv-atolyesi', title: 'CV ve LinkedIn Atölyesi', org: 'Kariyer Merkezi', category: 'Kariyer', startsAt: at(1, 13), endsAt: at(1, 15), place: 'Kütüphane Seminer Salonu', capacity: 40,
       summary: 'Getirdiğin CV üzerinden birebir geri bildirim. Yer sınırlı.',
       art: { ink: 'blue', shape: 'stripes', word: 'CV' } }),
@@ -62,14 +62,14 @@ export function seed(now, sha256) {
     ev({ slug: 'kuantum-semineri', title: 'Kuantum Hesaplamaya Giriş', org: 'Fizik Bölümü', category: 'Akademik', startsAt: at(3, 15), endsAt: at(3, 17), place: 'Fen Fakültesi, B-201',
       summary: 'Konuk araştırmacıdan, matematik bilgisi gerektirmeyen bir giriş semineri.',
       art: { ink: 'blue', shape: 'orbit', word: 'QUBIT' } }),
-    ev({ slug: 'sahil-temizligi', title: 'Sahil Temizliği', org: 'Doğa Topluluğu', category: 'Gönüllülük', startsAt: at(4, 9), endsAt: at(4, 13), place: 'Buluşma: Ana kapı servis durağı', capacity: 50,
+    ev({ slug: 'camlik-temizligi', title: 'Çamlık Temizliği', org: 'Doğa Topluluğu', category: 'Gönüllülük', startsAt: at(4, 9), endsAt: at(4, 13), place: 'Buluşma: Ana kapı servis durağı', capacity: 50,
       summary: 'Eldiven ve çuval bizden. Servis 09.00\'da kalkıyor.',
-      art: { ink: 'green', shape: 'wave', word: 'KIYI' } }),
+      art: { ink: 'green', shape: 'wave', word: 'DOĞA' } }),
     ev({ slug: 'futbol-final', title: 'Fakülteler Arası Futbol Finali', org: 'Spor Birimi', category: 'Spor', startsAt: at(4, 17), endsAt: at(4, 19), place: 'Kampüs Stadı',
       summary: 'Mühendislik ve İktisat finalde. Tribün herkese açık.',
       art: { ink: 'pink', shape: 'ball', word: 'FİNAL' } }),
-    ev({ slug: 'film-gecesi', title: 'Açık Hava Film Gecesi', org: 'Sinema Kulübü', category: 'Kültür', startsAt: at(5, 20, 30), endsAt: at(5, 23), place: 'Çim Amfi',
-      summary: 'Yanına battaniye al. Film oylaması kulübün sayfasında.',
+    ev({ slug: 'film-gecesi', title: 'Kış Film Gecesi', org: 'Sinema Kulübü', category: 'Kültür', startsAt: at(5, 20, 30), endsAt: at(5, 23), place: 'Kongre Merkezi',
+      summary: 'Salonda, sıcak çay eşliğinde. Film oylaması kulübün sayfasında.',
       art: { ink: 'yellow', shape: 'arch', word: 'FİLM' } }),
     ev({ slug: 'staj-gunleri', title: 'Staj Günleri', org: 'Kariyer Merkezi', category: 'Kariyer', startsAt: at(6, 10), endsAt: at(6, 17), place: 'Kongre Merkezi', featured: true,
       summary: '30\'dan fazla kurum, yaz stajı başvuruları yerinde.',
@@ -87,6 +87,32 @@ export function seed(now, sha256) {
     ev({ slug: 'kampus-turu', title: 'Yeni Öğrenci Kampüs Turu', org: 'Öğrenci Konseyi', category: 'Kulüp', startsAt: now - 30 * D, endsAt: now - 30 * D + 2 * H, place: 'Ana kapı', art: { ink: 'pink', shape: 'arch', word: 'TUR' } }),
     ev({ slug: 'bilim-sohbet', title: 'Bilim Sohbetleri', org: 'Fen Fakültesi', category: 'Akademik', startsAt: now - 12 * D, endsAt: now - 12 * D + 2 * H, place: 'Fen Fakültesi', art: { ink: 'blue', shape: 'orbit', word: 'BİLİM' } }),
     ev({ slug: 'fidan', title: 'Fidan Dikimi', org: 'Doğa Topluluğu', category: 'Gönüllülük', startsAt: now - 6 * D, endsAt: now - 6 * D + 3 * H, place: 'Kuzey kampüs', art: { ink: 'green', shape: 'wave', word: 'FİDAN' } }),
+    // Yoklama örnekleri (Yazılım Kulübü)
+    ev({ slug: 'kod-okuma', title: 'Kod Okuma Buluşması', org: 'Yazılım Kulübü', category: 'Kulüp', startsAt: now - 20 * M, endsAt: now + 5 * H, place: 'Kütüphane Seminer Salonu', capacity: 25, size: 'kucuk',
+      summary: 'Açık kaynak bir projeyi birlikte okuyup tartışıyoruz. Bilgisayar getirmen gerekmez.',
+      art: { ink: 'blue', shape: 'stripes', word: 'OKU' } }),
+    ev({ slug: 'acik-kaynak', title: 'Açık Kaynak Atölyesi', org: 'Yazılım Kulübü', category: 'Kulüp', startsAt: now - 4 * H, endsAt: now - H, place: 'Mühendislik Fakültesi, Z-12', capacity: 120, size: 'buyuk', checkRadius: 150,
+      summary: 'İlk katkını adım adım birlikte gönderiyoruz.',
+      art: { ink: 'green', shape: 'grid', word: 'AÇIK' } }),
+  ];
+
+  // Biten atölyenin yoklaması: otomatik onaylı, onay bekleyen ve işaretli satırlar.
+  let ai = 0;
+  const A = (userId, entryMin, exitMin, entryLoc, exitLoc, flags = []) => {
+    const locs = [entryLoc, exitLoc].filter(Boolean);
+    const loc = ['disinda', 'verilmedi', 'icinde'].find((v) => locs.includes(v));
+    const auto = loc === 'icinde' && !flags.length;
+    return { id: 'at' + (++ai), eventId: 'e17', userId, method: 'kod', status: auto ? 'approved' : 'pending', auto, entryAt: now - 4 * H + entryMin * M, entryLoc, loc, flags,
+      ...(exitMin != null ? { exitAt: now - 4 * H + exitMin * M, exitLoc } : {}) };
+  };
+  const attendances = [
+    A('u4', 3, 172, 'icinde', 'icinde'),
+    A('u12', 5, null, 'icinde'),
+    A('u1', 6, 174, 'verilmedi', 'verilmedi'),
+    A('u6', 9, null, 'icinde', null, ['ayni_cihaz']),
+    A('u8', 10, null, 'icinde', null, ['ayni_cihaz']),
+    A('u7', 171, 173, 'icinde', 'icinde', ['kisa_sure']),
+    A('u5', 14, 176, 'disinda', 'disinda', ['alan_disi']),
   ];
 
   const announcements = [
@@ -173,10 +199,10 @@ export function seed(now, sha256) {
   const L = (userId, rule, ref, points, daysAgo, pairWith = null) => ({ id: 'g' + (++li), userId, rule, ref, points, pairWith, at: now - daysAgo * D, note: null });
   const ledger = [
     L('u1', 'task', 'profile', 5, 1.5), L('u1', 'task', 'follow', 5, 1.4),
-    L('u2', 'task', 'profile', 5, 40), L('u2', 'task', 'follow', 5, 40), L('u2', 'event_checkin', 'e13', 20, 30), L('u2', 'task', 'first_event', 10, 30),
+    L('u2', 'task', 'profile', 5, 40), L('u2', 'task', 'follow', 5, 40), L('u2', 'event_checkin', 'e13', 10, 30), L('u2', 'event_checkin', 'e14', 10, 12), L('u2', 'task', 'first_event', 10, 30),
     L('u2', 'help_resolved', 'p9', 30, 3.7, 'u5'), L('u2', 'task', 'first_help', 10, 3.7),
     L('u3', 'task', 'profile', 5, 380), L('u3', 'task', 'follow', 5, 380), L('u3', 'task', 'first_event', 10, 300),
-    L('u3', 'event_checkin', 'e13', 20, 30), L('u3', 'event_checkin', 'e14', 20, 12), L('u3', 'event_checkin', 'e15', 20, 6),
+    L('u3', 'event_checkin', 'e13', 10, 30), L('u3', 'event_checkin', 'e14', 10, 12), L('u3', 'event_checkin', 'e15', 10, 6),
     L('u3', 'help_resolved', 'x1', 30, 60, 'u6'), L('u3', 'help_resolved', 'x2', 30, 45, 'u4'), L('u3', 'task', 'first_help', 10, 60),
     L('u3', 'answer_accepted', 'x3', 10, 20, 'u8'), L('u3', 'answer_accepted', 'x4', 10, 14, 'u1'),
     L('u3', 'note_useful', 'x5', 8, 50), L('u3', 'note_useful', 'x6', 8, 25),
@@ -191,7 +217,7 @@ export function seed(now, sha256) {
   // Öğrenci etkinliği önerisi: Mert (moderatör) Moderasyon sayfasında yayımlayıp ya da reddedip deneyebilir.
   const eventProposals = [
     { id: 'ep1', status: 'pending', proposedBy: 'u7', createdAt: now - 5 * H, title: 'Matematik Kafesi: Bulmaca Akşamı', category: 'Akademik',
-      org: 'Matematik öğrencileri', place: 'Öğrenci Merkezi, 2. kat', startsAt: at(3, 18), endsAt: at(3, 20), capacity: 25,
+      org: 'Matematik öğrencileri', place: 'Öğrenci Merkezi, 2. kat', startsAt: at(3, 18), endsAt: at(3, 20), capacity: 25, size: 'kucuk',
       summary: 'Masa masa mantık ve olasılık bulmacaları. Çözümleri birlikte tartışıyoruz; matematik bölümünden olmak gerekmez.',
       art: { ink: 'blue', shape: 'checker', word: 'BULMACA' } },
   ];
@@ -203,9 +229,10 @@ export function seed(now, sha256) {
   ];
 
   // seededAt: örnek tarihler bu ana göre hesaplandı; sunucu eskiyen demo verisini buna bakarak yeniler.
-  return { seededAt: now, seedVersion: SEED_VERSION, users, events, announcements, listings, offers, reports, posts, responses, eventMessages, eventProposals, notifications, ledger, rsvps: [
+  return { seededAt: now, seedVersion: SEED_VERSION, users, events, attendances, announcements, listings, offers, reports, posts, responses, eventMessages, eventProposals, notifications, ledger, rsvps: [
     { eventId: 'e2', userId: 'u2', at: now - D }, { eventId: 'e9', userId: 'u3', at: now - D }, { eventId: 'e1', userId: 'u4', at: now - 3 * H },
     { eventId: 'e2', userId: 'u4', at: now - 4 * H }, { eventId: 'e2', userId: 'u6', at: now - 5 * H },
+    ...attendances.map((a) => ({ eventId: a.eventId, userId: a.userId, at: a.entryAt })),
   ], sessions: [], rate: {},
   // Civar: öğrencilerin katkıları. Altlık çizimi ve tarife depoda değil, sunucu açılırken yüklenir.
   places: civar.places(now), placeSuggestions: civar.suggestions(now), placeTips: civar.tips(now),

@@ -45,7 +45,7 @@ export function createRisoMap(el, opts) {
     import('./vector-basemap.js').then(({ createVectorBasemap }) => {
       if (destroyed) return;
       vec = createVectorBasemap({
-        url: basemap.url,
+        url: basemap.url, hide: basemap.hide,
         onChange: invalidate,
         onStatus: (st) => {
           // Kaynak açılamazsa varsa raster yedeğe geç; yoksa düz zemin ve açık bir uyarı.

@@ -1,26 +1,20 @@
 import { h, fill } from '../lib/dom.js';
 import { api } from '../lib/api.js';
 import { session, onSession, refreshSession } from '../lib/session.js';
-import { ago } from '../lib/format.js';
 import { sectionHead, errorToast, toast, emptyState, link } from '../ui/components.js';
 import { openLogin } from '../ui/login.js';
 import { yearLabel } from '../../shared/sinif.js';
 
 /*
  * Yönetim: okulun görevlendirdiği yetkililer için (roles: ['yetkili'], ör. Öğrenci İşleri).
- *  - Kendi kaydını yapan öğrencilerin onayı: bilgiler doğruysa onayla (öğrenci kimliği doğrulanır),
- *    değilse gerekçeyle reddet (hesap girişe kapanır, gerekçe öğrenciye gösterilir).
- *  - Görevlendirme: moderatör, duyuru yayıncısı (birim adıyla), kulüp görevlisi, yetkili.
+ * Görevlendirme: moderatör, duyuru yayıncısı (birim adıyla), kulüp görevlisi, yetkili.
  * Erişimi sunucu kontrol eder (admin.users); bu sayfa yalnızca sunucunun döndürdüğünü gösterir.
  */
-const APPROVAL = { pending: 'Onay bekliyor', approved: 'Onaylı', rejected: 'Reddedildi' };
 const YEAR = yearLabel;
 
 export async function mount(root) {
   const el = h('div.admin-view');
   root.append(el);
-  const statsEl = h('div.admin-stats');
-  const pendingEl = h('div.admin-pending');
   const usersEl = h('div.admin-users');
   let query = '';
   let data = null;
@@ -37,17 +31,13 @@ export async function mount(root) {
       return;
     }
     if (!session.access['admin.users']?.ok) {
-      fill(el, h('div.wrap', sectionHead({ domain: 'avlu', title: 'Yönetim', lead: 'Kayıt onayı ve görevlendirme okulun yetkililerindedir. Hesabında bu görev yok.' }),
+      fill(el, h('div.wrap', sectionHead({ domain: 'avlu', title: 'Yönetim', lead: 'Görevlendirme okulun yetkililerindedir. Hesabında bu görev yok.' }),
         link('/', { class: 'btn btn-quiet' }, 'Ana sayfaya dön')));
       return;
     }
     fill(el, h('div.wrap',
-      sectionHead({ domain: 'avlu', title: 'Yönetim', lead: 'Kendi kaydını yapan öğrencileri onayla ve görev ver. Onaylanan öğrencinin kimliği doğrulanmış sayılır; puanla açılan özellikler yine puan koşullarına bağlıdır.' }),
-      statsEl,
-      h('h2.block-title', 'Onay bekleyen kayıtlar'),
-      h('p.block-lead', 'Ad, öğrenci numarası ve bölümü öğrenci bilgi sistemiyle karşılaştır. Okul e-postası kayıtta denetlenir.'),
-      pendingEl,
-      h('h2.block-title.admin-users-title', 'Kullanıcılar ve görevler'),
+      sectionHead({ domain: 'avlu', title: 'Yönetim', lead: 'Moderatör, duyuru yayıncısı ve kulüp görevlisi ata. Öğrenci bilgileri okuldan gelir.' }),
+      h('h2.block-title', 'Kullanıcılar ve görevler'),
       h('div.admin-search', search),
       usersEl));
     await reload();
@@ -56,51 +46,15 @@ export async function mount(root) {
   async function reload() {
     try {
       data = await api.get('/api/admin/users' + (query ? `?q=${encodeURIComponent(query)}` : ''));
-      renderStats();
-      renderPending();
       renderUsers();
     } catch (e) { errorToast(e); }
   }
-
-  function renderStats() {
-    const c = data.counts;
-    fill(statsEl, h('dl.admin-stat-row',
-      stat('Toplam hesap', c.total), stat('Onaylı', c.approved), stat('Onay bekleyen', c.pending, c.pending > 0), stat('Reddedilen', c.rejected)));
-  }
-  const stat = (label, n, hot = false) => h('div.admin-stat', { class: hot ? 'is-hot' : '' }, h('dt', label), h('dd', String(n)));
 
   const who = (u) => [
     h('p.admin-name', `${u.firstName} ${u.lastName}`, u.demo ? h('span.tag', 'demo') : null),
     h('p.admin-meta', [u.dept, YEAR(u.year), u.studentNo ? `No: ${u.studentNo}` : null].filter(Boolean).join(' · ')),
     u.email ? h('p.admin-meta', u.email) : null,
   ];
-
-  function renderPending() {
-    if (!data.pending.length) { fill(pendingEl, emptyState('Onay bekleyen kayıt yok.')); return; }
-    fill(pendingEl, h('ol.admin-list', data.pending.map((u) => {
-      const note = h('input.input', { maxlength: '300', placeholder: 'Ör. Öğrenci numarası bilgi sisteminde bulunamadı.', 'aria-label': 'Ret gerekçesi' });
-      const rejectBox = h('div.admin-reject', { hidden: true },
-        h('label.label', 'Ret gerekçesi (öğrenciye gösterilir)'), note,
-        h('div.confirm-actions',
-          h('button.btn.btn-danger', { type: 'button', onClick: (e) => decide(u, 'reject', note.value, e.currentTarget) }, 'Kaydı reddet'),
-          h('button.btn.btn-quiet', { type: 'button', onClick: () => { rejectBox.hidden = true; } }, 'Vazgeç')));
-      return h('li.admin-item',
-        h('div.admin-who', who(u), h('p.fine', `Kayıt: ${ago(u.createdAt)}`)),
-        h('div.offer-actions',
-          h('button.btn.btn-ink', { type: 'button', onClick: (e) => decide(u, 'approve', null, e.currentTarget) }, 'Onayla'),
-          h('button.btn.btn-quiet', { type: 'button', onClick: () => { rejectBox.hidden = false; note.focus(); } }, 'Reddet')),
-        rejectBox);
-    })));
-  }
-
-  async function decide(u, decision, note, btn) {
-    btn.disabled = true;
-    try {
-      await api.post(`/api/admin/users/${encodeURIComponent(u.id)}/decision`, { decision, note });
-      toast(decision === 'approve' ? `${u.firstName} ${u.lastName} onaylandı; öğrenciye bildirim gitti.` : `${u.firstName} ${u.lastName} kaydı reddedildi.`);
-      await reload();
-    } catch (e) { errorToast(e); btn.disabled = false; }
-  }
 
   function renderUsers() {
     if (!data.users.length) { fill(usersEl, emptyState('Aramaya uyan kullanıcı yok.')); return; }
@@ -116,13 +70,9 @@ export async function mount(root) {
     return h('li.admin-item',
       h('div.admin-who', who(u),
         h('p.admin-tags',
-          h('span.admin-status', { dataset: { status: u.approval } }, APPROVAL[u.approval]),
           roles.map((r) => h('span.tag.tag-ink', r)),
-          h('span.fine', `${u.points} puan`)),
-        u.approval === 'rejected' && u.approvalNote ? h('p.fine', `Ret gerekçesi: ${u.approvalNote}`) : null),
-      u.id === data.me ? h('p.fine', 'Sensin') : h('div.offer-actions',
-        u.approval === 'approved' ? editBtn : null,
-        u.approval !== 'approved' ? h('button.btn.btn-quiet', { type: 'button', onClick: (e) => decide(u, 'approve', null, e.currentTarget) }, 'Onayla') : null),
+          h('span.fine', `${u.points} puan`))),
+      u.id === data.me ? h('p.fine', 'Sensin') : h('div.offer-actions', editBtn),
       editBox);
   }
 
@@ -155,7 +105,7 @@ export async function mount(root) {
       h('fieldset.admin-role-boxes', h('legend.label', 'Görevler'), boxes.map((b) => b.el)),
       h('div.form-row',
         h('div.field', h('label', 'Duyuruları hangi birim adına yayımlar?'), h('p.hint', 'Yalnızca duyuru yayıncısı için.'), publishes),
-        h('div.field', h('label', 'Görevlisi olduğu kulüpler'), h('p.hint', 'Virgülle ayır. Kulübün etkinliklerinde yoklama kodunu görür.'), clubs)),
+        h('div.field', h('label', 'Görevlisi olduğu kulüpler'), h('p.hint', 'Virgülle ayır. Kulübün etkinliklerinde yoklama alır ve sonuçları kesinleştirir.'), clubs)),
       err,
       h('button.btn.btn-ink', { type: 'submit' }, 'Kaydet'));
   }

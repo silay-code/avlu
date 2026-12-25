@@ -1,5 +1,5 @@
 // İlk yetkiliyi atar. Üretimde demo girişi kapalı olduğu için yetkili görevi arayüzden ilk kez verilemez:
-// kişi önce normal yoldan kayıt olur, sonra bu komutla yetkili yapılır (kaydı da onaylanır).
+// kişi okul hesabıyla bir kez giriş yapar, sonra bu komutla yetkili yapılır.
 // Sonraki yetkilileri bir yetkili Yönetim sayfasından atayabilir.
 //
 //   npm run yetkili -- ogrenci.isleri@okul.edu.tr     yetkili yap
@@ -34,7 +34,7 @@ if (!email) {
 
 const u = users.find((x) => (x.email || '').toLowerCase() === email);
 if (!u) {
-  console.error(`Bu e-postayla hesap yok: ${email}\nKişi önce Avlu'da "Kayıt ol" ile hesap açmalı.`);
+  console.error(`Bu e-postayla hesap yok: ${email}\nKişi önce okul hesabıyla Avlu'ya bir kez giriş yapmalı.`);
   store.close();
   process.exit(1);
 }
@@ -44,9 +44,7 @@ if (remove) {
   console.log(`Yetkili görevi kaldırıldı: ${label(u)}`);
 } else {
   if (!u.roles.includes('yetkili')) u.roles.push('yetkili');
-  Object.assign(u, { verified: true, approval: 'approved', approvedAt: Date.now() });
-  delete u.approvalNote;
-  console.log(`Yetkili yapıldı ve kaydı onaylandı: ${label(u)}`);
+  console.log(`Yetkili yapıldı: ${label(u)}`);
 }
 store.close();
 console.log('Sunucu açıksa yeniden başlat.');

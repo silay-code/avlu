@@ -9,14 +9,17 @@
     "reset": "node scripts/reset.js",
     "db": "node scripts/db.js",
     "yetkili": "node scripts/yetkili.js",
-    "test": "node --test tests/rules.test.js tests/swap.test.js tests/moderation.test.js tests/civar.test.js tests/cbs.test.js tests/import.test.js tests/kampus.test.js tests/bina.test.js tests/harita.test.js tests/photo.test.js tests/etkinlik-harita.test.js tests/duzeltmeler.test.js tests/etkinlik-oneri.test.js tests/bildirim.test.js tests/takas-mesaj.test.js tests/oidc-kvkk.test.js tests/duzenle-sil.test.js tests/ics.test.js tests/duyuru.test.js tests/yaptirim.test.js tests/not-dosya.test.js tests/veritabani.test.js tests/kayit-yetkili.test.js tests/okul-duyuru.test.js tests/yerleske.test.js",
+    "test": "node --test tests/rules.test.js tests/swap.test.js tests/moderation.test.js tests/civar.test.js tests/cbs.test.js tests/import.test.js tests/kampus.test.js tests/bina.test.js tests/harita.test.js tests/photo.test.js tests/etkinlik-harita.test.js tests/duzeltmeler.test.js tests/etkinlik-oneri.test.js tests/bildirim.test.js tests/takas-mesaj.test.js tests/oidc-kvkk.test.js tests/duzenle-sil.test.js tests/ics.test.js tests/duyuru.test.js tests/yaptirim.test.js tests/not-dosya.test.js tests/veritabani.test.js tests/yetkili.test.js tests/okul-duyuru.test.js tests/yerleske.test.js tests/portal.test.js tests/sehir-etkinlik.test.js tests/yoklama.test.js",
     "build:preview": "node scripts/build-preview.js",
     "kampus": "node scripts/kampus-kur.js",
     "denizli-dene": "node scripts/denizli-dene.js",
     "duyuru": "node scripts/pau-duyuru.js",
+    "sehir-etkinlik": "node scripts/sehir-etkinlik.js",
     "icons": "node scripts/make-icons.js"
   },
   "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4",
     "three": "^0.169.0"
   },
   "devDependencies": {

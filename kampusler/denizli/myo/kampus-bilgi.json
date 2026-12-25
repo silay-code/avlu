@@ -1,7 +1,7 @@
 {
-  "note": "Denizli Teknik Bilimler Meslek Yüksekokulu binalarının tabanları OpenStreetMap'ten. OpenStreetMap'te bina adı kayıtlı olmadığı için binalar Avlu ekibince kuzeyden güneye 1'den 12'ye numaralandı; bu numaralar okulun resmî blok adları değildir. Yerinde olmadığı bildirilen 6, 7, 10, 11 ve 12 numaralı binalar listeden çıkarıldı; arka plan haritasında hâlâ gri olarak görünebilirler. Doğru adları biliyorsan bize bildir. Yerleşke okulun sitesindeki adrese göre (Kınıklı Mh. Fakülte Caddesi No: 38) Denizli Teknik Bilimler MYO'dur; programlar okulun sitesinden (Aralık 2026). Yerleşkenin çevresi çitle çevrilidir; girişler iki kapıdan.",
+  "note": "Bina tabanları OpenStreetMap'ten. Adları orada kayıtlı olmadığı için binaları Avlu ekibi numaraladı; numaralar okulun resmî blok adları değildir. Yerinde olmayan 6, 7, 10, 11 ve 12 numaralı binalar çıkarıldı. 3, 4, 5 ve 9 numaralı binaların içindekiler okuldaki öğrencilerden (25 Aralık 2026); PAÜSEM'in bu yerleşkede olduğu üniversitenin haber sayfasından da doğrulandı. Programlar okulun sitesinden (Aralık 2026).",
   "unitsVerified": false,
-  "checkedAt": "2026-12-14",
+  "checkedAt": "2026-12-25",
   "buildings": {
     "osm-w-519110626": {
       "name": "Meslek Yüksekokulu Bina 1",
@@ -14,19 +14,37 @@
       "kind": "fakulte"
     },
     "osm-w-519110628": {
-      "name": "Meslek Yüksekokulu Bina 3",
-      "short": "Bina 3",
-      "kind": "fakulte"
+      "name": "PAÜSEM (Bina 3)",
+      "short": "PAÜSEM",
+      "kind": "fakulte",
+      "desc": "Pamukkale Üniversitesi Sürekli Eğitim Merkezi. Yabancı dil, bilgisayar, iş güvenliği ve sınav hazırlık gibi kurslar burada verilir.",
+      "units": [
+        "Sürekli Eğitim Merkezi (PAÜSEM)"
+      ],
+      "services": [
+        "Derslikler",
+        "Kurs derslikleri"
+      ]
     },
     "osm-w-519110627": {
-      "name": "Meslek Yüksekokulu Bina 4",
-      "short": "Bina 4",
-      "kind": "fakulte"
+      "name": "MYO Öğrenci İşleri (Bina 4)",
+      "short": "MYO Öğrenci İşleri",
+      "kind": "idari",
+      "services": [
+        "Öğrenci işleri",
+        "Yemek"
+      ]
     },
     "osm-w-519110624": {
       "name": "Meslek Yüksekokulu Bina 5",
       "short": "Bina 5",
-      "kind": "fakulte"
+      "kind": "fakulte",
+      "services": [
+        "Bilgisayar atölyesi: DTMYO-E-Z-3"
+      ],
+      "units": [
+        "Bilgisayar Programcılığı"
+      ]
     },
     "osm-w-519110618": {
       "name": "Meslek Yüksekokulu Bina 8",
@@ -36,7 +54,10 @@
     "osm-w-519110629": {
       "name": "Meslek Yüksekokulu Bina 9",
       "short": "Bina 9",
-      "kind": "fakulte"
+      "kind": "fakulte",
+      "units": [
+        "Makine"
+      ]
     }
   },
   "noktalar": [
@@ -83,6 +104,17 @@
       ],
       "kaynak": "info",
       "desc": "6022 Sokak kapısının içindeki güvenlik noktası."
+    },
+    {
+      "id": "myo-ucak-kafe",
+      "tur": "kafe",
+      "name": "Uçak Kafe",
+      "at": [
+        37.749463,
+        29.091728
+      ],
+      "kaynak": "info",
+      "desc": "Uçaklı Bahçe'nin içinde."
     }
   ],
   "programlar": {

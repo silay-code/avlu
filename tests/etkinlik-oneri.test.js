@@ -7,7 +7,7 @@ const H = 3600000;
 const valid = (t) => ({
   title: 'Kampüs Kitap Değiş Tokuşu', category: 'Kültür', place: 'Kütüphane önü', org: 'Okuma Grubu',
   summary: 'Okuduğun bir kitabı getir, başka bir kitapla değiştir. Çay bizden.', startsAt: t + 26 * H, endsAt: t + 28 * H,
-  capacity: 30, art: { ink: 'green', shape: 'wave', word: 'kitap' },
+  capacity: 30, size: 'buyuk', art: { ink: 'green', shape: 'wave', word: 'kitap' },
 });
 
 test('etkinlik önermek 120 puan ister; giriş yoksa 401', () => {
@@ -73,13 +73,16 @@ test('öneren kodu görür ama kendi etkinliğinden puan alamaz; kaldırılan et
   const { eventSlug } = svc.decideEventProposal('u7', p.id, { action: 'publish' });
   const id = data.events.find((e) => e.slug === eventSlug).id;
   advance(26 * H + 5 * 60000); // etkinlik başladı
-  assert.ok(svc.eventCode('u3', id).code);
+  assert.ok(svc.eventCode('u3', id).entry.code);
   assert.throws(() => svc.eventCode('u2', id), { status: 403 });
   const code = codeFor(data, id, now());
-  assert.throws(() => svc.checkin('u3', id, code), { status: 403 });
+  assert.throws(() => svc.checkin('u3', id, { code }), { status: 403 });
   const before = pointsOf(data, 'u1');
-  svc.checkin('u1', id, code);
-  assert.ok(pointsOf(data, 'u1') > before);
+  svc.checkin('u1', id, { code });
+  advance(2 * H);
+  svc.approveRestAttendance('u3', id);
+  svc.finalizeAttendance('u3', id);
+  assert.equal(pointsOf(data, 'u1'), before + 10 + 10); // katılım ve ilk etkinlik görevi
   // şikâyet ve kaldırma
   svc.createReport('u2', { targetType: 'event', targetId: id, reason: 'yaniltici' });
   const q = svc.modQueue('u7').queue.find((x) => x.targetType === 'event');

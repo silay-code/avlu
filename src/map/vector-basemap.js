@@ -16,7 +16,7 @@ const TILE = 256;
 const WORLD = 2 * Math.PI * 6378137;
 const MAX_Z = 22;
 
-export function createVectorBasemap({ url, onChange, onStatus }) {
+export function createVectorBasemap({ url, hide = [], onChange, onStatus }) {
   const tiles = new Map();          // key -> { image, ver, t, bytes }
   const pending = new Map();        // key -> { t, z }
   const failed = new Map();         // key -> zaman (bir süre yeniden istenmez)
@@ -50,7 +50,7 @@ export function createVectorBasemap({ url, onChange, onStatus }) {
       finish: (c) => c,
     });
     post = (m) => handle(m);
-    post({ type: 'init', url });
+    post({ type: 'init', url, hide });
     if (colors) post({ type: 'theme', colors, ver });
     for (const [key] of pending) { pending.delete(key); }   // yeniden istenecek
     onChange();
@@ -60,7 +60,7 @@ export function createVectorBasemap({ url, onChange, onStatus }) {
     worker.onmessage = (e) => onMessage(e.data);
     worker.onerror = () => { if (!worker) return; worker.terminate(); worker = null; startInline(); };
     post = (m) => worker?.postMessage(m);
-    post({ type: 'init', url });
+    post({ type: 'init', url, hide });
   } catch { startInline(); }
 
   function put(key, image) {

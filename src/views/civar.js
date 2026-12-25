@@ -75,8 +75,10 @@ export async function mount(root, params) {
     focusRoute: null,
     journey: null,           // seçili yolculuk seçeneği (çizim için)
     endpoints: null,         // { from: {at, name}, to: {at, name} }
-    picking: null,           // { label, onPick }
+    picking: null,           // { onPick, onCancel }
+    draft: null,             // eklenen yerin haritada işaretlenen noktası
     sheet: 'half',
+    panelOpen: true,         // masaüstü yan paneli
     cbs: { q: '', showTopups: false, line: null, dir: 0 }, // belediye CBS: arama, dolum katmanı, seçili hat
     kampus: { q: '', kind: '' }, // bina rehberi: arama ve tür süzgeci
     view3d: false,
@@ -128,7 +130,7 @@ export async function mount(root, params) {
   const body = h('div.cv-body');
   const tabs = h('div.cv-tabs', { role: 'tablist', 'aria-label': 'Civar bölümleri' });
   const grab = h('button.cv-grab', { type: 'button', 'aria-label': 'Paneli büyüt ya da küçült', onClick: () => cycleSheet() }, h('span', { 'aria-hidden': 'true' }));
-  const panel = h('section.cv-panel', { 'aria-labelledby': 'cv-h' },
+  const panel = h('section.cv-panel', { id: 'cv-panel', 'aria-labelledby': 'cv-h' },
     grab,
     h('header.cv-head',
       h('div.cv-titles',
@@ -136,24 +138,27 @@ export async function mount(root, params) {
         h('h1.cv-title', { id: 'cv-h' }, 'Kampüsün çevresi')),
       tabs),
     body,
-    h('footer.cv-foot',
-      cfg.dataKind === 'sample' ? h('p', h('b', 'Örnek veri. '), 'Kampüs, mekânlar, hatlar ve sefer saatleri hayalidir; canlı araç konumu yoktur.') : (cfg.dataNote ? h('p', cfg.dataNote) : null)));
+    // Gerçek veride kaynaklar yalnızca haritanın köşesindeki atıf satırında yazar (lisans gereği); altlık yalnızca örnek veride çıkar.
+    cfg.dataKind === 'sample' ? h('footer.cv-foot', h('p', h('b', 'Örnek veri. '), 'Kampüs, mekânlar, hatlar ve sefer saatleri hayalidir; canlı araç konumu yoktur.')) : null);
 
   const mapEl = h('div.cv-map', { tabindex: '0', role: 'region', 'aria-label': 'Civar haritası. Ok tuşlarıyla kaydır, artı ve eksi ile yakınlaştır. Haritadaki her yer paneldeki listede de var.' });
   const pickBar = h('div.cv-pick.map-ui', { hidden: true });
   const crosshair = h('div.cv-crosshair', { 'aria-hidden': 'true', hidden: true });
   const dataBadge = cfg.dataKind === 'sample' ? sampleBadge() : null;
   const controls = h('div.cv-controls.map-ui',
-    h('button.map-btn', { type: 'button', 'aria-label': 'Yakınlaştır', onClick: () => (c3d ? c3d.zoomBy(1) : map.zoomBy(1)) }, '+'),
-    h('button.map-btn', { type: 'button', 'aria-label': 'Uzaklaştır', onClick: () => (c3d ? c3d.zoomBy(-1) : map.zoomBy(-1)) }, '−'),
+    h('button.map-btn.is-zoom', { type: 'button', 'aria-label': 'Yakınlaştır', onClick: () => (c3d ? c3d.zoomBy(1) : map.zoomBy(1)) }, '+'),
+    h('button.map-btn.is-zoom', { type: 'button', 'aria-label': 'Uzaklaştır', onClick: () => (c3d ? c3d.zoomBy(-1) : map.zoomBy(-1)) }, '−'),
     h('button.map-btn.is-text', { type: 'button', onClick: () => home(), 'aria-label': 'Kampüse dön' }, h('span.ico-campus', { 'aria-hidden': 'true' })),
     h('button.map-btn.is-text.cv-locate-btn', { type: 'button', onClick: () => askLocation(), 'aria-label': 'Konumumu kullan' }, h('span.ico-locate', { 'aria-hidden': 'true' })));
-  // 3B düğmesi: kampüs bina verisi varsa ve tarayıcı WebGL destekliyorsa.
+  // 3B düğmesi: yalnızca Kampüs sekmesinde; kampüs bina verisi varsa ve tarayıcı WebGL destekliyorsa.
   const can3d = hasCampus && webgl();
   const btn3d = can3d ? h('button.map-btn.is-3d', { type: 'button', 'aria-pressed': 'false', 'aria-label': 'Kampüsü 3B göster', title: '3B kampüs', onClick: () => toggle3dFromMap() }, '3B') : null;
   if (btn3d) controls.prepend(btn3d);
-  const attribution = h('p.cv-attrib.map-ui', cfg.basemap.attribution || '');
-  mapEl.append(crosshair, pickBar, controls, attribution);
+  // Masaüstünde yan paneli kapatıp açar; telefonda bu işi alt sayfanın tutamacı görür.
+  const sideBtn = h('button.cv-side-btn.map-ui', { type: 'button', 'aria-controls': 'cv-panel', onClick: () => setPanelOpen(!st.panelOpen) }, h('span', { 'aria-hidden': 'true' }));
+  const creditOf = (b) => [b?.attribution, cfg.cbs ? 'Denizli Büyükşehir Belediyesi' : null].filter(Boolean).join(' · ');
+  const attribution = h('p.cv-attrib.map-ui', creditOf(cfg.basemap));
+  mapEl.append(sideBtn, crosshair, pickBar, controls, attribution);
   if (dataBadge) mapEl.append(dataBadge);
   el.append(panel, mapEl);
 
@@ -163,12 +168,12 @@ export async function mount(root, params) {
     onHover: (id) => highlightRow(id?.startsWith('n:') || id?.startsWith('p:') ? id.slice(2) : id),
     onShape: (id) => select('building', id),
     onShapeHover: (id) => highlightRow(id),
-    onBackground: () => { if (mobileQ.matches && !st.picking && st.sheet !== 'peek') setSheet('peek'); },
+    onBackground: (at) => { if (st.picking) { map.flyTo(at, Math.max(map.zoom, 17)); return; } if (mobileQ.matches && st.sheet !== 'peek') setSheet('peek'); },
     onMove: () => { if (st.picking) pickMoved = true; },
     // Vektör altlık açılamazsa yedeğe geçilir; atıf yazısı da kullanılan kaynağa göre değişir.
     onBasemap: (s) => {
       if (s.state !== 'error') return;
-      attribution.textContent = s.basemap?.attribution || '';
+      attribution.textContent = creditOf(s.basemap);
       notice(s.basemap?.kind === 'xyz' ? 'Harita verisi şu an açılamadı; yedek harita gösteriliyor.' : 'Harita verisi şu an açılamadı. İşaretler ve hatlar yine de gösteriliyor.');
     },
   });
@@ -185,7 +190,6 @@ export async function mount(root, params) {
     md, cfg, ref, stopsById, routesById, st, map,
     origin,
     walkFrom: (at) => realWalk(at)?.minutes ?? walkMinutes(origin().at, at),
-    walkNote: (at) => (realWalk(at) ? 'Yaya yollarından (OSRM).' : 'Kuş uçuşu uzaklıktan tahmin.'),
     refresh: () => loadPlaces(),
     select, deselect,
     back: () => deselect(),
@@ -197,8 +201,9 @@ export async function mount(root, params) {
     planTo: (to) => { setMode('ulasim'); transit?.planTo(to); },
     planFrom: (from) => { setMode('ulasim'); transit?.planFrom(from); },
     askLocation, startPick, stopPick,
+    setDraft: (at) => { st.draft = at; drawPins(); },
     openLogin,
-    expand: () => setSheet(mobileQ.matches ? 'half' : st.sheet),
+    expand: () => revealPanel(),
     flyTo: (at, z) => map.flyTo(at, z ?? Math.max(map.zoom, 16.4)),
     redraw: () => { drawPins(); drawLines(); },
     cbsAt,
@@ -221,6 +226,7 @@ export async function mount(root, params) {
 
   /* ---------- sekmeler ---------- */
   function renderTabs() {
+    if (btn3d) btn3d.hidden = st.mode !== 'kampus';
     const list = [['kesfet', 'Keşfet'], ['ulasim', 'Ulaşım'], ...(hasCampus ? [['kampus', 'Kampüs']] : [])];
     fill(tabs, ...list.map(([m, label], i) =>
       link(MODES[m], { role: 'tab', class: 'cv-tab', 'aria-selected': String(st.mode === m), id: `cv-tab-${m}`, 'aria-controls': 'cv-body', tabindex: st.mode === m ? '0' : '-1',
@@ -306,9 +312,9 @@ export async function mount(root, params) {
           toggle('cheap', 'Cebe uygun', 'En az 3 öğrencinin fiyat bildirimine göre'),
           toggle('open', 'Şimdi açık', 'Kayıtlı çalışma saatlerine göre'),
           toggle('fav', 'Öğrenci favorisi', 'En az 3 tavsiye ve %75 olumlu not'))),
+      addPlaceBtn(),
       h('div.cv-list-head', countEl, sortLine),
-      listEl,
-      suggestBlock());
+      listEl);
     renderList();
   }
 
@@ -330,7 +336,7 @@ export async function mount(root, params) {
     h('span.cv-row-tags',
       p.price.level ? h('span.mini-tag', { title: `${p.price.n} öğrencinin bildirimine göre` }, '₺'.repeat(p.price.level)) : null,
       p.tips.favorite ? h('span.mini-tag.is-fav', 'Favori') : null,
-      p.source === 'ogrenci' ? h('span.mini-tag.is-community', 'Öğrenci önerisi') : null)));
+      p.source === 'ogrenci' ? h('span.mini-tag.is-community', 'Öğrenci ekledi') : null)));
   }
 
   function renderList() {
@@ -379,12 +385,12 @@ export async function mount(root, params) {
       return [h('li.cv-geo', h('button.cv-row.cv-geo-ask', { type: 'button', onClick: () => runGeo() },
         h('span.cv-glyph', { 'aria-hidden': 'true' }, icon('marker')),
         h('span.cv-row-main', h('span.cv-row-name', `“${q}” için sokak ve adreslerde ara`),
-          h('span.cv-row-meta', 'Arama metni OpenStreetMap verisiyle çalışan Photon servisine gönderilir.'))))];
+          h('span.cv-row-meta', 'Aradığın metin Photon servisine gönderilir.'))))];
     }
     if (g.state === 'loading') return [h('li.cv-geo', h('p.cv-geo-note', { role: 'status' }, 'Adresler aranıyor…'))];
     if (g.state === 'error') return [h('li.cv-geo', h('p.cv-geo-note', g.error, ' ', h('button.link-btn', { type: 'button', onClick: () => runGeo() }, 'Tekrar dene')))];
     return [
-      h('li.cv-geo-head', h('h3.cv-sub', 'Sokak ve adresler'), h('span.fine', 'OpenStreetMap · Photon')),
+      h('li.cv-geo-head', h('h3.cv-sub', 'Sokak ve adresler')),
       ...(g.results.length ? g.results.map((r) => h('li', h('button.cv-row', {
         type: 'button', dataset: { id: 'g:' + r.id, ink: 'blue' }, onClick: () => select('geo', r.id),
       }, h('span.cv-glyph', { 'aria-hidden': 'true' }, icon('marker')),
@@ -403,7 +409,7 @@ export async function mount(root, params) {
     map.flyTo(r.at, Math.max(map.zoom, 17));
     renderGeo(r);
     body.scrollTop = 0;
-    if (mobileQ.matches) setSheet('half');
+    revealPanel();
   }
   /** Kartlara eklenen "yürüme rotası" bölümü: servisten gelen gerçek mesafe ve süre, haritada çizgi. */
   function walkBlock(to, name) {
@@ -413,7 +419,7 @@ export async function mount(root, params) {
     const show = () => {
       if (!walk || walk.to !== to) {
         fill(out, h('button.btn.btn-quiet.cv-walk-btn', { type: 'button', onClick: () => load() }, 'Yürüme rotasını haritada göster'),
-          h('p.fine', `Başlangıç: ${from.label}. Rota OpenStreetMap yaya yolları üzerinden hesaplanır (OSRM).`));
+          h('p.fine', `Başlangıç: ${from.label}.`));
         return;
       }
       const opts = walk.routes.map((r, i) => h('button.cv-walk-opt', {
@@ -421,7 +427,7 @@ export async function mount(root, params) {
         onClick: () => { walk.sel = i; drawLines(); show(); fitWalk(); },
       }, h('b', fmtMinutes(r.duration)), h('span', fmtDistance(r.distance)), i ? h('small', 'alternatif') : h('small', 'önerilen')));
       fill(out, h('h3.cv-walk-title', 'Yürüyerek'), h('div.cv-walk-opts', { role: 'group', 'aria-label': 'Rota seçenekleri' }, opts),
-        h('p.fine', `${from.label} → ${name}. Süre ve mesafe OSRM yönlendirme servisinden (OpenStreetMap yaya yolları); yokuş ve trafik ışıkları hesaba katılmaz.`));
+        h('p.fine', `${from.label} → ${name}.`));
     };
     async function load() {
       fill(out, h('p.cv-geo-note', { role: 'status' }, 'Rota hesaplanıyor…'));
@@ -450,9 +456,8 @@ export async function mount(root, params) {
       h('div.cv-actions',
         h('button.btn.btn-ink', { type: 'button', onClick: () => ctx.planTo({ name: r.name, at: r.at }) }, 'Buraya nasıl giderim?'),
         h('button.btn.btn-quiet', { type: 'button', onClick: () => ctx.flyTo(r.at, 17.6) }, 'Haritada göster')),
-      h('dl.cv-facts', h('div', h('dt', 'Yürüme'), h('dd', `yaklaşık ${ctx.walkFrom(r.at)} dk`, h('small', `Başlangıç: ${origin().label}. ${ctx.walkNote(r.at)}`)))),
-      walkBlock(r.at, r.name),
-      h('p.fine', "Bu sonuç OpenStreetMap verisinden (Photon araması) geliyor; Avlu'nun mekân listesinde değil, çalışma saati ve öğrenci notu yok.")));
+      h('dl.cv-facts', h('div', h('dt', 'Yürüme'), h('dd', `yaklaşık ${ctx.walkFrom(r.at)} dk`, h('small', `Başlangıç: ${origin().label}`)))),
+      walkBlock(r.at, r.name)));
     body.querySelector('.cv-card-title')?.focus();
   }
 
@@ -461,23 +466,29 @@ export async function mount(root, params) {
     if (id) body.querySelector(`.cv-row[data-id="${CSS.escape(id)}"]`)?.classList.add('is-hover');
   }
 
-  function suggestBlock() {
-    const wrap = h('div.cv-suggest');
-    const a = session.access['civar.suggest'];
-    fill(wrap,
-      h('h2.cv-sub', 'Haritada olmayan bir yer mi biliyorsun?'),
-      h('p.fine', 'Önerin moderatör kontrolünden sonra "öğrenci önerisi" etiketiyle yayımlanır. Yayımlanırsa 10 puan kazanırsın.'),
-      a?.ok
-        ? h('button.btn.btn-c', { type: 'button', onClick: () => openSuggest() }, 'Yeni yer öner')
-        : lockPanel('civar.suggest', { compact: true, onLogin: () => openLogin({ reason: 'Yeni yer önermek için giriş yap.' }) }));
-    return wrap;
+  /* ---------- yer ekleme: önce haritada nokta, sonra bilgiler; gönderilince hemen yayımlanır ---------- */
+  function addPlaceBtn() {
+    return h('button.btn.btn-c.cv-add', { type: 'button', dataset: { ink: 'orange' }, onClick: () => openSuggest() }, h('span', { 'aria-hidden': 'true' }, '+'), ' Yer ekle');
   }
 
   function openSuggest() {
+    if (!session.me) { openLogin({ reason: 'Haritaya yer eklemek için giriş yap.' }); return; }
     st.sel = { type: 'suggest' };
-    renderSuggest(body, ctx);
+    if (session.access['civar.suggest']?.ok) renderSuggest(body, ctx);
+    else {
+      fill(body, h('article.cv-card',
+        h('button.cv-back', { type: 'button', onClick: () => ctx.back() }, h('span', { 'aria-hidden': 'true' }, '←'), ' Tüm yerler'),
+        h('h2.cv-card-title', { tabindex: '-1' }, 'Yer ekle'),
+        lockPanel('civar.suggest', { compact: true, onLogin: () => openLogin({ reason: 'Haritaya yer eklemek için giriş yap.' }) })));
+      body.querySelector('.cv-card-title')?.focus();
+      revealPanel();
+    }
     body.scrollTop = 0;
   }
+  const draftPin = (at) => ({
+    id: '__draft', at, kind: 'place', priority: 10, sig: `__draft|${at.join()}`,
+    build: () => h('button.pin-place', { type: 'button', tabindex: '-1', dataset: { ink: 'orange' }, 'aria-label': 'Eklediğin yer' }, ...pinParts(icon('marker'), 'Yeni yer')),
+  });
 
   /* ---------- seçim ---------- */
   // Belediye kayıtları (CBS): haritadaki işaret kimliğinin öneki ve adresteki bölüm adı.
@@ -511,7 +522,7 @@ export async function mount(root, params) {
     else if (type === 'stop') renderStop(body, id, ctx);
     else renderCbs(type, id);
     body.scrollTop = 0;
-    if (mobileQ.matches) setSheet('half');
+    revealPanel();
     drawPins(); drawLines();
   }
 
@@ -527,7 +538,7 @@ export async function mount(root, params) {
     else if (b && fly) map.flyTo(b.at, Math.max(map.zoom, 17.2));
     renderBuilding(body, id, ctx);
     body.scrollTop = 0;
-    if (mobileQ.matches) setSheet('half');
+    revealPanel();
     drawPins(); drawShapes();
     if (b) announce(`${b.name || 'Adsız bina'} seçildi.`);
   }
@@ -547,7 +558,7 @@ export async function mount(root, params) {
     else if (pt && fly) map.flyTo(pt.at, Math.max(map.zoom, 17.4));
     renderPoint(body, id, ctx);
     body.scrollTop = 0;
-    if (mobileQ.matches) setSheet('half');
+    revealPanel();
     drawPins(); drawShapes();
     if (pt) announce(`${pt.name} seçildi.`);
   }
@@ -556,6 +567,7 @@ export async function mount(root, params) {
     const was = st.sel;
     walk = null;
     st.sel = null;
+    st.draft = null;
     st.cbs.line = null;
     map.setSelected(null);
     if (was?.type === 'building') c3d?.setSelected(null);
@@ -570,7 +582,7 @@ export async function mount(root, params) {
   }
 
   function onPin(id) {
-    if (id === '__from' || id === '__to') return;
+    if (st.picking || id === '__from' || id === '__to' || id === '__draft') return;
     if (id.startsWith('e:')) return select('event', id.slice(2));
     if (id.startsWith('n:')) return select('building', id.slice(2));
     if (id.startsWith('p:')) return select('kpoint', id.slice(2));
@@ -647,7 +659,7 @@ export async function mount(root, params) {
     if (ev && fly) map.flyTo(ev.loc.at, Math.max(map.zoom, 17.4));
     renderEvent(slug);
     body.scrollTop = 0;
-    if (mobileQ.matches) setSheet('half');
+    revealPanel();
     drawPins(); drawLines();
     if (ev) announce(`${ev.title}: ${ev.loc.name} haritada gösteriliyor.`);
   }
@@ -674,9 +686,9 @@ export async function mount(root, params) {
         `${dayLabel(ev.startsAt)}, ${time(ev.startsAt)}–${time(ev.endsAt)}`, live ? '' : ` (${ev.endsAt < t ? 'sona erdi' : until(ev.startsAt)})`),
       h('dl.cv-facts',
         h('div', h('dt', 'Nerede'), h('dd', ev.place,
-          guessed ? h('small', `Haritada: ${ev.loc.name}. Yer, etkinlikteki adla kampüs binası eşleştirilerek bulundu; salon ve kat haritada gösterilmez.`) : null)),
+          guessed ? h('small', `Haritada: ${ev.loc.name}`) : null)),
         h('div', h('dt', 'Düzenleyen'), h('dd', ev.org)),
-        h('div', h('dt', 'Yürüme'), h('dd', `yaklaşık ${ctx.walkFrom(ev.loc.at)} dk`, h('small', `Başlangıç: ${origin().label}. ${ctx.walkNote(ev.loc.at)}`)))),
+        h('div', h('dt', 'Yürüme'), h('dd', `yaklaşık ${ctx.walkFrom(ev.loc.at)} dk`, h('small', `Başlangıç: ${origin().label}`)))),
       h('div.cv-actions',
         link(`/etkinlikler/${ev.slug}`, { class: 'btn btn-ink' }, 'Ayrıntılar ve katılım'),
         h('button.btn.btn-quiet', { type: 'button', onClick: () => ctx.planTo({ name: ev.loc.name, at: ev.loc.at }) }, 'Buraya nasıl giderim?')),
@@ -705,7 +717,7 @@ export async function mount(root, params) {
       sig: `${p.id}|${p.source}|${p.kind}`,
       build: () => h('button.pin-place', {
         type: 'button', dataset: { ink: CATS[p.cat].ink }, class: p.source === 'ogrenci' ? 'is-community' : '',
-        'aria-label': `${p.name}, ${k.label}${os.known ? ', ' + openLabel(os) : ''}${p.source === 'ogrenci' ? ', öğrenci önerisi' : ''}`,
+        'aria-label': `${p.name}, ${k.label}${os.known ? ', ' + openLabel(os) : ''}${p.source === 'ogrenci' ? ', öğrenci ekledi' : ''}`,
       }, ...pinParts(placeIcon(p.kind), p.name)),
     };
   }
@@ -878,7 +890,6 @@ export async function mount(root, params) {
   const c3dHover = (id) => c3d?.hover(id);
   function toggle3dFromMap() {
     if (st.view3d) return set3d(false);
-    if (st.mode !== 'kampus') setMode('kampus');
     set3d(true);
   }
   async function set3d(on, focusId = null) {
@@ -970,6 +981,7 @@ export async function mount(root, params) {
       for (const p of st.places) if (vis.has(p.id) || st.sel?.id === p.id) list.push(placePin(p, true));
       for (const s of md.transit.stops) list.push(stopPin(s, false));
       if (st.geoPick) list.push(geoPin(st.geoPick));
+      if (st.draft) list.push(draftPin(st.draft));
       for (const g of eventGroups().values()) list.push(eventPin(g));
     } else {
       // Şehrin bütün durakları yüklüyse yalnızca yakındakiler ve seçili rotanın durakları her yakınlıkta belirgin;
@@ -1093,6 +1105,19 @@ export async function mount(root, params) {
     map.setPadding({ bottom: padB, left: 0 });
     c3d?.setPadding({ bottom: padB });
   }
+  function setPanelOpen(open) {
+    st.panelOpen = open;
+    el.classList.toggle('is-panel-closed', !open);
+    const label = open ? 'Yan paneli kapat' : 'Yan paneli aç';
+    sideBtn.setAttribute('aria-expanded', String(open));
+    sideBtn.setAttribute('aria-label', label);
+    sideBtn.title = label;
+  }
+  /** Bir yer seçilince kartı görünsün: telefonda alt sayfa yarım, masaüstünde kapalıysa yan panel açılır. */
+  function revealPanel() {
+    if (mobileQ.matches) setSheet('half');
+    else if (!st.panelOpen) setPanelOpen(true);
+  }
   function cycleSheet() { setSheet(st.sheet === 'peek' ? 'half' : st.sheet === 'half' ? 'full' : 'peek'); }
   // Tutamaçtan sürükleme
   {
@@ -1188,16 +1213,16 @@ export async function mount(root, params) {
 
   /* ---------- haritadan nokta seçme ---------- */
   let pickMoved = false;
-  function startPick({ title, confirm, onPick, at }) {
-    st.picking = { onPick };
+  function startPick({ title, confirm, onPick, onCancel, at }) {
+    st.picking = { onPick, onCancel };
     pickMoved = false;
     if (at) map.flyTo(at, Math.max(map.zoom, 16.8));
     crosshair.hidden = false;
     fill(pickBar,
-      h('p', h('b', title), ' Haritayı kaydırıp nişangâhı yerin üstüne getir.'),
+      h('p', h('b', title), ' Haritada yerine dokun ya da haritayı kaydırıp nişangâhı üstüne getir.'),
       h('div.cv-pick-actions',
         h('button.btn.btn-ink', { type: 'button', onClick: () => { const c = map.center(); stopPick(); onPick(c); } }, confirm || 'Bu noktayı seç'),
-        h('button.btn.btn-quiet', { type: 'button', onClick: () => stopPick() }, 'Vazgeç')));
+        h('button.btn.btn-quiet', { type: 'button', onClick: () => { const c = st.picking?.onCancel; stopPick(); c?.(); } }, 'Vazgeç')));
     pickBar.hidden = false;
     el.classList.add('is-picking');
     if (mobileQ.matches) setSheet('peek');
@@ -1269,6 +1294,7 @@ export async function mount(root, params) {
     if (pop) { pop.hidden = true; el.querySelector('.cv-badge')?.setAttribute('aria-expanded', 'false'); }
   });
 
+  setPanelOpen(true);
   renderTabs();
   applyParams(params, true);
   setSheet(mobileQ.matches ? (params.id ? 'half' : 'half') : 'half', { animate: false });

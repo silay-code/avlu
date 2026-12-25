@@ -24,10 +24,10 @@ export const TABLES = {
   users: t(['id'], `
     id:text firstName:text lastName:text email:text studentNo:text dept:text year:int
     verified:bool demo:bool demoNote:text publishesAs:text createdAt:int lastLoginAt:int
-    approval:text approvalNote:text approvedBy:text approvedAt:int passwordHash:text oidcSubject:text
+    oidcSubject:text
     deptFromSchool:bool yearFromSchool:bool
     roles:json organizes:json interests:json follows:json`,
-  { indexes: [['email'], ['studentNo'], ['approval']], checks: ["approval IS NULL OR approval IN ('pending', 'approved', 'rejected')"] }),
+  { indexes: [['email'], ['studentNo']] }),
 
   sessions: t(['tokenHash'], `tokenHash:text userId:text createdAt:int expiresAt:int`,
     { indexes: [['userId'], ['expiresAt']] }),
@@ -35,11 +35,21 @@ export const TABLES = {
   events: t(['id'], `
     id:text slug:text title:text org:text category:text place:text summary:text
     startsAt:int endsAt:int capacity:int featured:bool removed:bool
-    checkinSecret:text organizerIds:json art:json`,
+    checkinSecret:text size:text checkRadius:int finalizedAt:int finalizedBy:text autoPostedAt:int reviewNotifiedAt:int
+    organizerIds:json loc:json art:json`,
   { indexes: [['startsAt']] }),
 
   rsvps: t(['eventId', 'userId'], `eventId:text userId:text at:int`,
     { indexes: [['userId']] }),
+
+  // Yoklama: etkinlik ve kişi başına tek satır. Koordinat tutulmaz, yalnızca sonuç (loc). Cihaz ve ağ alanları
+  // etkinliğe özel özetlerdir ve yoklama kapanınca silinir (core/attendance.js).
+  attendances: t(['id'], `
+    id:text eventId:text userId:text method:text status:text auto:bool entryAt:int exitAt:int
+    loc:text entryLoc:text exitLoc:text entryDevice:text exitDevice:text entryNet:text exitNet:text
+    scannedBy:text decidedBy:text decidedAt:int rejectReason:text points:int postedAt:int flags:json`,
+  { unique: [['eventId', 'userId']], indexes: [['userId']],
+    checks: ["status IN ('pending', 'approved', 'rejected')", "loc IS NULL OR loc IN ('icinde', 'disinda', 'verilmedi')"] }),
 
   announcements: t(['id'], `
     id:text title:text body:text category:text importance:text source:text
@@ -74,7 +84,8 @@ export const TABLES = {
 
   eventProposals: t(['id'], `
     id:text proposedBy:text status:text title:text category:text org:text place:text summary:text
-    startsAt:int endsAt:int capacity:int createdAt:int decidedAt:int decidedBy:text decisionNote:text art:json`,
+    startsAt:int endsAt:int capacity:int createdAt:int decidedAt:int decidedBy:text decisionNote:text
+    size:text checkRadius:int loc:json art:json`,
   { indexes: [['proposedBy'], ['status']] }),
 
   reports: t(['id'], `
@@ -92,7 +103,8 @@ export const TABLES = {
 
   // Katkı defteri. Bütün kurallar "her kaynak bir kez" (policy.js: once) olduğu için aynı kişiye aynı kural
   // ve kaynak için ikinci kayıt veritabanı düzeyinde de reddedilir.
-  ledger: t(['id'], `id:text userId:text rule:text ref:text points:int pairWith:text at:int note:text`,
+  ledger: t(['id'], `id:text userId:text rule:text ref:text points:int pairWith:text at:int note:text
+    approvedBy:text reason:text eventId:text`,
     { unique: [['userId', 'rule', 'ref']], indexes: [['userId', 'at']] }),
 
   places: t(['id'], `
@@ -125,7 +137,19 @@ export const RATE_TABLE = 'rate_limits';
 /** Tekil ayarlar (seededAt, seedVersion ...) ve şemada tablosu olmayan beklenmedik koleksiyonlar. */
 export const META_TABLE = 'meta';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
+
+/**
+ * Puan defterine yalnızca kayıt eklenir: değiştirme her zaman, silme hesap durduğu sürece reddedilir.
+ * Tek istisna hesap silme (KVKK): kullanıcı aynı işlemde silindiği için kayıtları da silinebilir.
+ */
+export const LEDGER_TRIGGERS = {
+  ledger_no_update: `CREATE TRIGGER IF NOT EXISTS "ledger_no_update" BEFORE UPDATE ON "ledger"
+BEGIN SELECT RAISE(ABORT, 'Puan defterindeki kayıt değiştirilemez; ters kayıt ekle.'); END;`,
+  ledger_no_delete: `CREATE TRIGGER IF NOT EXISTS "ledger_no_delete" BEFORE DELETE ON "ledger"
+WHEN EXISTS (SELECT 1 FROM "users" u WHERE u."id" = OLD."user_id")
+BEGIN SELECT RAISE(ABORT, 'Puan defterindeki kayıt silinemez; ters kayıt ekle.'); END;`,
+};
 
 export const snake = (s) => s.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase());
 export const tableName = (collection) => snake(collection);
@@ -180,14 +204,19 @@ export function schemaParts() {
          MAX(0, COALESCE(SUM(l."points"), 0)) AS points, COUNT(l."id") AS ledger_entries
   FROM "users" u LEFT JOIN "ledger" l ON l."user_id" = u."id"
   GROUP BY u."id";`);
-  out.push(`CREATE VIEW IF NOT EXISTS "v_event_attendance" AS
+  // Tanımı değiştiği için eski veritabanlarında yeniden kurulur. Eski etkinliklerin yoklaması yalnızca defterdedir.
+  out.push('DROP VIEW IF EXISTS "v_event_attendance";');
+  out.push(`CREATE VIEW "v_event_attendance" AS
   SELECT e."id" AS event_id, e."title", e."org", datetime(e."starts_at" / 1000, 'unixepoch', 'localtime') AS starts,
          e."capacity", (SELECT COUNT(*) FROM "rsvps" r WHERE r."event_id" = e."id") AS going,
-         (SELECT COUNT(*) FROM "ledger" l WHERE l."rule" = 'event_checkin' AND l."ref" = e."id") AS checked_in
+         (SELECT COUNT(*) FROM (
+            SELECT a."user_id" FROM "attendances" a WHERE a."event_id" = e."id" AND a."status" <> 'rejected'
+            UNION SELECT l."user_id" FROM "ledger" l WHERE l."rule" = 'event_checkin' AND l."ref" = e."id")) AS checked_in
   FROM "events" e WHERE COALESCE(e."removed", 0) = 0;`);
   out.push(`CREATE VIEW IF NOT EXISTS "v_open_reports" AS
   SELECT r."target_type", r."target_id", COUNT(*) AS reports, MIN(datetime(r."created_at" / 1000, 'unixepoch', 'localtime')) AS first_report
   FROM "reports" r WHERE r."status" = 'open'
   GROUP BY r."target_type", r."target_id";`);
+  out.push(...Object.values(LEDGER_TRIGGERS));
   return { tables, rest: out };
 }

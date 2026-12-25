@@ -170,3 +170,18 @@ test('yürüme rotası: mesafe ve süre servisten, hata anlaşılır', async () 
     await assert.rejects(r.walk([37.739, 29.101], [37.7, 29.0]), /yaya yolu bulunamadı/);
   } finally { globalThis.fetch = orig; }
 });
+
+test('altlık: yıkılmış bina çizilmez, bitişiğindeki bina ve başka yerdekiler kalır', async () => {
+  const { dropBuildings } = await import('../src/map/vector-style.js');
+  const z = 14, la0 = 37.7485, lo0 = 29.0915, n = 2 ** z;
+  const wx = (lo) => (lo + 180) / 360 * n, wy = (la) => { const s = Math.sin(la * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n; };
+  const x = Math.floor(wx(lo0)), y = Math.floor(wy(la0));
+  const box = (la, lo) => [[la, lo], [la, lo + 0.0003], [la + 0.0001, lo + 0.0003], [la + 0.0001, lo]];
+  const ring = (p) => [...p, p[0]].flatMap(([la, lo]) => [Math.round((wx(lo) - x) * 4096), Math.round((wy(la) - y) * 4096)]);
+  const gone = box(la0, lo0), beside = box(la0 + 0.0001, lo0), far = box(la0 + 0.001, lo0);
+  const tile = () => ({ building: { features: [{ type: 3, props: {}, geom: [ring(gone), ring(far)] }, { type: 3, props: {}, geom: [ring(gone)] }, { type: 3, props: {}, geom: [ring(beside)] }] } });
+  const out = dropBuildings(tile(), z, x, y, [gone]).building.features;
+  assert.deepEqual(out.map((f) => f.geom), [[ring(far)], [ring(beside)]]);
+  assert.equal(dropBuildings(tile(), z, x, y, []).building.features.length, 3);
+  assert.deepEqual(dropBuildings({}, z, x, y, [gone]), {});
+});

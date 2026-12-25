@@ -18,6 +18,7 @@ const views = {
   swap: () => import('./views/swap.js'),
   help: () => import('./views/help.js'),
   civar: () => import('./views/civar.js'),
+  attendance: () => import('./views/attendance.js'),
   me: () => import('./views/me.js'),
   mod: () => import('./views/mod.js'),
   admin: () => import('./views/admin.js'),
@@ -28,6 +29,7 @@ const table = [
   { path: '/', view: 'home', title: 'Avlu' },
   { path: '/etkinlikler', view: 'events', title: 'Etkinlikler' },
   { path: '/etkinlikler/:id', view: 'events', title: 'Etkinlikler' },
+  { path: '/yoklama/:id', view: 'attendance', title: 'Yoklama sonuçları' },
   { path: '/duyurular', view: 'announcements', title: 'Duyurular' },
   { path: '/duyurular/:id', view: 'announcements', title: 'Duyurular' },
   { path: '/takas', view: 'swap', title: 'Takas' },
@@ -160,7 +162,7 @@ async function renderRoute(path) {
   view.classList.add('view-enter');
   const instance = await mod.mount(view, m.params, { navigate, openLogin });
   active = { name: m.view, instance };
-  if (!m.params.id) scrollTo({ top: 0, behavior: 'instant' });
+  if (!m.params.id || m.view === 'attendance') scrollTo({ top: 0, behavior: 'instant' });
 }
 
 onRoute(route);

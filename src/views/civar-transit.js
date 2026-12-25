@@ -5,15 +5,15 @@ import { errorToast } from '../ui/components.js';
 import { MODE_LABEL, DAY_LABEL, fmtMin } from '../../shared/transit.js';
 import { fold } from '../../shared/kampus.js';
 import { tipsBlock, routeChip } from './civar-place.js';
-import { cbsSection } from './civar-belediye.js';
+import { cbsSection, portalLink } from './civar-belediye.js';
 
 /*
  * Ulaşım: nereden nereye, yakındaki duraklar, hatlar ve durak kartı.
  * Sefer saatleri yüklenen tarifeden (örnek ya da GTFS) hesaplanır; canlı araç konumu yoktur ve
  * bu her sonuçta yazılır.
  */
-// Tarife kaynağının kısa etiketi: örnek, planlanan (GTFS) ya da saatsiz (OpenStreetMap).
-const srcLabel = (src) => (src.kind === 'sample' ? 'Örnek tarife. ' : src.live ? 'Belediye servisi. ' : src.hasTimes === false ? 'Sefer saatleri yok. ' : 'Planlanan saatler. ');
+// Tarife kaynağının kısa etiketi: örnek, planlanan (GTFS) ya da canlı.
+
 const km = (m) => (m >= 1000 ? `${(m / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} km` : `${Math.round(m / 10) * 10} m`);
 
 export function renderTransit(body, ctx) {
@@ -169,13 +169,12 @@ export function renderTransit(body, ctx) {
     fill(below);
     refine(r);
     const ends = { from: { at: r.from.at, name: r.from.name }, to: { at: r.to.at, name: r.to.name } };
-    const walkLine = h('p.cv-walkline', h('span.leg-walk', { 'aria-hidden': 'true' }), `Yürüyerek yaklaşık ${r.walk.minutes} dk · ${km(r.walk.meters)}`, h('small', r.walk.real ? ' Yaya yollarından (OSRM)' : ' Kuş uçuşu uzaklıktan tahmin'));
+    const walkLine = h('p.cv-walkline', h('span.leg-walk', { 'aria-hidden': 'true' }), `Yürüyerek yaklaşık ${r.walk.minutes} dk · ${km(r.walk.meters)}`, r.walk.real ? null : h('small', ' tahmini'));
     // Saatsiz seçeneklerden yürümekten yavaş olanlar gösterilmez (sunucu gerçek şehirde geniş bir aday listesi yollar).
     const options = r.options.filter((o) => !o.estimated || o.minutes < r.walk.minutes).slice(0, 3);
-    const note = h('p.cv-tnote', h('b', srcLabel(r.source)), r.source.note);
     const noTimes = r.source.hasTimes === false;
     if (r.outside) {
-      fill(results, h('div.empty', h('p', ctx.md.transit.stops.length ? 'Başlangıç ya da varış, yüklenen duraklara çok uzak. Bu harita kampüs çevresini kapsıyor.' : 'Bu kampüs için henüz durak ve hat verisi yüklenmedi.')), note);
+      fill(results, h('div.empty', h('p', ctx.md.transit.stops.length ? 'Başlangıç ya da varış, yüklenen duraklara çok uzak. Bu harita kampüs çevresini kapsıyor.' : 'Bu kampüs için henüz durak ve hat verisi yüklenmedi.')));
       ctx.setJourney(null, ends); return;
     }
     if (!options.length) {
@@ -186,7 +185,7 @@ export function renderTransit(body, ctx) {
           !fast && noTimes ? h('p', 'Sefer saatleri olmadığı için aktarmalı rota hesaplanmıyor. Haritadaki duraklara dokunarak geçen hatlara bakabilirsin.') : null,
           fast ? h('p', `${r.to.name} yürüyerek yaklaşık ${r.walk.minutes} dk.`) : null,
           !fast && r.nextMorning ? h('p', `Yarın sabahki ilk seçenek: ${time(r.nextMorning.departAt)}'de yola çık, ${time(r.nextMorning.arriveAt)}'de var.`) : null),
-        walkLine, note);
+        walkLine);
       revealResults();
       ctx.setJourney(fast ? { legs: [r.walkLeg ||= { kind: 'walk', path: [r.from.at, r.to.at], minutes: r.walk.minutes }] } : null, ends);
       if (!quiet) announce(fast ? 'Yürümek daha hızlı.' : 'Bu saatten sonra uygun sefer yok.');
@@ -196,7 +195,7 @@ export function renderTransit(body, ctx) {
     fill(results, h('h2.cv-sub', `${r.from.name} → ${r.to.name}`),
       r.notice ? h('p.cv-tnote.is-warn', r.notice) : null,
       noTimes ? h('p.fine', 'Sefer saatleri yok: süreler durak arası uzaklıktan tahmin edildi, bekleme süresi dahil değil.') : null,
-      h('ol.cv-options-list', cards), walkLine, note);
+      h('ol.cv-options-list', cards), walkLine);
     revealResults();
     ctx.setJourney(options[plan.active] || options[0], ends);
     if (!quiet) announce(`${options.length} seçenek bulundu. En hızlısı ${options[0].minutes} dakika.`);
@@ -277,7 +276,7 @@ export function renderTransit(body, ctx) {
         } },
           routeChip(r), h('span', h('b', r.name), h('small', `${MODE_LABEL[r.mode]} · ${r.agency}`))),
         open ? h('div.cv-route-body',
-          h('p.fine', info.source?.hasTimes === false ? 'Durak sırası OpenStreetMap\'teki hat kaydından.' : `${DAY_LABEL[info.dayType]} tarifesi`),
+          info.source?.hasTimes === false ? null : h('p.fine', `${DAY_LABEL[info.dayType]} tarifesi`),
           r.patterns.map((p) => h('div.cv-pattern',
             h('p', h('b', `${p.headsign} yönü`), p.first != null ? ` · ilk ${fmtMin(p.first)}, son ${fmtMin(p.last)}` : info.source?.hasTimes === false ? ' · sefer saatleri yok' : ' · bugün sefer yok', info.source?.hasTimes === false ? '' : ` · ${p.minutes} dk`),
             info.source?.hasTimes === false ? null : h('p.fine', p.every.filter((b) => b.every).map((b) => `${b.label} ${b.every} dk`).join(' · ') || 'Sefer aralığı hesaplanamadı'),
@@ -306,8 +305,8 @@ function apiEnd(e) {
 
 /* ---------- durak kartı ---------- */
 // Duraklardaki "akıllı durak" ekranına benzeyen kalkış panosu. Dakikalar yalnızca gerçek bir kaynaktan
-// (belediye servisi ya da yüklenmiş tarife) gelir; saat yoksa pano geçen hatları ve yönlerini gösterir,
-// dakika uydurmaz.
+// (belediye servisi ya da yüklenmiş tarife) gelir; saat yoksa pano geçen hatları ve yönlerini gösterir ve
+// kalan dakika için durağın belediye portalındaki sayfasına gönderir.
 const REFRESH_LIVE = 30000;
 
 export async function renderStop(body, id, ctx) {
@@ -334,9 +333,9 @@ export async function renderStop(body, id, ctx) {
       h('button.btn.btn-quiet', { type: 'button', onClick: () => { ctx.back(); ctx.planFrom({ stopId: s.id, name: s.name, at: s.at }); } }, 'Buradan başla')),
     s.notice ? h('p.cv-tnote.is-warn', s.notice) : null,
     board,
-    h('p.cv-tnote', h('b', srcLabel(s.source)), s.live ? s.source.note : s.source.hasTimes === false ? s.source.note : 'Canlı araç konumu yok; trafik ve hava koşulları saatleri değiştirebilir.'),
     tipsBlock(s, 'stop', rerender, ctx)));
   drawBoard(board, s);
+  if (isTimeless(s)) return; // geri sayacak dakika yok
 
   // Saat ve kalan dakikalar her 15 saniyede tazelenir; canlı veride 30 saniyede bir yeniden sorulur
   // (belediye servisi bir durağın en sık 10 saniyede bir sorgulanmasına izin veriyor).
@@ -351,6 +350,8 @@ export async function renderStop(body, id, ctx) {
   }, 15000);
 }
 
+const isTimeless = (s) => s.source.hasTimes === false && !s.live;
+
 function drawBoard(board, s) {
   const now = Date.now();
   // Tarifeden gelen dakikalar sayfa açıkken de geri sayar; geçmiş seferler düşer.
@@ -358,8 +359,8 @@ function drawBoard(board, s) {
     .map((d) => ({ ...d, next: d.next.map((n) => ({ ...n, inMin: s.live ? n.inMin : Math.round((n.at - now) / 60000) })).filter((n) => n.inMin >= 0) }))
     .filter((d) => d.next.length)
     .sort((a, b) => a.next[0].inMin - b.next[0].inMin);
-  const noTimes = s.source.hasTimes === false && !s.live;
-  const status = s.live ? ['is-live', 'Canlı'] : noTimes ? ['is-off', 'Saat bilgisi yok'] : ['is-plan', 'Tarifeye göre'];
+  const noTimes = isTimeless(s);
+  const status = s.live ? ['is-live', 'Canlı'] : noTimes ? null : ['is-plan', 'Tarifeye göre'];
   const eta = (n) => (n.inMin <= 0 ? 'Geliyor' : `${n.inMin} dk`);
 
   let rows;
@@ -373,24 +374,23 @@ function drawBoard(board, s) {
     rows = s.lines.map((l) => h('tr',
       h('td.sb-line', h('span.sb-no', { dataset: { ink: l.ink || 'blue' } }, l.short)),
       h('td.sb-dir', l.headsign, h('small', `${l.left} durak sonra son durak`)),
-      h('td.sb-eta', h('b.is-dim', noTimes ? '--' : 'Sefer yok'))));
+      noTimes ? null : h('td.sb-eta', h('b.is-dim', 'Sefer yok'))));
   } else {
     rows = [h('tr', h('td.sb-empty', { colspan: '3' }, 'Bu duraktan geçen hat kaydı yok'))];
   }
 
-  const ticker = noTimes
-    ? `Bu durak için sefer saati bilgisi yok. Kalkış dakikaları belediyenin ulaşım servisi bağlandığında burada görünecek.`
-    : s.live ? 'Süreler otobüslerin canlı konumundan hesaplanıyor; trafik nedeniyle değişebilir.'
-      : `${DAY_LABEL[s.dayType]} tarifesi. Canlı araç konumu yok; saatler trafik ve hava koşullarına göre değişebilir.`;
+  const ticker = s.live ? 'Süreler otobüslerin canlı konumundan hesaplanıyor; trafik nedeniyle değişebilir.'
+    : `${DAY_LABEL[s.dayType]} tarifesi. Canlı araç konumu yok; saatler trafik ve hava koşullarına göre değişebilir.`;
 
   fill(board,
     h('div.sb-top',
       h('h3.sb-title', { id: 'sb-title' }, s.code ? `Durak ${s.code}` : 'Kalkışlar'),
-      h('span.sb-status', { class: status[0] }, status[1]),
-      h('time.sb-clock', { datetime: new Date(now).toISOString() }, time(now))),
+      status ? h('span.sb-status', { class: status[0] }, status[1]) : null,
+      noTimes ? null : h('time.sb-clock', { datetime: new Date(now).toISOString() }, time(now))),
+    noTimes ? portalLink(s) : null,
     h('table.sb-table',
-      h('caption.sr-only', `${s.name} durağı kalkış panosu. ${status[1]}.`),
-      h('thead', h('tr', h('th', { scope: 'col' }, 'Hat'), h('th', { scope: 'col' }, 'Yön'), h('th', { scope: 'col' }, 'Kalan'))),
+      h('caption.sr-only', noTimes ? `${s.name} durağından geçen hatlar.` : `${s.name} durağı kalkış panosu. ${status[1]}.`),
+      h('thead', h('tr', h('th', { scope: 'col' }, 'Hat'), h('th', { scope: 'col' }, 'Yön'), noTimes ? null : h('th', { scope: 'col' }, 'Kalan'))),
       h('tbody', rows)),
-    h('p.sb-ticker', h('span', ticker)));
+    noTimes ? null : h('p.sb-ticker', h('span', ticker)));
 }

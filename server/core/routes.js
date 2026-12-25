@@ -1,7 +1,8 @@
 /*
  * API rotaları. Hem Node sunucusu hem de tarayıcı önizlemesi bu tabloyu kullanır,
  * böylece iki ortamda da aynı kurallar çalışır.
- * Her işleyici: (svc, actor, { params, query, body }) => yanıt
+ * Her işleyici: (svc, actor, { params, query, body, ctx }) => yanıt
+ * ctx: yalnızca sunucunun bildiği istek bilgisi (yoklamada cihaz çerezi ve ağ adresi); istemci belirleyemez.
  */
 export const routes = [
   ['GET', '/api/rules', (s) => s.rules()],
@@ -14,9 +15,8 @@ export const routes = [
   ['PUT', '/api/me/follows', (s, a, { body }) => s.setFollows(a, body?.categories)],
   // KVKK: verinin dışa aktarılması (oturum çerezi temizleme ve hesap silme index.js içinde).
   ['GET', '/api/me/export', (s, a) => s.exportData(a)],
-  // Yetkili: kayıt onayı ve görevlendirme (kayıt ve şifreyle giriş oturum çerezi verdiği için index.js içinde).
+  // Yetkili: görevlendirme.
   ['GET', '/api/admin/users', (s, a, { query }) => s.adminOverview(a, query)],
-  ['POST', '/api/admin/users/:id/decision', (s, a, { params, body }) => s.adminDecide(a, params.id, body)],
   ['POST', '/api/admin/users/:id/roles', (s, a, { params, body }) => s.adminSetRoles(a, params.id, body)],
   // Bildirimler: liste, okunmamış sayısı (üst çubuk bunu dakikada bir sorar), okundu işareti.
   ['GET', '/api/notifications', (s, a) => s.notifications(a)],
@@ -24,10 +24,18 @@ export const routes = [
   ['POST', '/api/notifications/read', (s, a, { body }) => s.markNotificationsRead(a, body?.ids)],
 
   ['GET', '/api/events', (s, a, { query }) => s.listEvents(a, { category: query.category, past: query.past === '1' })],
+  ['GET', '/api/events/sehir', (s) => s.cityEvents()], // ':id' satırından önce durmalı
   ['GET', '/api/events/:id', (s, a, { params }) => s.getEvent(a, params.id)],
   ['POST', '/api/events/:id/rsvp', (s, a, { params, body }) => s.rsvp(a, params.id, body?.going !== false)],
-  ['POST', '/api/events/:id/checkin', (s, a, { params, body }) => s.checkin(a, params.id, body?.code)],
+  // Yoklama. Öğrenci: kişisel QR ve ekrandaki kod. Etkinlik sahibi: kodlar, QR okutma, sonuçlar.
+  ['GET', '/api/me/qr', (s, a) => s.myQr(a)],
+  ['POST', '/api/events/:id/checkin', (s, a, { params, body, ctx }) => s.checkin(a, params.id, body, ctx)],
   ['GET', '/api/events/:id/code', (s, a, { params }) => s.eventCode(a, params.id)],
+  ['POST', '/api/events/:id/scan', (s, a, { params, body }) => s.scanAttendee(a, params.id, body)],
+  ['GET', '/api/events/:id/attendance', (s, a, { params }) => s.attendance(a, params.id)],
+  ['POST', '/api/events/:id/attendance/approve-rest', (s, a, { params }) => s.approveRestAttendance(a, params.id)], // ':row' satırından önce durmalı
+  ['POST', '/api/events/:id/attendance/finalize', (s, a, { params }) => s.finalizeAttendance(a, params.id)],
+  ['POST', '/api/events/:id/attendance/:row', (s, a, { params, body }) => s.decideAttendance(a, params.id, params.row, body)],
   ['GET', '/api/events/:id/messages', (s, a, { params }) => s.eventMessages(a, params.id)],
   ['POST', '/api/events/:id/messages', (s, a, { params, body }) => s.postEventMessage(a, params.id, body)],
   ['POST', '/api/event-messages/:id/delete', (s, a, { params }) => s.deleteEventMessage(a, params.id)],
@@ -81,6 +89,7 @@ export const routes = [
   ['POST', '/api/civar/tips/:id/useful', (s, a, { params }) => s.markTipUseful(a, params.id)],
   ['POST', '/api/civar/tips/:id/delete', (s, a, { params }) => s.deleteTip(a, params.id)],
   ['POST', '/api/civar/suggestions', (s, a, { body }) => s.suggest(a, body)],
+  ['POST', '/api/civar/places/:id/delete', (s, a, { params }) => s.deletePlace(a, params.id)],
   ['GET', '/api/civar/suggestions/mine', (s, a) => s.mySuggestions(a)],
   // Konum içerebildiği için rota isteği POST gövdesiyle gelir; adres çubuğunda ve sunucu kayıtlarında görünmez.
   ['POST', '/api/civar/plan', (s, a, { body }) => s.planTrip(a, body)],

@@ -1,10 +1,10 @@
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { TABLES, RATE_TABLE, META_TABLE, SCHEMA_VERSION, schemaParts, columnSql, snake, tableName } from './schema.js';
+import { TABLES, RATE_TABLE, META_TABLE, SCHEMA_VERSION, LEDGER_TRIGGERS, schemaParts, columnSql, snake, tableName } from './schema.js';
 
 /*
- * SQLite deposu (Node'un yerleşik node:sqlite modülü; ek paket gerekmez).
+ * SQLite deposu.
  *
  * Arayüzü JSON deposuyla aynıdır: `store.data`, `store.save()`, `store.flush()`, `store.replace()`.
  * Alan mantığı (core/service.js) değişmeden çalışır:
@@ -196,7 +196,9 @@ export class SqliteStore {
   /** Tüm veriyi değiştirir (ör. eskiyen demo verisini yenilemek için) ve hemen yazar. */
   replace(next) {
     this.data = next;
-    this.flush();
+    // Defter korumaları (yalnızca ekleme) veriyi bütünüyle yenilerken geçici olarak kalkar.
+    for (const name of Object.keys(LEDGER_TRIGGERS)) this.db.exec(`DROP TRIGGER IF EXISTS "${name}"`);
+    try { this.flush(); } finally { for (const sql of Object.values(LEDGER_TRIGGERS)) this.db.exec(sql); }
   }
 
   save() {

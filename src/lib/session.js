@@ -58,14 +58,6 @@ export async function loginDemo(userId) {
   emit();
 }
 
-/** E-posta ve şifreyle giriş ya da kayıt (kind: 'login' | 'register'). */
-export async function loginWith(kind, body) {
-  session.me = await api.post(`/api/auth/${kind}`, body);
-  session.access = await api.get('/api/access');
-  rememberUser();
-  emit();
-}
-
 export async function logout() {
   await api.post('/api/auth/logout');
   session.me = null;

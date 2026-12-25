@@ -1,9 +1,10 @@
-import { RULES, DAILY_TOTAL_CAP, TASKS } from '../../shared/policy.js';
+import { RULES, DAILY_TOTAL_CAP, CAP_EXEMPT, TASKS } from '../../shared/policy.js';
 
 /*
  * Katkı defteri. Puan hiçbir zaman doğrudan bir sayaçta tutulmaz;
  * her zaman defterdeki kayıtların toplamıdır. Böylece her puanın nereden geldiği izlenebilir,
  * kötüye kullanım tespit edildiğinde kayıt geri alınabilir (negatif kayıt).
+ * Deftere yalnızca kayıt eklenir; değiştirme ve silmeyi veritabanı da reddeder (db/schema.js, LEDGER_TRIGGERS).
  *
  * Bir katkı sınırlara takılırsa yine de defterde görünür (puanı 0, nedeni yazılı):
  * öğrencinin yaptığı iş kaybolmaz, yalnızca puana dönüşmez.
@@ -19,9 +20,10 @@ export function pointsOf(data, userId) {
 }
 
 /**
+ * approvedBy, reason, eventId: etkinlik puanlarında puanı kimin, neden ve hangi etkinlik için onayladığı.
  * @returns {{entry: object, capped: string|null}|null} null: aynı katkı zaten kayıtlı
  */
-export function award(data, { userId, rule, ref, pairWith = null, points: override, now, newId }) {
+export function award(data, { userId, rule, ref, pairWith = null, points: override, now, newId, approvedBy, reason, eventId }) {
   const r = RULES[rule];
   if (!r) throw new Error('Bilinmeyen kural: ' + rule);
   const mine = data.ledger.filter((e) => e.userId === userId);
@@ -46,15 +48,15 @@ export function award(data, { userId, rule, ref, pairWith = null, points: overri
     const left = Math.max(0, r.daily - used);
     if (left < points) { points = left; capped = 'Bu tür katkı için günlük puan sınırına ulaşıldı.'; }
   }
-  // Toplam günlük sınır doğrulanan katkılar içindir. Tek seferlik görevler (en fazla 30 puan) bu sınıra
-  // takılmaz; aksi hâlde sınırı dolduran öğrencinin görevi "tamamlandı" görünür ama puansız kalırdı.
-  if (points > 0 && rule !== 'task') {
-    const used = mine.filter((e) => e.at >= today && e.points > 0 && e.rule !== 'task').reduce((a, e) => a + e.points, 0);
+  // Tek seferlik görevler (en fazla 30 puan) ve etkinlik puanları bu sınıra takılmaz; aksi hâlde sınırı
+  // dolduran öğrencinin görevi "tamamlandı" görünür ama puansız kalırdı.
+  if (points > 0 && !CAP_EXEMPT.includes(rule)) {
+    const used = mine.filter((e) => e.at >= today && e.points > 0 && !CAP_EXEMPT.includes(e.rule)).reduce((a, e) => a + e.points, 0);
     const left = Math.max(0, DAILY_TOTAL_CAP - used);
     if (left < points) { points = left; capped = 'Günlük toplam puan sınırına ulaşıldı.'; }
   }
 
-  const entry = { id: newId(), userId, rule, ref, points, pairWith, at: now, note: capped };
+  const entry = { id: newId(), userId, rule, ref, points, pairWith, at: now, note: capped, ...(eventId ? { approvedBy, reason, eventId } : {}) };
   data.ledger.push(entry);
   return { entry, capped };
 }

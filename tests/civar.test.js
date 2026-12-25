@@ -124,16 +124,25 @@ test('fiyat: en az üç bildirim olmadan seviye gösterilmez; öğrenci bildirim
   assert.throws(() => svc.reportPrice('u1', 'mediko', 1), /fiyat bildirilmez/);
 });
 
-test('öneri: kilitli özellik sunucuda; hizmet alanı ve tekrar kontrolü', () => {
-  const { svc } = fresh(THU_0810);
+test('yer ekleme: kilit, hizmet alanı ve tekrar kontrolü; onaysız yayımlanır, puan vermez, ekleyen kaldırabilir', () => {
+  const { svc, data } = fresh(THU_0810);
   const body = { name: 'Köşe Börekçisi', cat: 'yemek', kind: 'firin', at: [-0.0062, -0.0018], desc: 'Sabahları su böreği satan küçük dükkân.' };
   assert.throws(() => svc.suggest('u1', body), (e) => e.status === 403 && e.extra?.feature === 'civar.suggest');
   assert.throws(() => svc.suggest('u2', { ...body, at: [0.2, 0.2] }), /dışında/);
   assert.throws(() => svc.suggest('u2', { ...body, name: 'Mahalle Fırını', at: [-0.00433, -0.00405] }), /zaten var/);
+  const before = pointsOf(data, 'u2');
   const s = svc.suggest('u2', body);
-  assert.equal(s.status, 'pending');
-  assert.ok(!svc.listPlaces(null).some((p) => p.name === 'Köşe Börekçisi'), 'onaysız öneri haritada görünmez');
-  assert.throws(() => svc.suggest('u3', { ...body, name: 'Köşe Börekçisi' }), /başka bir öğrenci/);
+  assert.equal(s.status, 'published');
+  assert.ok(svc.listPlaces(null).some((p) => p.id === s.placeId), 'hemen haritada');
+  assert.equal(pointsOf(data, 'u2'), before, 'kendi eklediğinden puan alınmaz');
+  assert.ok(!svc.modCivar('u3').suggestions.some((x) => x.id === s.id), 'moderatör kuyruğuna düşmez');
+  assert.throws(() => svc.suggest('u3', { ...body, name: 'Köşe Börekçisi' }), /zaten var/);
+  assert.equal(svc.getPlace('u2', s.placeId).isMine, true);
+  assert.equal(svc.getPlace('u3', s.placeId).isMine, false);
+  assert.throws(() => svc.deletePlace('u3', s.placeId), { status: 403 });
+  svc.deletePlace('u2', s.placeId);
+  assert.ok(!svc.listPlaces(null).some((p) => p.id === s.placeId));
+  assert.equal(svc.mySuggestions('u2').find((x) => x.id === s.id).status, 'removed');
 });
 
 test('moderasyon: öneri yayımlanınca öğrenci önerisi olarak görünür ve önerene puan verilir', () => {

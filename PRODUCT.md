@@ -1,14 +1,12 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
 ## Platform
 
 web
 
 ## Users
 
-Pamukkale Üniversitesi öğrencileri (Kınıklı Kampüsü ve Denizli Teknik Bilimler MYO). Çoğunlukla telefondan, ders arasında, yürürken ya da kampüse giderken bakarlar: kısa oturumlar, tek elle kullanım. İkincil kullanıcılar: kulüp görevlileri (etkinlik, yoklama kodu), Öğrenci Konseyi moderatörleri ve duyuru yayıncıları, Öğrenci İşleri yetkilisi (kayıt onayı, rol atama).
+Pamukkale Üniversitesi öğrencileri (Kınıklı Kampüsü ve Denizli Teknik Bilimler MYO). Çoğunlukla telefondan, ders arasında, yürürken ya da kampüse giderken bakarlar: kısa oturumlar, tek elle kullanım. İkincil kullanıcılar: kulüp görevlileri (etkinlik, yoklama), Öğrenci Konseyi moderatörleri ve duyuru yayıncıları, Öğrenci İşleri yetkilisi (rol atama).
 
 ## Product Purpose
 
@@ -25,8 +23,8 @@ Telefonda tarayıcı ya da ana ekrana eklenmiş PWA. Ders programı, yürüme me
 ## Capabilities and Constraints
 
 - Bölümler: Ana sayfa, Etkinlikler, Duyurular, Takas, Yardımlaşma, Civar (kampüs 3B, harita, ulaşım), Ben (profil), Yönetim, Moderasyon, KVKK.
-- Saf JavaScript + Vite; çerçeve yok. Haritalar ve 3B kampüs Three.js ve kendi vektör motoruyla. Sunucu Node 22 + yerleşik SQLite; bağımlılık yok.
-- Giriş okul hesabıyla; panelde "Kayıt ol" yok (kendi kaydı `AVLU_KAYIT=acik` ile açılır). Bölüm ve sınıf okuldan gelir, profilde kilitlidir.
+- Saf JavaScript + Vite; çerçeve yok. Haritalar ve 3B kampüs Three.js ve kendi vektör motoruyla. Sunucu Node 22 + yerleşik SQLite; bağımlılık yok. Ön yüzde Three.js dışında QR için qrcode-generator ve jsQR.
+- Giriş okul hesabıyla; kayıt ve kayıt onayı yok. Bölüm ve sınıf okuldan gelir, profilde kilitlidir.
 - Prototip: etkinlikler, ilanlar ve öğrenciler örnek veridir; "PAÜ sitesi" etiketli duyurular gerçektir.
 
 ## Brand Commitments

@@ -28,22 +28,21 @@ test('ilan açmak puan, hesap yaşı ve doğrulama ister', () => {
   assert.equal(l.isMine, true);
 });
 
-test('yoklama kodu yalnızca bir kez puan kazandırır', () => {
+test('yoklama kodu bir kez kabul edilir ve tek başına puan yazmaz', () => {
   const { svc, data, now } = fresh();
   const before = pointsOf(data, 'u1');
-  assert.throws(() => svc.checkin('u1', 'e1', 'YANLIS'), { status: 400 });
+  assert.throws(() => svc.checkin('u1', 'e1', { code: 'YANLIS' }), { status: 400 });
   // küçük harf ve boşlukla yazılsa da kabul edilir
   const code = codeFor(data, 'e1', now());
-  const r = svc.checkin('u1', 'e1', ` ${code.slice(0, 3).toLowerCase()} ${code.slice(3)} `);
-  assert.equal(r.award.points, 20);
-  assert.throws(() => svc.checkin('u1', 'e1', code), { status: 409 });
-  // ilk etkinlik görevi de bir kez eklenir
-  assert.equal(pointsOf(data, 'u1'), before + 20 + 10);
+  const r = svc.checkin('u1', 'e1', { code: ` ${code.slice(0, 3).toLowerCase()} ${code.slice(3)} ` });
+  assert.equal(r.event.mine.checkedIn, true);
+  assert.throws(() => svc.checkin('u1', 'e1', { code }), { status: 409 });
+  assert.equal(pointsOf(data, 'u1'), before);
 });
 
 test('etkinlik saati dışında yoklama yapılamaz', () => {
   const { svc, data, now } = fresh();
-  assert.throws(() => svc.checkin('u2', 'e5', codeFor(data, 'e5', now())), { status: 409 });
+  assert.throws(() => svc.checkin('u2', 'e5', { code: codeFor(data, 'e5', now()) }), { status: 409 });
 });
 
 test('katılacağını bildirmek puan kazandırmaz', () => {
@@ -114,14 +113,18 @@ test('herkese açık görünümde kişisel veri sızmaz', () => {
 });
 
 test('tek seferlik görevler günlük toplam sınıra takılıp puansız kalmaz', () => {
-  const { svc, data } = fresh();
-  // u7 bugün sınırı doldursun: dört farklı kişiye yardım (60) + bir etkinlik (20) = 80
+  const { svc, data, now, advance } = fresh();
+  // u7 bugün yardım puanı sınırına kadar puan alsın, sonra etkinliğe katılsın
   for (const h of ['u4', 'u5', 'u6', 'u8']) {
     const p = svc.createPost(h, { type: 'yardim', title: `Fizik sorusu hakkında ${h}`, body: 'Bir konuda yardım istiyorum lütfen.', course: 'Fizik' });
     svc.respond('u7', p.id, 'Yardımcı olayım.');
     svc.resolve(h, p.id, svc.getPost(h, p.id).responses[0].id);
   }
-  svc.checkin('u7', 'e1', codeFor(data, 'e1', Date.now()));
+  svc.checkin('u7', 'e1', { code: codeFor(data, 'e1', now()) });
+  advance(6 * 3600000);
+  svc.approveRestAttendance('u2', 'e1');
+  svc.finalizeAttendance('u2', 'e1');
+  assert.equal(data.ledger.find((e) => e.userId === 'u7' && e.rule === 'event_checkin').points, 10, 'etkinlik puanı günlük sınıra takılmaz');
   const taskEntries = data.ledger.filter((e) => e.userId === 'u7' && e.rule === 'task');
   assert.ok(taskEntries.length >= 2);
   assert.ok(taskEntries.every((e) => e.points > 0), 'görev puanı sıfırlandı');

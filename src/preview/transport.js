@@ -7,6 +7,7 @@ import { sha256 } from '../../shared/sha256.js';
 import { ApiErr } from '../lib/api.js';
 import { staticSchool } from '../../server/core/school-static.js';
 import pauSnapshot from '../../kampusler/denizli/pau-duyuru.json';
+import citySnapshot from '../../kampusler/denizli/sehir-etkinlik.json';
 
 /*
  * SUNUCUSUZ ÖNİZLEME. Sunucunun rota tablosunu ve alan mantığını tarayıcıda çalıştırır.
@@ -15,13 +16,8 @@ import pauSnapshot from '../../kampusler/denizli/pau-duyuru.json';
  */
 export function createPreviewTransport() {
   const store = new MemoryStore(() => seed(Date.now(), sha256));
-  // Önizlemede şifre yalnızca tuzlu SHA-256 ile tutulur; veriler zaten sayfa yenilenince silinir.
-  const passwords = {
-    hash: (pw) => { const salt = Math.random().toString(36).slice(2); return `onizleme$${salt}$${sha256(salt + pw)}`; },
-    verify: (pw, stored) => { const [, salt, hash] = String(stored).split('$'); return sha256(salt + pw) === hash; },
-  };
   // Okulun duyuruları: tarayıcı okulun sitesine istek atamaz; projeyle gelen anlık kopya gösterilir.
-  const svc = createService(store, { sha256, passwords, school: staticSchool(pauSnapshot) });
+  const svc = createService(store, { sha256, school: staticSchool(pauSnapshot), city: { list: async () => citySnapshot } });
   let actor = null;
   try { actor = sessionStorage.getItem('avlu-preview-user'); } catch {}
 
@@ -33,18 +29,12 @@ export function createPreviewTransport() {
     const clone = (x) => (x === undefined ? x : JSON.parse(JSON.stringify(x)));
     try {
       if (url.pathname === '/api/auth/providers') {
-        const pw = svc.authOptions();
-        return [...(pw.login ? [{ id: 'password', label: 'E-posta ve şifre', domains: pw.domains, register: pw.register }] : []), { id: 'demo', label: 'Demo öğrenci hesabı', accounts: store.data.users.filter((u) => u.demo).map((u) => ({ id: u.id, name: `${u.firstName} ${u.lastName}`, dept: u.dept, note: u.demoNote })) }];
+        return [{ id: 'demo', label: 'Demo öğrenci hesabı', accounts: store.data.users.filter((u) => u.demo).map((u) => ({ id: u.id, name: `${u.firstName} ${u.lastName}`, dept: u.dept, note: u.demoNote })) }];
       }
       if (url.pathname === '/api/auth/demo') {
         const u = store.data.users.find((x) => x.id === body?.userId && x.demo);
         if (!u) throw new ApiError(400, 'invalid', 'Hesap bulunamadı.');
         actor = u.id;
-        try { sessionStorage.setItem('avlu-preview-user', actor); } catch {}
-        return clone(svc.me(actor));
-      }
-      if (url.pathname === '/api/auth/register' || url.pathname === '/api/auth/login') {
-        actor = url.pathname.endsWith('register') ? svc.register(clone(body)) : svc.loginWithPassword(clone(body));
         try { sessionStorage.setItem('avlu-preview-user', actor); } catch {}
         return clone(svc.me(actor));
       }

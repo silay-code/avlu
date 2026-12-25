@@ -213,12 +213,12 @@ export async function mount(root, params, ctx) {
   const how = h('section.wrap.how', { id: 'katki', 'aria-labelledby': 'how-h' },
     h('div.how-head',
       h('h2.block-title', { id: 'how-h' }, 'Katkın görünür olur'),
-      h('p.block-lead', 'Puan, başka birinin doğruladığı katkıdan gelir: görevlinin verdiği yoklama kodu, sorunu çözülen öğrencinin seçimi, takasın iki tarafının onayı. Tıklamak, beğenmek ya da sadece katılacağını söylemek puan kazandırmaz.')),
+      h('p.block-lead', 'Puan, başka birinin doğruladığı katkıdan gelir: etkinlik sahibinin aldığı yoklama, sorunu çözülen öğrencinin seçimi, takasın iki tarafının onayı. Tıklamak, beğenmek ya da sadece katılacağını söylemek puan kazandırmaz.')),
     h('div.how-grid',
       h('table.rules-table',
         h('caption.sr-only', 'Puan kazandıran katkılar ve sınırları'),
         h('thead', h('tr', h('th', { scope: 'col' }, 'Katkı'), h('th', { scope: 'col' }, 'Puan'), h('th', { scope: 'col' }, 'Nasıl doğrulanır, sınırı ne'))),
-        h('tbody', ['event_checkin', 'help_resolved', 'answer_accepted', 'note_useful', 'swap_completed', 'place_published', 'tip_useful', 'place_fix'].map((k) => {
+        h('tbody', ['event_checkin', 'event_full', 'help_resolved', 'answer_accepted', 'note_useful', 'swap_completed', 'tip_useful', 'place_fix'].map((k) => {
           const r = R.rules[k];
           return h('tr', { dataset: { ink: RULE_INK[k] } },
             h('th', { scope: 'row' }, h('span.ink-dot', { 'aria-hidden': 'true' }), r.label),
@@ -231,7 +231,7 @@ export async function mount(root, params, ctx) {
           h('span.ladder-pts', `${lv.min}+`),
           h('span.ladder-name', lv.name),
           h('span.ladder-unlocks', unlocksFor(lv, R).join(', ') || 'Etkinliklere katılım, soru sorma, yardım teklifi')))),
-        h('p.fine', `Günde en fazla ${R.dailyCap} puan kazanılabilir. Sınıra takılan katkılar kartında yine görünür.`))));
+        h('p.fine', `Etkinlikler dışında günde en fazla ${R.dailyCap} puan kazanılabilir. Sınıra takılan katkılar kartında yine görünür.`))));
   el.append(how);
 
   /* ---------- Katıl ---------- */

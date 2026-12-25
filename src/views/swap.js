@@ -85,7 +85,7 @@ export async function mount(root, params) {
   function explain(id) {
     if (session.access[id]?.needsLogin) return openLogin({ reason: 'Takas teklifi vermek ve ilan açmak için önce giriş yap.' });
     const s = sheet({ title: session.access[id].label, ink: 'yellow', label: 'Kilitli özellik' });
-    s.body.append(lockPanel(id), h('p.fine', 'Bu koşullar sunucuda kontrol edilir; arayüzde gizli bir kısayol yoktur. Koşullar sağlandığında özellik kendiliğinden açılır.'));
+    s.body.append(lockPanel(id), h('p.fine', 'Koşullar sağlandığında özellik kendiliğinden açılır.'));
   }
 
   async function load() {

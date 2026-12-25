@@ -27,23 +27,38 @@ shared/policy.js  ◄──── iki taraf da okur: seviyeler, kurallar, özell
 | Herkese açık | Etkinlikleri, duyuruları, ilanları, yardım taleplerini görmek | Yok |
 | Giriş gerekli | Katılım bildirmek, yoklama, etkinliğin altına yazmak, soru sormak, yanıt yazmak, takip | Geçerli oturum |
 | Katkıyla açılan | Takas teklifi (40 puan), çalışma grubu (40), ilan açmak (120 + 7 günlük hesap + hakkında açık şikâyet yok), etkinlik önermek (120) | `policy.js` içindeki `req` |
-| Görevle verilen | Şikâyetleri incelemek (moderatör), bir etkinliğin yoklama kodunu görmek (o etkinliği düzenleyen kulübün görevlisi) | Kullanıcının `roles` ve `organizes` alanları; puanla açılmaz |
+| Görevle verilen | Şikâyetleri incelemek (moderatör), bir etkinliğin yoklamasını almak ve sonuçlarını kesinleştirmek (o etkinliği düzenleyen kulübün görevlisi) | Kullanıcının `roles` ve `organizes` alanları; puanla açılmaz |
 
 Herkese açık görünümlerde kişisel veri yoktur: yalnızca ad ve soyadın baş harfi, bölüm ve seviye. E-posta yalnızca kabul edilmiş ya da tamamlanmış bir takasın iki tarafına açılır; reddedilen, geri çekilen ya da iptal edilen tekliflerde kapalıdır. Etkinliklerin yoklama anahtarı hiçbir yanıtta yer almaz. Bunlar `tests/` altında test edilir.
 
 ## 3. Puanın kötüye kullanımını önleyen kurallar
 
-1. **Puan yalnızca başka birinin doğruladığı eylemden gelir.** Yoklama kodu görevliden, yardım puanı sorunu çözülen kişinin seçiminden, not puanı üç farklı kişinin işaretinden, takas puanı iki tarafın onayından gelir. Katılım bildirmek, gönderi açmak, beğenmek puan getirmez.
+1. **Puan yalnızca başka birinin doğruladığı eylemden gelir.** Yoklama puanı etkinlik sahibinin kesinleştirmesinden, yardım puanı sorunu çözülen kişinin seçiminden, not puanı üç farklı kişinin işaretinden, takas puanı iki tarafın onayından gelir. Katılım bildirmek, gönderi açmak, beğenmek puan getirmez.
 2. **Her kaynak bir kez.** Aynı etkinlik, gönderi ya da takas için ikinci puan verilmez.
 3. **Çift sınırı.** Aynı iki kişi arasında belirli sürede sınırlı sayıda puan (ör. yardımda 30 günde 2). Arkadaşların birbirine sonsuz puan üretmesini engeller.
-4. **Günlük sınırlar.** Kural başına ve toplamda (80 puan) günlük üst sınır.
-5. **Dönen yoklama kodu.** Kod sabit değildir: etkinliğin gizli anahtarından 5 dakikada bir yeniden üretilir (`shared/checkin.js`), bir önceki dilimin kodu da kabul edilir. Bir kod en fazla 10 dakika geçerlidir; mesaj grubunda dolaşan kod kısa sürede işe yaramaz. Kod yalnızca etkinlikten 30 dk önce ile bittikten 1 saat sonrası arasında üretilir ve geçerlidir. Alfabe birbirine karışan karakterleri (I, O, 1, 0) içermez; Türkçe klavyedeki İ/ı sorunu da böylece ortadan kalkar.
+4. **Günlük sınırlar.** Kural başına ve toplamda (80 puan) günlük üst sınır. Etkinlik puanı toplam sınıra girmez: işlendiği günü öğrenci değil, etkinlik sahibinin kesinleştirmesi belirler.
+5. **Dönen yoklama kodu.** Kod sabit değildir: etkinliğin gizli anahtarından 30 saniyede bir yeniden üretilir (`shared/checkin.js`), bir önceki dilimin kodu da kabul edilir; bir kod en fazla 60 saniye geçerlidir. Yoklama, etkinlikten 30 dk önce açılır ve bittikten 15 dk sonra kapanır. Ayrıntılar bölüm 3.1'de. Alfabe birbirine karışan karakterleri (I, O, 1, 0) içermez; Türkçe klavyedeki İ/ı sorunu da böylece ortadan kalkar.
 6. **Hız sınırı.** Yoklama denemesi, gönderi, teklif ve yanıt için kullanıcı başına sınırlar (kod tahminini de zorlaştırır).
 7. **Sınıra takılan katkı kaybolmaz.** Defterde 0 puanla ve nedeniyle görünür; öğrenci yaptığı işi kartında görür.
 8. **Kaldırılan içeriğin puanı geri alınır.** Moderatör bir içeriği kaldırınca o içerikten kazanılmış puanlar defterde negatif kayıtla (`reversal`) geri alınır. Örneğin bir arkadaşa puan kazandırmak için açılmış sahte bir yardım talebi kaldırılınca yardım eden görünen kişinin puanı da düşer. Moderatör, karar vermeden önce geri alınacak puanları görür.
 9. **Defter denetimi.** Moderasyon sayfası son 30 günde birbirinin yardımını ya da cevabını sık sık onaylayan öğrenci çiftlerini ve sınıra sık takılanları listeler. Bunlar kanıt değil, bakılması gereken örüntülerdir.
 
 Dönen kodun sınırı: etkinlikte bulunan biri o anki kodu dışarıdaki bir arkadaşına anında iletebilir. Bunu tamamen önlemek için konum doğrulaması ya da görevlinin katılımcıyı tek tek onaylaması gerekir; ikisi de prototipte yok. QR kod da eklenmedi (bir kütüphane gerektirir); büyük ekranda gösterilen 6 karakterli kod aynı işi görür.
+
+### 3.1 Etkinlik yoklaması
+
+Kurallar `server/core/attendance.js` ve `shared/checkin.js` içindedir. İstemciden yalnızca kod ya da QR metni ve öğrenci isterse konum gelir; saat, sonuç, işaret ve puan sunucuda belirlenir.
+
+| | Küçük (en fazla 40 kişi) | Büyük |
+|---|---|---|
+| Yöntem | Etkinlik sahibi öğrencinin kişisel QR'ını okutur | Öğrenci yansıtılan giriş ve çıkış kodunu okutur ya da yazar |
+| Kod | `AVLU1.<kullanıcı>.<dilim>.<HMAC-SHA256>`, 30 sn + 5 sn pay | Etkinlik anahtarından 6 karakter, 30 sn (bir önceki dilim de geçerli) |
+| Onay | Doğrudan | Konum içerideyse ve işaret yoksa otomatik; değilse etkinlik sahibi |
+
+- **Konum** yalnızca öğrenci seçerse istenir, karşılaştırılır ve atılır; "içinde", "dışında" ya da "verilmedi" sonucu saklanır. Belirsizliği alanın yarıçapından büyük konum "verilmedi" sayılır. Puanı etkilemez. Telefonun bildirdiği konum değiştirilebilir; bu yüzden tek başına kanıt sayılmaz.
+- **İşaretler:** aynı cihazdan birden fazla hesap, aynı ağdan 2 dakikada 10 ya da daha fazla yoklama, giriş ile çıkış arası 5 dakikadan kısa, konum dışında. İşaretli yoklama otomatik onaylanmaz. Bunlar kanıt değil ipucudur: çerezini silen biri cihaz işaretinden kaçabilir. Cihaz ve ağ, etkinliğe özel HMAC özeti olarak tutulur ve yoklama kapanınca silinir.
+- **Kesinleştirme:** onay ve ret etkinlik bitince açılır. Bekleyen varken kesinleştirilemez. 48 saat içinde kesinleştirilmezse yalnızca otomatik onaylananların puanı işlenir; diğerleri bekler ve sonradan kesinleştirilebilir.
+- **Defter:** `event_checkin` 10 puan, giriş ve çıkış birlikteyse `event_full` 5 puan. Her kayıt onaylayanı, sebebi ve etkinliği taşır. Etkinlik sahibi kendi etkinliğinden puan alamaz; bu, puan işlenirken bir kez daha denetlenir.
 
 ## 3a. Şikâyet ve moderasyon
 
@@ -91,24 +106,15 @@ Teklif: pending ──kabul──> accepted ──iki onay──> done
 
 ## 4. Kimlik doğrulama
 
-Asıl yol **okul hesabıyla giriştir** (OpenID Connect, aşağıda): öğrencinin adı, e-postası, numarası ve bölümü okuldan gelir, ayrıca kayıt olunmaz. Prototipte okulun kimlik sistemi bağlı değildir; giriş panelinde "Kayıt ol" sekmesi yoktur ve bunun yerine bu durum açıklanır. Okulla entegrasyon olmazsa diye **e-postayla kendi kaydı** altyapısı hazırdır ama varsayılan olarak kapalıdır (aşağıda). Ayrıca sunum için **demo sağlayıcı** vardır: örnek öğrencilerden biriyle giriş yapar ve `NODE_ENV=production` iken varsayılan olarak kapalıdır.
+Öğrenciler **okul hesabıyla** girer (OpenID Connect, aşağıda): ad, e-posta, numara, bölüm ve sınıf okuldan gelir. Avlu'da kayıt formu, şifre ve kayıt onayı yoktur; hesabı okul zaten doğrulamıştır. Proje PAÜ ile ortak çalışıldığı varsayımıyla hazırlandı, gerçek kimlik sistemi henüz bağlı değildir. Sunum için **demo sağlayıcı** vardır: örnek öğrencilerden biriyle giriş yapar ve `NODE_ENV=production` iken varsayılan olarak kapalıdır.
 
 Oturum modeli gerçek kullanıma uygundur: 32 baytlık rastgele belirteç, `HttpOnly; SameSite=Lax; Secure` çerez, sunucuda yalnızca belirtecin SHA-256 özeti, 7 günlük ömür. Durum değiştiren her istek `x-avlu: 1` başlığı ister (başka siteden gönderilemez) ve `AVLU_ORIGIN` tanımlıysa kaynak denetlenir.
 
-### E-posta ve şifreyle kayıt, yetkili onayı (varsayılan kapalı)
+### Yetkili ve görevler
 
-Okul hesabıyla giriş kurulamazsa öğrenciler kendileri kayıt olabilir. Bu yol yalnızca `AVLU_KAYIT=acik` ile açılır; kapalıyken `POST /api/auth/register` 403 döner ve giriş panelinde "Kayıt ol" görünmez. Şifreyle giriş formu, şifresi olan bir hesap varsa (ör. kayıt açıkken açılmış hesaplar) kayıt kapalıyken de görünür. Yetkili onayı ve Yönetim sayfası iki durumda da kullanılır (ör. okul girişinde öğrenci alanı eşleşmeyen hesaplar, görevlendirmeler); örnek verideki iki bekleyen kayıt bu akışı göstermek içindir. Kayıt açıkken:
+**Yetkili** (`roles: ['yetkili']`, özellik `admin.users`, sayfa `/yonetim`) okulun görevlendirdiği kişidir (ör. Öğrenci İşleri). Moderatör, duyuru yayıncısı (birim adıyla), kulüp görevlisi ve yetkili atar; kendi yetkili görevini kaldıramaz. İlk yetkili okul hesabıyla bir kez giriş yapar, sonra sunucu kapalıyken `npm run yetkili -- <e-posta>` çalıştırılır.
 
-1. **Kayıt** (`POST /api/auth/register`): ad, soyad, okul e-postası, öğrenci numarası, bölüm, sınıf, şifre ve aydınlatma onayı. E-posta yalnızca okulun alan adıyla kabul edilir (`AVLU_EMAIL_DOMAINS`, virgülle ayrılmış; varsayılan `edu.tr` ve bütün alt alan adları). E-posta ve öğrenci numarası tekildir. Şifre en az 8 karakter, harf ve rakam içerir, öğrenci numarasını ya da e-postayı içeremez. Saatte en fazla 60 kayıt.
-2. **Şifre saklama** (`server/passwords.js`): yalnızca tuzlu scrypt özeti (`scrypt$N$r$p$tuz$özet`). Şifrenin kendisi hiçbir yerde tutulmaz; özet dışa aktarılan verilere ve yönetim ekranına girmez.
-3. **Giriş** (`POST /api/auth/login`): e-posta ve şifre. Aynı e-postaya 15 dakikada en fazla 10 deneme. Hesap yoksa da şifre doğrulaması yapılır; yanıt süresinden hangi e-postanın kayıtlı olduğu anlaşılmaz ve hata her iki durumda aynıdır ("E-posta ya da şifre hatalı").
-4. **Onay bekleyen hesap** (`approval: 'pending'`, `verified: false`): hemen kullanılır. Giriş isteyen özellikler (katılım, yoklama, soru, mesaj) açık; doğrulanmış hesap isteyen özellikler (takas, ilan, etkinlik ve mekân önerisi) kilitlidir. Katkı kartı bunu bir bantla açıklar.
-5. **Yetkili** (`roles: ['yetkili']`, özellik `admin.users`, sayfa `/yonetim`): okulun görevlendirdiği kişi (ör. Öğrenci İşleri). Bilgileri öğrenci bilgi sistemiyle karşılaştırıp kaydı **onaylar** (`verified: true`, öğrenciye bildirim) ya da gerekçeyle **reddeder** (oturumları kapanır, giriş yaparken gerekçe gösterilir). Onaylı hesaplara görev verir: moderatör, duyuru yayıncısı (birim adıyla), kulüp görevlisi, yetkili. Yetkili kendi kaydına karar veremez ve kendi yetkili görevini kaldıramaz; başka bir yetkilinin hesabı reddedilemez. Yeni kayıt olunca yetkililere bildirim gider.
-6. **İlk yetkili:** üretimde demo girişi kapalı olduğu için ilk yetkili arayüzden atanamaz. Kişi okul hesabıyla bir kez giriş yapar (kayıt açıksa kayıt olur), sonra sunucu kapalıyken `npm run yetkili -- <e-posta>` çalıştırılır. Sonraki yetkilileri Yönetim sayfasından atayabilir.
-
-Uç noktalar: `GET /api/admin/users?q=`, `POST /api/admin/users/:id/decision` (`{ decision: 'approve' | 'reject', note }`), `POST /api/admin/users/:id/roles` (`{ roles, publishesAs, organizes }`). Testler: `tests/kayit-yetkili.test.js`.
-
-**Sınır:** okul e-postasının gerçekten kayıt olan kişiye ait olduğu kanıtlanmaz (e-postaya kod gönderilmez); bunu yetkilinin onayı karşılar. E-posta doğrulaması ya da okul hesabıyla giriş (aşağıda) eklenirse onay adımı kısaltılabilir.
+Uç noktalar: `GET /api/admin/users?q=`, `POST /api/admin/users/:id/roles` (`{ roles, publishesAs, organizes }`). Testler: `tests/yetkili.test.js`.
 
 ### Okul hesabıyla giriş için adımlar
 
@@ -127,7 +133,7 @@ Uç noktalar: `GET /api/admin/users?q=`, `POST /api/admin/users/:id/decision` (`
    AVLU_OIDC_YEAR_CLAIM=<sınıf alanı>          # isteğe bağlı: 3, "3. Sınıf", "Hazırlık", "Yüksek lisans" anlaşılır
    ```
 
-   Dönüş adresi varsayılan olarak `<AVLU_ORIGIN>/api/auth/oidc/callback`. İlk girişte hesap oluşur (`createdAt`), sonraki girişlerde sağlayıcıdaki kimlikle (`iss|sub`) bulunur; ad ve e-posta güncellenir. Bölüm ve sınıf da her girişte okuldan yazılır (yatay geçiş, sınıf atlama); okuldan gelen alan işaretlenir (`deptFromSchool`, `yearFromSchool`) ve öğrenci profilde değiştiremez, formda "Okul hesabından" notu görünür. Okul bir girişte alanı göndermezse son bilinen değer kalır; okuldan hiç gelmeyen alan öğrenci tarafından doldurulur. Bölüm, Civar'da öğrencinin yerleşkesini ve binasını seçmek için de kullanılır (bölüm 8.11). `verified` yalnızca öğrenci alanı eşleşirse `true` olur; eşleşmeyen hesap girer ama doğrulama isteyen özellikler kapalı kalır. Hata olursa tarayıcı `/?giris=hata` adresine döner ve arayüz bunu söyler. Sahte bir sağlayıcıyla (gerçek RSA imzası) `tests/oidc-kvkk.test.js` içinde test edilir; gerçek bir okul sağlayıcısıyla henüz denenmedi, ilk kurulumda bir test hesabıyla doğrulanmalı.
+   Dönüş adresi varsayılan olarak `<AVLU_ORIGIN>/api/auth/oidc/callback`. İlk girişte hesap oluşur (`createdAt`), sonraki girişlerde sağlayıcıdaki kimlikle (`iss|sub`) bulunur; ad ve e-posta güncellenir. Bölüm ve sınıf da her girişte okuldan yazılır (yatay geçiş, sınıf atlama); okuldan gelen alan işaretlenir (`deptFromSchool`, `yearFromSchool`). Bölüm ve sınıf profilde hiçbir hesapta seçilmez, yalnızca gösterilir; sunucu da değişikliği reddeder. Okul bir girişte alanı göndermezse son bilinen değer kalır; okuldan hiç gelmeyen alan "Belirtilmemiş" görünür. Bölüm, Civar'da öğrencinin yerleşkesini ve binasını seçmek için de kullanılır (bölüm 8.11). `verified` yalnızca öğrenci alanı eşleşirse `true` olur; eşleşmeyen hesap girer ama doğrulama isteyen özellikler kapalı kalır. Hata olursa tarayıcı `/?giris=hata` adresine döner ve arayüz bunu söyler. Sahte bir sağlayıcıyla (gerçek RSA imzası) `tests/oidc-kvkk.test.js` içinde test edilir; gerçek bir okul sağlayıcısıyla henüz denenmedi, ilk kurulumda bir test hesabıyla doğrulanmalı.
 4. **Demo girişini kapatın.** Üretimde `AVLU_DEMO_LOGIN` tanımlamayın. OIDC ayarlıysa giriş panelindeki "Okul hesabınla gir" düğmesi kendiliğinden açılır.
 5. **KVKK.** Avlu yalnızca ad, okul e-postası, öğrenci numarası, bölüm, sınıf ve platformdaki katkıları saklar; konum hiç saklanmaz. Katkı kartında:
    - **Verilerimi indir** (`GET /api/me/export`): kişinin bütün kayıtları JSON olarak; başka öğrencilerin kimliği (ör. puan çiftindeki karşı taraf, şikâyet edilen kişi) eklenmez.
@@ -142,6 +148,8 @@ Veriler `data/avlu.db` dosyasındaki bir **SQLite** veritabanında tutulur. Node
 
 - Alanlar tipli sütunlardır (`firstName` → `first_name TEXT`). Zaman damgaları milisaniye cinsinden `INTEGER`, mantıksal alanlar `CHECK (x IN (0, 1))` ile `INTEGER`, diziler ve nesneler (`roles`, `art`, `hours` …) `CHECK (json_valid(x))` ile JSON metnidir.
 - `ledger` tablosunda `UNIQUE (user_id, rule, ref)`: bütün puan kuralları "her kaynak bir kez" olduğu için aynı kişiye aynı kaynaktan ikinci puan veritabanı düzeyinde de reddedilir.
+- `attendances` tablosunda `UNIQUE (event_id, user_id)`: bir öğrencinin bir etkinlikte tek yoklaması olur.
+- `ledger` yalnızca eklenir: tetikleyiciler `UPDATE` komutunu her zaman, `DELETE` komutunu hesap durdukça reddeder. Düzeltme ters kayıtla yapılır. Tek istisna hesabını silen öğrencinin kayıtlarıdır (KVKK).
 - `rsvps (event_id, user_id)` ve `place_prices (place_id, user_id)` birleşik birincil anahtarlıdır: bir öğrenci bir etkinliğe bir kez katılım bildirir, bir mekâna bir fiyat bildirimi yapar. `place_prices.level` için `CHECK (level BETWEEN 1 AND 3)`.
 - İlişki sütunlarına (`user_id`, `event_id`, `listing_id` …) indeks konur. Yabancı anahtar kısıtı (FOREIGN KEY) bilerek yok: hesap silinince gönderi, yanıt ve mesajlar konuşmanın anlamı bozulmasın diye kalır ve "Silinmiş hesap" olarak görünür (bölüm 4, KVKK).
 - Her tabloda `seq` (eklenme sırası) ve `extra` (JSON) sütunları vardır. `extra`, şemada sütunu olmayan, tipi sütuna uymayan ya da değeri açıkça `null` olan alanları saklar; böylece kodda yeni bir alan eklendiğinde veri kaybolmaz. Şemaya sonradan eklenen sütunlar açılışta `ALTER TABLE ... ADD COLUMN` ile eklenir; şema sürümü `PRAGMA user_version` içindedir.
@@ -158,7 +166,7 @@ Node tek iş parçacığında çalıştığı için puan sınırlarının deneti
 
 **Eski JSON dosyasından geçiş.** Veritabanı boşsa ve `data/avlu.json` (ya da `AVLU_DATA`) varsa veriler açılışta bir kez oradan aktarılır; dosya yedek olarak kalır ve bir daha okunmaz.
 
-**Örnek veri.** `seededAt` ve `seedVersion` `meta` tablosundadır; demo modunda 12 saatten eski ya da eski sürümden kalan örnek veri açılışta yeniden oluşturulur. Demo hesap içermeyen veride yalnızca yoklama anahtarı eksik etkinliklere anahtar eklenir. `npm run reset` veritabanını siler.
+**Örnek veri.** `seededAt` ve `seedVersion` `meta` tablosundadır; demo modunda 4 saatten eski ya da eski sürümden kalan örnek veri açılışta yeniden oluşturulur. Demo hesap içermeyen veride yalnızca yoklama anahtarı eksik etkinliklere anahtar eklenir. `npm run reset` veritabanını siler.
 
 **Araç** (`npm run db`):
 
@@ -177,8 +185,8 @@ Veritabanı dosyası herhangi bir SQLite aracıyla da açılabilir (ör. DB Brow
 Örnek etkinlik ve duyurular `seed.js` içinde üretilip veritabanına yazılır. Gerçek kullanımda:
 
 - **Duyurular** okulun resmi birimlerinden gelir. Yönetim paneli hazır: rolü `duyuru_yayinci` olan hesap (alanı `publishesAs`: birimin adı, ör. "Öğrenci İşleri") Duyurular sayfasından başlık, metin, kategori, önem derecesi ve isteğe bağlı geçerlilik tarihiyle yayımlar (`POST /api/announcements`). Duyuru birimin adıyla görünür; aynı birimin yayıncıları düzenleyip kaldırabilir. Yayımlanınca kategoriyi takip edenlere bildirim gider. Rol ve birim şimdilik veri dosyasında elle verilir. Okulun mevcut duyuru sisteminden RSS/JSON ile otomatik çekme henüz yok.
-- **Etkinlikler** kulüp yöneticileri ve öğrenci konseyi tarafından girilir; her etkinlik oluşturulduğunda sunucu rastgele bir yoklama anahtarı üretir. Anahtardan türeyen kodu yalnızca o kulübün görevlileri (`organizes`) görür.
-- **Öğrenci önerileri** (`events.propose`: 120 puan, doğrulanmış hesap) `eventProposals` kuyruğuna düşer (`POST /api/event-proposals`). Başlık, kategori, yer, en erken 1 saat ve en geç 90 gün sonrası, en fazla 12 saat süre, açıklama (bağlantısız), isteğe bağlı kontenjan ve afiş (mürekkep, desen, kelime). Aynı anda en fazla 3 bekleyen öneri, günde 3. Moderatör (`/api/mod/event-proposals/:id`) yayımlar ya da nedeniyle reddeder; kendi önerisine karar veremez. Yayımlanınca etkinlik oluşur, yoklama anahtarı o anda üretilir, `organizerIds` öneren öğrencidir: kodu o görür ama kendi etkinliğinden yoklama puanı alamaz. Öğrenci etkinlikleri (kulüp ve okul etkinlikleri değil) `event` türüyle şikâyet edilebilir; kaldırılınca takvimden çıkar ve o etkinlikten kazanılan yoklama puanları geri alınır. Böylece sahte bir etkinlikle arkadaşlara puan dağıtmak işe yaramaz.
+- **Etkinlikler** kulüp yöneticileri ve öğrenci konseyi tarafından girilir; her etkinlik oluşturulduğunda sunucu rastgele bir yoklama anahtarı üretir. Yoklamayı o kulübün görevlileri (`organizes`) alır.
+- **Öğrenci önerileri** (`events.propose`: 120 puan, doğrulanmış hesap) `eventProposals` kuyruğuna düşer (`POST /api/event-proposals`). Başlık, kategori, yer, en erken 1 saat ve en geç 90 gün sonrası, en fazla 12 saat süre, açıklama (bağlantısız), beklenen kişi sayısı (küçük ya da büyük), isteğe bağlı kontenjan, haritadan seçilen yer ve afiş (mürekkep, desen, kelime). Aynı anda en fazla 3 bekleyen öneri, günde 3. Moderatör (`/api/mod/event-proposals/:id`) yayımlar ya da nedeniyle reddeder; kendi önerisine karar veremez. Yayımlanınca etkinlik oluşur, yoklama anahtarı o anda üretilir, `organizerIds` öneren öğrencidir: yoklamayı o alır ama kendi etkinliğinden yoklama puanı alamaz. Öğrenci etkinlikleri (kulüp ve okul etkinlikleri değil) `event` türüyle şikâyet edilebilir; kaldırılınca takvimden çıkar ve o etkinlikten kazanılan yoklama puanları geri alınır. Böylece sahte bir etkinlikle arkadaşlara puan dağıtmak işe yaramaz.
 
 - **Ders notu ekleri.** Ders notlarına en fazla 2 dosya eklenir: PDF (en fazla 5 MB) ya da tarayıcıda küçültülmüş fotoğraf. Tür ilk baytlardan belirlenir (`parseAttachment`, `shared/photo.js`); dosya adı temizlenir, uzantıyı gerçek tür belirler. Dosyalar ilan fotoğraflarıyla aynı klasörde durur ve `/api/photos/:id` ile sunulur. PDF `Content-Disposition: attachment` ve `sandbox` politikasıyla iner, tarayıcıda sitenin adresinde açılmaz. Kaldırılan notun ekleri yalnızca moderatöre açıktır. Telif hakkıyla korunan içeriğin denetimi şikâyet sistemiyle yapılır.
 
@@ -206,7 +214,7 @@ Veritabanı dosyası herhangi bir SQLite aracıyla da açılabilir (ör. DB Brow
 
 Menüdeki beşinci bölüm. İki sekme var, harita her ikisinde de merkezde durur:
 
-- **Keşfet:** yemek, kahve ve çalışma alanları, günlük ihtiyaçlar, kampüs içindeki önemli noktalar. Arama, kategori ve üç süzgeç (Cebe uygun, Şimdi açık, Öğrenci favorisi). Mekân kartında kaynak, çalışma saatleri, öğrencilerin fiyat bildirimi, notlar, en yakın durak ve "Buraya nasıl giderim?".
+- **Keşfet:** yemek, kahve ve çalışma alanları, günlük ihtiyaçlar, kampüs içindeki önemli noktalar. Arama, kategori ve üç süzgeç (Cebe uygun, Şimdi açık, Öğrenci favorisi). Mekân kartında çalışma saatleri, öğrencilerin fiyat bildirimi, notlar, en yakın durak ve "Buraya nasıl giderim?".
 - **Ulaşım:** Nereden ve Nereye seçimi (mekân, durak, kampüs girişi, konumum ya da haritadan bir nokta), "şimdi" ya da bugün belirli bir saatte çıkış. Sonuçta en fazla üç seçenek, adım adım yol tarifi ve haritada çizim. Rota yokken yakındaki duraklar ve sıradaki kalkışlar, hatların gün içi seyri. Durak kartında hat hat kalkışlar ve öğrenci ipuçları.
 
 ### 8.1 İsim
@@ -263,12 +271,12 @@ GTFS, belediyelerin tarife yayımlamak için kullandığı açık biçimdir. Ör
 | Not yazmak (mekân ya da durak) | Giriş yapan | Yer başına bir not, günde 5; bağlantı ve telefon numarası kabul edilmez | Üç farklı öğrenci "işe yaradı" deyince +5 (haftada en fazla 4 not) |
 | Fiyat bildirmek | Giriş yapan | Öğrenci başına bir bildirim (güncellenebilir), günde 20 | Yok |
 | Yanlış bilgiyi bildirmek | Giriş yapan | Yer başına bir açık bildirim, günde 5 | Moderatör kabul ederse +5 |
-| Yeni yer önermek | 40 puan, doğrulanmış hesap, hakkında açık şikâyet yok | Günde 3, aynı anda en fazla 3 bekleyen; kampüse 4 km'den uzak ya da yakında aynı adla bir yer varsa reddedilir | Moderatör yayımlarsa +10 |
+| Haritaya yer eklemek | 40 puan, doğrulanmış hesap, hakkında açık şikâyet yok | Günde 3; onay beklemeden yayımlanır, ekleyen kaldırabilir; kampüse 4 km'den uzak ya da yakında aynı adla bir yer varsa reddedilir | Puan yok |
 
-- **Doğrulanmamış bilgi ayrı görünür.** Öğrenci önerisi haritada kesik kenarlı işaretle ve kartta "Öğrenci önerisi · bilgiler yerinde doğrulanmadı" etiketiyle görünür. Saatleri bilinmiyorsa "Öneren öğrenciye göre:" diye metin olarak yazılır, "açık/kapalı" hesaplanmaz.
+- **Doğrulanmamış bilgi ayrı görünür.** Öğrencinin eklediği yer haritada kesik kenarlı işaretle ve kartta "Öğrenci ekledi" etiketiyle görünür. Saatleri metin olarak yazılır, "açık/kapalı" hesaplanmaz.
 - **Fiyat tutarı gösterilmez.** Doğrulanamadığı için yalnızca öğrencilerin bildirdiği seviye (cebe uygun, orta, pahalı) ve bildirim sayısı; en az 3 farklı öğrenci bildirmeden seviye görünmez. Öğrenci indirimi bilgisi hiç gösterilmez.
 - **Puan yalnızca başkasının doğrulamasıyla.** Not yazmak, fiyat bildirmek ya da öneri göndermek tek başına puan getirmez.
-- **Moderasyon.** Notlar ve mekânlar mevcut şikâyet sistemiyle şikâyet edilebilir; kaldırılınca o içerikten kazanılan puan geri alınır. Moderatör kendi önerisine ya da bildirimine karar veremez. Öneri, moderatörün ekranında konumuyla birlikte küçük bir haritada görünür.
+- **Moderasyon.** Notlar ve mekânlar mevcut şikâyet sistemiyle şikâyet edilebilir; kaldırılınca o içerikten kazanılan puan geri alınır. Moderatör kendi önerisine ya da bildirimine karar veremez. Öğrencilerin eklediği yerler onay kuyruğuna girmez; moderatör yalnızca şikâyet gelince bakar.
 
 ### 8.7 Konum ve gizlilik
 
@@ -324,7 +332,7 @@ Uç noktalar: `GET /api/civar/belediye` (hatlar, duraklar `[kimlik, no, ad, enle
 
 **Kullanım koşulları.** CBS servisinde lisans ya da kullanım şartı yazmıyor. Kart dolum noktaları ayrıca Denizli Açık Veri Platformu'nda (https://acikveri.denizli.bel.tr/dataset/denizli-otobus-kart-dolum-yerleri, KML/SHP/DWG, Eylül 2025) "Denizli Açık Veri Lisansı" ile yayımlanıyor: ticari dahil serbest kullanım, atıf zorunlu. Durak ve güzergâh verisi için böyle bir lisans bulunamadı; herkese açık yayından önce Ulaşım Dairesi'nden yazılı onay alınması önerilir. Platformun Ulaşım grubundaki diğer veri seti (otobüs yolcu sayıları, aylık toplam) bu özelliklerle ilgili değil.
 
-**Bu kaynaklarda olmayanlar:** sefer saatleri, canlı otobüs konumu, tahmini varış süresi, ulaşım duyuruları. Hepsi yalnızca `ulasim.denizli.bel.tr` portalında ve belediyenin izni (API anahtarı) olmadan kullanılamaz. Arayüz bunu söyler ve portala bağlantı verir; saat ya da süre uydurmaz.
+**Bu kaynaklarda olmayanlar:** sefer saatleri, canlı otobüs konumu, tahmini varış süresi, ulaşım duyuruları. Hepsi yalnızca `ulasim.denizli.bel.tr` portalında ve belediyenin izni (API anahtarı) olmadan kullanılamaz. Arayüz saat ya da süre uydurmaz: durak kartındaki "Kaç dakika kaldı?" bağlantısı durağın portaldaki sayfasını (`/akilli-durak/<no>`) yeni sekmede açar. Her durağın sayfası yok (1780 duraktan 1360'ının var, gerisi 404); listede olmayan durak portalın "En yakın durak" sayfasına gider. Sayfası olan numaralar portalın herkese açık site haritasından alındı ve `shared/portal.js` içinde durur; portala yeni durak eklenirse liste oradan yenilenir.
 
 ### 8.10 Yaya ve araç yolu rotası (OSRM)
 
@@ -346,7 +354,7 @@ Civar'ın üçüncü sekmesi (`/civar/kampus`) kampüsün içini gösterir: bina
 **İki kaynak birleşir** (`shared/kampus.js`, sunucuda `campusData`):
 - **Geometri:** `kampus-binalar.json`, OpenStreetMap'ten (`scripts/import-kampus.js`). Bina tabanı, varsa kat sayısı ve OSM'deki ad. Kat sayısı yoksa türüne göre tahmin edilir ve arayüzde `~` ile işaretlenir.
 - **Bilgi:** `kampus-bilgi.json`, ekibin elle yazdığı dosya. Ad, kısa ad, tür, bölümler, hizmetler ve kapı, güvenlik, acil girişi gibi noktalar (`noktalar`). Geometrinin üstüne yazılır; OSM'de adı olmayan binaya ad verebilir. `unitsVerified: false` bölüm listelerinin okulun resmî listesiyle henüz karşılaştırılmadığını söyler; arayüz bunu "Bu rehber nereden geliyor?" bölümünde yazar.
-- **Kaldırılanlar:** `kampus-binalar.json` içindeki `removed.ids`, yerinde olmadığı bildirilen ama OSM'de hâlâ kayıtlı binaları kaydeder. Bu binalar dosyanın `buildings` dizisinde yoktur; `scripts/import-kampus.js` dosyayı yeniden üretirken listeyi korur ve o binaları yeniden eklemez. Arka plan harita karolarında gri olarak görünmeye devam edebilirler.
+- **Kaldırılanlar:** `kampus-binalar.json` içindeki `removed.ids`, yerinde olmadığı bildirilen ama OSM'de hâlâ kayıtlı binaları kaydeder. Bu binalar dosyanın `buildings` dizisinde yoktur; `scripts/import-kampus.js` dosyayı yeniden üretirken listeyi korur ve o binaları yeniden eklemez. `removed.polys` bu binaların tabanlarıdır; vektör altlık onları çizmez (`dropBuildings`, `src/map/vector-style.js`). Yedek raster altlıkta görünebilirler.
 
 **Yerleşkeler.** `civar.config.json` içindeki `yerleskeler` dizisi ana kampüsten ayrı yerleşkeleri tanımlar (şu an Denizli Teknik Bilimler Meslek Yüksekokulu, `kampusler/denizli/myo/`; okulun sitesindeki adres Kınıklı Mh. Fakülte Caddesi No: 38, yerleşkenin Fakülte Caddesi kapısıyla örtüşür). Her yerleşkenin adı, ortası (`at`), sınırı (`outline`), bina ve bilgi dosyası vardır. Kampüs sekmesinin üstündeki seçiciyle geçilir; liste, bina tabanları, işaretler ve açıksa 3B görünüm o yerleşkeye geçer, harita yerleşkenin sınırına sığdırılır. Veri `GET /api/civar/kampus?y=<kimlik>` ile alınır; bina kimlikleri yerleşkeler arasında çakışmaz, etkinlik yeri eşleştirmesi (`locate`) bütün yerleşkelerin binalarına bakar. Yürüme süreleri ana kampüste ana kampüsün ortasından, ek bir yerleşke seçiliyken o yerleşkenin ortasından hesaplanır (konum paylaşıldıysa her zaman konumdan).
 
@@ -354,9 +362,9 @@ Civar'ın üçüncü sekmesi (`/civar/kampus`) kampüsün içini gösterir: bina
 
 **Öğrencinin yerleşkesi.** Okul hesabından gelen bölüm (`dept`) önce binaların bölüm listelerinde (`units`), sonra bilgi dosyalarındaki `programlar` listesinde aranır (`homeOf`). `programlar`, binası haritada işaretli olmayan birimleri tutar: ana kampüste Mimarlık ve Tasarım Fakültesi, Denizli Sosyal Bilimler MYO ve Denizli Sağlık Hizmetleri MYO (ikisinin adresi de Kınıklı); MYO yerleşkesinde Teknik Bilimler MYO'nun 13 programı (okulun sitesinden, Aralık 2026). Eşleşme tam yapılır; yazım farkları ("Müh.", "Programı", "(İÖ)") ve Türkçe harfler normalleştirilir, böylece MYO'nun "Makine" programı "Makine Mühendisliği" ile karışmaz. Kampüs bölümü ilk açılışta öğrencinin yerleşkesiyle gelir; listenin üstündeki kart bölümü ve fakülteyi gösterir, "Binana git" ya da "Yerleşkene geç" der. Öğrenci seçiciyle yerleşke değiştirirse o oturumda yeniden uygulanmaz. Bölüm bulunamazsa ana kampüs açılır ve kart bunu söyler. İlçelerdeki MYO'lar (Çal, Buldan, Tavas...) haritada yok.
 
-MYO binalarının OSM'de adı yok; ekip onları kuzeyden güneye numaraladı ("Bina 1" …). Bunlar okulun resmî blok adları değildir ve bilgi dosyasının notunda böyle yazar. Yerinde olmadığı bildirilen 6, 7, 10, 11 ve 12 numaralı binalar kaldırıldı (14 Aralık 2026).
+MYO binalarının OSM'de adı yok; ekip onları kuzeyden güneye numaraladı ("Bina 1" …). Bunlar okulun resmî blok adları değildir ve bilgi dosyasının notunda böyle yazar. Yerinde olmadığı bildirilen 6, 7, 10, 11 ve 12 numaralı binalar kaldırıldı (14 Aralık 2026). Bina 3 PAÜSEM, Bina 4 öğrenci işleri ve yemek, Bina 5 bilgisayar atölyesi (DTMYO-E-Z-3), Bina 9 Makine'dir; bahçede Uçak Kafe vardır (öğrencilerden, 25 Aralık 2026).
 
-**3B görünüm** (`src/map/campus-3d.js`, Three.js). "Kampüsü 3B gez" ya da haritadaki 3B düğmesi açar; modül ve Three.js ilk açılışta indirilir, düz harita yalnız kullananlar için yük taşımaz.
+**3B görünüm** (`src/map/campus-3d.js`, Three.js). "Kampüsü 3B gez" ya da haritadaki 3B düğmesi (yalnızca Kampüs sekmesinde görünür) açar; modül ve Three.js ilk açılışta indirilir, düz harita yalnız kullananlar için yük taşımaz.
 - Bina tabanları kat sayısı × 3,6 m (`LEVEL_HEIGHT`) yükseltilir. Koordinatlar kampüs ortasına göre metredir.
 - İki görünüm: **Gerçekçi** (gökyüzü, pencereli cepheler, dokulu zemin, gölge, yeşil alanlarda ağaç; koyu temada gece ve yanan pencereler) ve **Çizim** (Avlu'nun riso harita diliyle aynı). Ağaçlar ve cephe ayrıntısı temsilidir; gerçek olan yalnızca bina tabanı ve kat sayısıdır.
 - Bina adları gerçek `<button>` öğeleridir: klavyeyle gezilir, ekran okuyucu okur, tıklanınca bina kartı açılır. Arama ve tür süzgeci 3B'de de uygulanır (eşleşmeyenler soluk).
@@ -374,7 +382,7 @@ Duyurular sayfası iki kaynağı tek akışta gösterir: birimlerin Avlu'da yay�
 - Yalnızca listede görülen adresler istenir; istemci sunucuya başka bir adres sorgulatamaz.
 - İstekler kendini tanıtan bir User-Agent ile gider. Okul bir API ya da besleme sunarsa bu bağlantı onunla değiştirilmeli; okulla anlaşma bunu da kapsamalı.
 
-**Önbellek ve kopya.** Son durum `data/pau-duyuru.json` dosyasına yazılır; site yanıt vermezse son kopya gösterilir ve arayüz "son denemede siteye ulaşılamadı" der. Bu dosya da yoksa projeyle gelen anlık kopya (`kampusler/denizli/pau-duyuru.json`, `npm run duyuru` yeniler) gösterilir. Sunucusuz önizleme de bu kopyayı kullanır (`server/core/school-static.js`). `AVLU_OKUL_DUYURU=kopya` ağa hiç çıkmaz, `kapali` bölümü gizler.
+**Önbellek ve kopya.** Son durum `data/pau-duyuru.json` dosyasına yazılır; site yanıt vermezse son kopya gösterilir. Bu dosya da yoksa projeyle gelen anlık kopya (`kampusler/denizli/pau-duyuru.json`, `npm run duyuru` yeniler) gösterilir. Sunucusuz önizleme de bu kopyayı kullanır (`server/core/school-static.js`). `AVLU_OKUL_DUYURU=kopya` ağa hiç çıkmaz, `kapali` bölümü gizler.
 
 **Güvenlik.** Okulun HTML'i istemciye HTML olarak gitmez. Sunucu metni bloklara (paragraf, ara başlık, madde) ve bağlantılara çevirir; betik, stil ve biçim atılır, bağlantılarda yalnızca `http`, `https` ve `mailto` kalır. Arayüz blokları `textContent` ile yazar. Görseller aktarılmaz; sayısı söylenir ve okulun sayfasına yönlendirilir.
 
@@ -384,6 +392,6 @@ Duyurular sayfası iki kaynağı tek akışta gösterir: birimlerin Avlu'da yay�
 - Arama başlık, özet, kaynak ve kategoride çalışır. Kaynak sekmeleri ve kategori çipleri vardır; çiplerde yalnızca o kaynakta geçen kategoriler sayılarıyla görünür. Akış Bugün, Bu hafta, Bu ay ve Daha eski diye gruplanır, 20'şer gösterilir.
 - Her duyurunun adresi vardır (`/duyurular/<id>`, okulunkiler `okul-<adres>`). Bildirimler ve ana sayfa doğrudan duyuruyu açar.
 - Okunmamış işareti yalnızca bu cihazda tutulur (`localStorage`), sunucuya gitmez. İlk ziyarette son üç günün duyuruları yeni sayılır.
-- Okulun duyurusunda kaynak, okulun sayfasına bağlantı ve "bağlayıcı olan okulun sayfasıdır" notu her zaman görünür.
+- Okulun duyurusunda "PAÜ sitesi" etiketi ve okulun sayfasına bağlantı her zaman görünür; ayrıca kaynak notu yazılmaz.
 
 **Sınırlar.** Takip edilen kategoride okulun sitesinde yeni duyuru çıkınca bildirim gönderilmiyor; yalnızca Avlu'da yayımlananlar bildirim üretir. Fakülte ve birim sitelerinin duyuruları (`/<birim>/tr/duyurular`, aynı yapı) henüz okunmuyor; bağlantı birim listesiyle genişletilebilir.

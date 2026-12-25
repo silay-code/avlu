@@ -5,7 +5,9 @@ import { dateShort, dayLabel, time } from '../lib/format.js';
 import { sectionHead, toast, errorToast, progress, lockIcon, link, RULE_INK, pointsLabel } from '../ui/components.js';
 import { openLogin } from '../ui/login.js';
 import { openEvent } from './event-sheet.js';
-import { YEARS, yearLabel } from '../../shared/sinif.js';
+import { openMyQr } from '../ui/qr.js';
+import { statusLine } from '../ui/attendance.js';
+import { yearLabel } from '../../shared/sinif.js';
 
 /*
  * Katkı kartı: puanın yanında, puanı oluşturan her katkı damga olarak görünür.
@@ -59,11 +61,12 @@ export async function mount(root) {
           h('div.card-who-text',
             h('p.card-kicker', 'Katkı kartı'),
             h('h1.card-name.display', `${me.firstName} ${me.lastName}`))),
-        h('p.card-dept', [me.dept, yearLabel(me.year)].filter(Boolean).join(', ') || 'Bölümünü profilinden ekleyebilirsin', me.verified ? h('span.verified', me.admin && !me.year ? 'Hesap doğrulandı' : 'Öğrenci kimliği doğrulandı') : h('span.unverified', 'Öğrenci kimliği doğrulanmadı')),
+        h('p.card-dept', [me.dept, yearLabel(me.year)].filter(Boolean).join(', ') || 'Bölüm bilgisi yok', me.verified ? h('span.verified', me.admin && !me.year ? 'Hesap doğrulandı' : 'Öğrenci kimliği doğrulandı') : h('span.unverified', 'Öğrenci kimliği doğrulanmadı')),
         me.admin || me.moderator || me.organizes?.length ? h('p.card-roles',
           me.admin ? link('/yonetim', { class: 'tag tag-ink' }, 'Yetkili: kayıtları onayla, görev ver') : null,
           me.moderator ? link('/moderasyon', { class: 'tag tag-ink' }, 'Moderatör: şikâyetleri incele') : null,
-          me.organizes.map((o) => h('span.tag', `${o} görevlisi`))) : null),
+          me.organizes.map((o) => h('span.tag', `${o} görevlisi`))) : null,
+        me.year ? h('div', h('button.btn.btn-ink', { type: 'button', onClick: openMyQr }, 'QR kodum')) : null),
       h('div.card-points',
         h('div.card-score', h('p.card-big', String(me.points)), h('p.card-unit', 'katkı puanı')),
         h('div.card-progress',
@@ -83,7 +86,7 @@ export async function mount(root) {
 
     const access = h('section.access', { 'aria-labelledby': 'ac-h', dataset: { panel: 'erisim' } },
       h('h2.block-title', { id: 'ac-h' }, 'Erişebildiklerin'),
-      h('p.block-lead', 'Bu liste sunucunun verdiği karara göre oluşur. Kilitli özellikler koşullar sağlandığında kendiliğinden açılır.'),
+      h('p.block-lead', 'Kilitli özellikler koşullar sağlandığında kendiliğinden açılır.'),
       // Görevle verilen yetkiler (moderatörlük) yalnızca sahibine listelenir; puanla açılmadıkları için herkese "kilitli" göstermek yanıltıcı olur.
       h('ul.access-list', Object.entries(session.access).filter(([, a]) => a.access !== 'public' && (a.access !== 'role' || a.ok)).map(([id, a]) => h('li.access-item', { class: a.ok ? 'is-open' : 'is-locked' },
         h('span.access-state', a.ok ? h('span.gate-dot', { 'aria-hidden': 'true' }) : lockIcon(), a.ok ? 'Açık' : 'Kilitli'),
@@ -102,12 +105,12 @@ export async function mount(root) {
           h('span.ink-dot', { 'aria-hidden': 'true' }), h('span', h('b', e.title), h('span.my-ev-when', `${dayLabel(e.startsAt)} ${time(e.startsAt)}, ${e.place}`))))))
         : h('p.fine', 'Henüz katılacağını bildirdiğin bir etkinlik yok. ', link('/etkinlikler', { class: 'text-link' }, 'Etkinliklere göz at'), '.'));
 
-    // Okul hesabından gelen bölüm ve sınıf kilitli: her girişte okuldan güncellenir.
-    const dept = h('input.input', { id: 'p-dept', value: me.dept || '', maxlength: '80', readonly: me.deptFromSchool, 'aria-describedby': me.deptFromSchool ? 'p-school' : null });
-    const year = h('select.select', { id: 'p-year', disabled: me.yearFromSchool, 'aria-describedby': me.yearFromSchool ? 'p-school' : null },
-      h('option', { value: '', selected: me.year == null }, 'Seçilmedi'),
-      YEARS.map(([v, l]) => h('option', { value: String(v), selected: me.year === v }, l)));
-    const fromSchool = me.deptFromSchool || me.yearFromSchool;
+    const myAtt = me.attendances.length ? h('section.my-events', { 'aria-labelledby': 'at-h', dataset: { panel: 'ozet' } },
+      h('h2.block-title', { id: 'at-h' }, 'Yoklamaların'),
+      h('ul.my-att-list', me.attendances.map((a) => h('li', { dataset: { ink: a.event.ink } },
+        link(`/etkinlikler/${a.event.slug}`, { class: 'my-att-title' }, a.event.title), statusLine(a))))) : null;
+
+    // Bölüm ve sınıf okul kaydından gelir; profilde yalnızca gösterilir, seçilmez (sunucu da değiştirmeyi reddeder).
     const ints = h('input.input', { id: 'p-int', value: (me.interests || []).join(', '), placeholder: 'Ör. Fotoğraf, Münazara, Bisiklet' });
     const profile = h('section.profile', { 'aria-labelledby': 'pf-h', dataset: { panel: 'hesap' } },
       h('h2.block-title', { id: 'pf-h' }, 'Profil'),
@@ -119,8 +122,6 @@ export async function mount(root) {
           btn.disabled = true;
           try {
             const r = await api.put('/api/me/profile', {
-              ...(me.deptFromSchool ? {} : { dept: dept.value }),
-              ...(me.yearFromSchool ? {} : { year: year.value === '' ? null : Number(year.value) }),
               interests: ints.value.split(',').map((s) => s.trim()).filter(Boolean),
             });
             await refreshSession();
@@ -129,25 +130,13 @@ export async function mount(root) {
           btn.disabled = false;
         },
       },
-        fromSchool ? h('p.school-note', { id: 'p-school' }, h('span.school-badge', 'Okul hesabından'),
-          `${me.deptFromSchool && me.yearFromSchool ? 'Bölümün ve sınıfın' : me.deptFromSchool ? 'Bölümün' : 'Sınıfın'} okulun sisteminden gelir ve her girişte güncellenir. Yanlışsa öğrenci işlerine başvur.`) : null,
-        h('div.form-row',
-          h('div.field', h('label', { for: 'p-dept' }, 'Bölüm'), dept),
-          h('div.field', h('label', { for: 'p-year' }, 'Sınıf'), year)),
+        h('dl.form-row.profile-facts',
+          h('div.field', h('dt', 'Bölüm'), h('dd.input', me.dept || 'Belirtilmemiş')),
+          h('div.field', h('dt', 'Sınıf'), h('dd.input', yearLabel(me.year) || 'Belirtilmemiş'))),
         h('div.field', h('label', { for: 'p-int' }, 'İlgi alanları'), h('p.hint', 'Virgülle ayır, en fazla 8.'), ints),
         h('div.profile-actions',
           h('button.btn.btn-ink', { type: 'submit' }, 'Kaydet'),
           h('button.btn.btn-quiet', { type: 'button', onClick: async () => { await logout(); toast('Çıkış yaptın.'); } }, 'Çıkış yap'))));
-
-    // Kendi kaydını yapan öğrenci: yetkili onayına kadar kimliği doğrulanmamış sayılır.
-    const approvalBanner = me.approval === 'pending' ? h('section.approval-banner', { role: 'status' },
-      h('p.approval-kicker', 'Kaydın onay bekliyor'),
-      h('p', 'Hesabın açık. Öğrenci kimliğini Öğrenci İşleri\'ndeki bir yetkili onaylayınca kartında "doğrulandı" yazar ve sana bildirim gelir.'),
-      h('ul.approval-now',
-        h('li', h('b', 'Şimdi yapabileceklerin: '), 'etkinliklere katılım bildirmek, yoklama koduyla puan kazanmak, soru sormak ve cevap yazmak, Civar\'a not eklemek.'),
-        h('li', h('b', 'Onaydan sonra açılacaklar: '), 'takas teklifi ve ilan, etkinlik önerisi, yeni mekân önerisi (puan koşullarıyla birlikte).'),
-        h('li', h('b', 'İlk adım: '), 'aşağıdaki başlangıç görevleri sana ilk puanlarını kazandırır.')))
-      : me.approval === 'rejected' ? h('p.swap-banner.suspend-banner', { role: 'status' }, h('b', 'Kaydın onaylanmadı. '), me.approvalNote || '') : null;
 
     const upcoming = me.rsvps.filter((e) => e.endsAt > Date.now()).length;
     const lockedN = Object.values(session.access).filter((a) => a.access !== 'public' && a.access !== 'role' && !a.ok).length;
@@ -174,9 +163,9 @@ export async function mount(root) {
     const rules = rulesBlock();
     rules.dataset.panel = 'erisim';
 
-    el.append(h('div.wrap.me-wrap', approvalBanner, me.suspendedUntil ? h('p.swap-banner.suspend-banner', { role: 'status' },
+    el.append(h('div.wrap.me-wrap', me.suspendedUntil ? h('p.swap-banner.suspend-banner', { role: 'status' },
       h('b', 'Hesabın askıda. '), `${dayLabel(me.suspendedUntil)} ${time(me.suspendedUntil)} tarihine kadar yeni içerik ve teklif açamazsın. Ayrıntı ve itiraz aşağıda.`) : null,
-    header, tabs, stamps, sanctions, h('div.me-cols', h('div', access, tasks), h('div', myEvents, profile, account)), rules));
+    header, tabs, stamps, sanctions, h('div.me-cols', h('div', access, tasks), h('div', myEvents, myAtt, profile, account)), rules));
   }
 
   /* Moderasyon kararları ve itiraz. */
@@ -254,7 +243,7 @@ export async function mount(root) {
     fill(del, trigger);
     return h('section.account-data', { 'aria-labelledby': 'kv-h' },
       h('h2.block-title', { id: 'kv-h' }, 'Hesabın ve verilerin'),
-      h('p.block-lead', 'Avlu yalnızca gereken bilgileri tutar: adın, okul e-postan, öğrenci numaran, bölümün, sınıfın ve buradaki katkıların. Konumun hiçbir zaman kaydedilmez.'),
+      h('p.block-lead', 'Avlu yalnızca gereken bilgileri tutar: adın, okul e-postan, öğrenci numaran, bölümün, sınıfın ve buradaki katkıların. Konumun hiçbir zaman kaydedilmez; yoklamada paylaşırsan yalnızca sonucu (içinde, dışında, verilmedi) tutulur.'),
       h('div.profile-actions', h('button.btn.btn-quiet', { type: 'button', onClick: download }, 'Verilerimi indir (JSON)')),
       del);
   }
@@ -264,11 +253,11 @@ export async function mount(root) {
     return h('section.rules-block', { 'aria-labelledby': 'rb-h' },
       h('h2.block-title', { id: 'rb-h' }, 'Katkı kuralları'),
       h('dl.rule-defs', // Ana sayfadaki kurallar tablosuyla aynı liste: Civar katkıları da puan kazandırır.
-      ['event_checkin', 'help_resolved', 'answer_accepted', 'note_useful', 'swap_completed', 'place_published', 'tip_useful', 'place_fix'].map((k) => {
+      ['event_checkin', 'event_full', 'help_resolved', 'answer_accepted', 'note_useful', 'swap_completed', 'tip_useful', 'place_fix'].map((k) => {
         const r = R.rules[k];
         return h('div', { dataset: { ink: RULE_INK[k] } }, h('dt', h('span.ink-dot', { 'aria-hidden': 'true' }), `${r.label}: +${r.points}`), h('dd', r.how, ' ', r.limits));
       })),
-      h('p.fine', `Günlük toplam sınır ${R.dailyCap} puan. Kötüye kullanım tespit edilirse ilgili katkı defterden geri alınır.`));
+      h('p.fine', `Etkinlikler dışında günlük toplam sınır ${R.dailyCap} puan. Kötüye kullanım tespit edilirse ilgili katkı defterden geri alınır.`));
   }
 
   render();

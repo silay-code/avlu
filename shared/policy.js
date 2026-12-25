@@ -28,10 +28,16 @@ export function levelFor(points) {
  */
 export const RULES = {
   event_checkin: {
-    points: 20, domain: 'etkinlik', label: 'Etkinliğe katıldın',
-    how: 'Etkinlikte görevlinin ekranındaki yoklama kodunu girerek.',
-    limits: 'Her etkinlik için bir kez. Kod 5 dakikada bir değişir.',
-    once: true, daily: 60,
+    points: 10, domain: 'etkinlik', label: 'Etkinliğe katıldın',
+    how: 'Etkinlikte yoklama verdiğinde ve etkinlik sahibi sonuçları kesinleştirdiğinde.',
+    limits: 'Her etkinlik için bir kez. Kendi etkinliğinden puan alamazsın.',
+    once: true,
+  },
+  event_full: {
+    points: 5, domain: 'etkinlik', label: 'Tam katılım',
+    how: 'Büyük bir etkinlikte hem giriş hem çıkış yoklaması verdiğinde.',
+    limits: 'Her etkinlik için bir kez, katılım puanına eklenir.',
+    once: true,
   },
   help_resolved: {
     points: 30, domain: 'yardim', label: 'Bir öğrencinin sorununu çözdün',
@@ -57,6 +63,7 @@ export const RULES = {
     limits: 'Aynı kişiyle 30 günde en fazla 1 kez.',
     once: true, pairWindowDays: 30, pairMax: 1, daily: 20,
   },
+  // Yerler artık onaysız yayımlanıyor ve puan kazandırmıyor; kural eski kayıtlar ve onay döneminden kalan öneriler için duruyor.
   place_published: {
     points: 10, domain: 'civar', label: 'Önerdiğin mekân yayımlandı',
     how: 'Civar\'a önerdiğin mekânı bir moderatör kontrol edip haritada yayımladığında.',
@@ -89,12 +96,17 @@ export const RULES = {
   },
 };
 
-/** Günlük toplam üst sınır: hangi kuraldan gelirse gelsin. */
+/** Günlük toplam üst sınır. */
 export const DAILY_TOTAL_CAP = 80;
+/**
+ * Günlük toplam sınırın dışında kalanlar. Etkinlik puanı, etkinliğin yapıldığı gün değil etkinlik sahibi
+ * kesinleştirince işlenir; öğrencinin seçmediği bir günde sınıra takılıp kaybolmasın.
+ */
+export const CAP_EXEMPT = ['task', 'event_checkin', 'event_full'];
 
 /** Tek seferlik başlangıç görevleri. */
 export const TASKS = [
-  { id: 'profile', label: 'Bölümünü ve ilgi alanlarını ekle', points: 5 },
+  { id: 'profile', label: 'İlgi alanlarını ekle', points: 5 },
   { id: 'follow', label: 'En az iki duyuru kategorisini takip et', points: 5 },
   { id: 'first_event', label: 'İlk etkinliğine katıl', points: 10 },
   { id: 'first_help', label: 'Birine ilk kez yardım et', points: 10 },
@@ -109,7 +121,7 @@ export const TASKS = [
 export const FEATURES = {
   'events.view': { access: 'public', label: 'Etkinlikleri gör' },
   'events.rsvp': { access: 'login', label: 'Etkinliğe katılacağını bildir' },
-  'events.checkin': { access: 'login', label: 'Yoklama koduyla katılımı doğrula' },
+  'events.checkin': { access: 'login', label: 'Etkinlikte yoklama ver' },
   'events.discuss': { access: 'login', label: 'Etkinliğin altına mesaj yaz' },
   'events.propose': {
     access: 'earned', label: 'Öğrenci etkinliği öner',
@@ -138,8 +150,8 @@ export const FEATURES = {
   'civar.price': { access: 'login', label: 'Mekânın fiyat seviyesini bildir' },
   'civar.fix': { access: 'login', label: 'Yanlış ya da eskimiş bilgiyi bildir' },
   'civar.suggest': {
-    access: 'earned', label: 'Haritaya yeni mekân öner',
-    why: 'Önerilen mekânlar moderatör kontrolünden sonra herkesin haritasında görünür. Sahte ve reklam amaçlı önerileri azaltmak için küçük bir katkı geçmişi isteniyor.',
+    access: 'earned', label: 'Haritaya yer ekle',
+    why: 'Eklenen yerler hemen herkesin haritasında görünür. Sahte ve reklam amaçlı kayıtları azaltmak için küçük bir katkı geçmişi isteniyor.',
     req: { points: 40, verified: true, noOpenReports: true },
   },
 

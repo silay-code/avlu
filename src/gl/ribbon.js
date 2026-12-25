@@ -94,6 +94,27 @@ export function createRibbon(container, events, opts = {}) {
   catch (e) { console.warn('WebGL şeridi başlatılamadı, düz görünüm kullanılıyor.', e); return new FlatRibbon(container, events, opts); }
 }
 
+/**
+ * Afiş çizmek pahalıdır (~0,1 sn). İlk birkaçı hemen, gerisi aralara nefes koyarak birer birer çizilir; sıradaki her
+ * zaman o an öndeki afişe en yakın olandır. Döndürdüğü işlev kuyruğu durdurur.
+ */
+const EAGER = 3;
+function drawQueue(n, current, draw) {
+  const left = new Set(Array.from({ length: n }, (_, i) => i));
+  const next = () => {
+    const c = current();
+    let best = -1;
+    for (const i of left) if (best < 0 || Math.abs(i - c) < Math.abs(best - c)) best = i;
+    left.delete(best);
+    draw(best);
+  };
+  for (let k = 0; k < EAGER && left.size; k++) next();
+  let timer = 0;
+  const step = () => { if (!left.size) return; next(); timer = setTimeout(step, 30); };
+  timer = setTimeout(step, 120);
+  return () => clearTimeout(timer);
+}
+
 class GLRibbon {
   constructor(container, events, { onOpen, onChange, onHover, start = 0 } = {}) {
     this.el = container;
@@ -122,13 +143,13 @@ class GLRibbon {
       uPaper: { value: v3(PAPER) }, uBlack: { value: v3(BLACK) },
     };
     const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
+    // Sırası gelmemiş afiş boş kâğıt olarak asılı durur (iki mürekkep kanalı da 0).
+    this.blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
+    this.blank.needsUpdate = true;
     this.items = events.map((ev, i) => {
-      const { packed } = posterLayers(ev, this.mobile ? 480 : 640);
-      const tex = new THREE.CanvasTexture(packed);
-      tex.anisotropy = Math.min(4, maxAniso);
       const own = (shadow) => ({
         ...this.shared,
-        uTex: { value: tex }, uInk: { value: v3(INKS[ev.art?.ink] || INKS.pink) },
+        uTex: { value: this.blank }, uInk: { value: v3(INKS[ev.art?.ink] || INKS.pink) },
         uAngle: { value: 0 }, uSwing: { value: 0 }, uTilt: { value: 0 }, uFlutter: { value: 0 }, uLift: { value: 0 },
         uMis: { value: new THREE.Vector2(0.002, 0.001) }, uShadow: { value: shadow ? 1 : 0 }, uFocus: { value: 1 }, uIdx: { value: i },
       });
@@ -142,6 +163,13 @@ class GLRibbon {
       const shadow = mk(true), poster = mk(false);
       for (const k of ['uAngle', 'uSwing', 'uTilt', 'uFlutter', 'uLift']) shadow.material.uniforms[k] = poster.material.uniforms[k];
       return { ev, i, poster, shadow, u: poster.material.uniforms, swing: 0, swingV: 0, k: 9 + (i % 5) * 1.7, lift: 0, mis: 0.002 };
+    });
+
+    this.stopDrawing = drawQueue(this.N, () => this.current, (i) => {
+      const it = this.items[i];
+      const tex = new THREE.CanvasTexture(posterLayers(it.ev, this.mobile ? 480 : 640).packed);
+      tex.anisotropy = Math.min(4, maxAniso);
+      it.tex = it.u.uTex.value = it.shadow.material.uniforms.uTex.value = tex;
     });
 
     // İp: kameraya bakan ince bir şerit; her karede mandal noktalarından yeniden hesaplanır.
@@ -360,10 +388,12 @@ class GLRibbon {
 
   destroy() {
     this.running = false;
+    this.stopDrawing();
     this.renderer.setAnimationLoop(null);
     this.ro.disconnect(); this.io.disconnect();
     document.removeEventListener('visibilitychange', this.onVis);
-    for (const it of this.items) { it.u.uTex.value.dispose(); it.poster.material.dispose(); it.shadow.material.dispose(); }
+    for (const it of this.items) { it.tex?.dispose(); it.poster.material.dispose(); it.shadow.material.dispose(); }
+    this.blank.dispose();
     this.renderer.dispose();
     // Tarayıcılar aynı anda açık WebGL bağlamı sayısını sınırlar; bağlamı hemen bırak.
     this.renderer.forceContextLoss();
@@ -380,11 +410,13 @@ class FlatRibbon {
     this.track = h('div.flat-track');
     this.cards = events.map((ev, i) => {
       const b = h('button.flat-poster', { type: 'button', 'aria-label': `${ev.title} ayrıntıları`, onClick: () => onOpen?.(ev) });
-      b.append(posterComposite(ev, 360));
+      b.append(h('canvas', { width: 360, height: Math.round(360 / POSTER_ASPECT), style: { background: `rgb(${PAPER.join(',')})` } }));
       this.track.append(b);
       return b;
     });
     container.append(this.track);
+    this.current = start;
+    this.stopDrawing = drawQueue(this.N, () => this.current, (i) => this.cards[i].firstChild.replaceWith(posterComposite(events[i], 360)));
     let t = 0;
     this.track.addEventListener('scroll', () => {
       cancelAnimationFrame(t);
@@ -403,5 +435,5 @@ class FlatRibbon {
   goTo(i) { this.cards[i]?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', inline: 'start', block: 'nearest' }); }
   get index() { return Math.max(0, Math.min(this.N - 1, this.last ?? 0)); }
   get progress() { return this.current; }
-  destroy() { this.track.remove(); this.el.classList.remove('is-flat'); }
+  destroy() { this.stopDrawing(); this.track.remove(); this.el.classList.remove('is-flat'); }
 }

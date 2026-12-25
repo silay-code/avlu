@@ -1,9 +1,11 @@
-import { evaluate, FEATURES, LEVELS, RULES, TASKS, levelFor, DAILY_TOTAL_CAP } from '../../shared/policy.js';
+import { evaluate, FEATURES, LEVELS, RULES, TASKS, levelFor, DAILY_TOTAL_CAP, CAP_EXEMPT } from '../../shared/policy.js';
 import { award, completeTask, pointsOf } from './ledger.js';
 import { ApiError, bad, notFound, forbidden, unauthenticated, conflict, tooMany } from './errors.js';
-import { verifyCode, codeAt, codeValidUntil, newSecret, CODE_PERIOD, CODE_LENGTH } from '../../shared/checkin.js';
+import { newSecret, CODE_PERIOD, CODE_LENGTH, SIZES, SMALL_MAX, RADII, RADIUS_DEFAULT, FLAGS } from '../../shared/checkin.js';
+import { createAttendance } from './attendance.js';
 import { createCivar } from './civar.js';
 import { parsePhoto, parseAttachment, memoryPhotos, PHOTO_MAX, NOTE_FILES_MAX } from '../../shared/photo.js';
+import { cityUpcoming } from '../../shared/sehir.js';
 import { ANN_CATEGORIES, excerptOf as schoolExcerpt } from '../../shared/duyuru.js';
 
 /*
@@ -28,7 +30,7 @@ const REPORT_TYPES = ['listing', 'post', 'response', 'event_message', 'event', '
 // Etkinlik mesajının türü: düz mesaj, düzenleyene soru ya da birlikte gitmek için arkadaş arayışı.
 const EVENT_MESSAGE_KINDS = { mesaj: 'Mesaj', soru: 'Soru', birlikte: 'Birlikte gidelim' };
 
-export const CATALOG = { EVENT_CATEGORIES, ANN_CATEGORIES, SWAP_CATEGORIES, POST_TYPES, REPORT_REASONS, EVENT_MESSAGE_KINDS };
+export const CATALOG = { EVENT_CATEGORIES, ANN_CATEGORIES, SWAP_CATEGORIES, POST_TYPES, REPORT_REASONS, EVENT_MESSAGE_KINDS, EVENT_SIZES: SIZES, EVENT_RADII: RADII, ATTENDANCE_FLAGS: FLAGS };
 
 const str = (v, { min = 1, max = 200, name = 'Alan' } = {}) => {
   if (typeof v !== 'string') throw bad(`${name} eksik.`);
@@ -46,12 +48,10 @@ const longStr = (v, opts) => {
 };
 const oneOf = (v, list, name) => { if (!list.includes(v)) throw bad(`${name} geçersiz.`); return v; };
 
-/** Kayıtta kabul edilen e-posta alan adları (AVLU_EMAIL_DOMAINS). "edu.tr", "ogr.okul.edu.tr" gibi alt alan adlarını da kapsar. */
-export const DEFAULT_EMAIL_DOMAINS = ['edu.tr'];
 /** Yetkilinin verebildiği görevler. Puanla açılmazlar. */
 export const ROLE_LABELS = { moderator: 'Moderatör', duyuru_yayinci: 'Duyuru yayıncısı', yetkili: 'Yetkili' };
 
-export function createService(store, { now = () => Date.now(), sha256, civar, photos = memoryPhotos(), passwords = null, emailDomains = DEFAULT_EMAIL_DOMAINS, selfRegister = false, school = null } = {}) {
+export function createService(store, { now = () => Date.now(), sha256, civar, photos = memoryPhotos(), school = null, city = null } = {}) {
   const data = store.data;
   let seq = Date.now() % 100000;
   const newId = () => (++seq).toString(36) + Math.random().toString(36).slice(2, 6);
@@ -70,7 +70,6 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
   data.eventProposals ||= [];
   // Kulüp etkinliğinde kulübün görevlileri, öğrencinin önerdiği etkinlikte öneren öğrenci düzenleyendir.
   const isOrganizer = (uid, e) => !!uid && (!!e.organizerIds?.includes(uid) || !!userById(uid)?.organizes?.includes(e.org));
-  const checkinWindow = (e, t) => t >= e.startsAt - 30 * 60000 && t <= e.endsAt + 60 * 60000;
 
   function requireFeature(actor, featureId) {
     const u = actor ? userById(actor) : null;
@@ -154,16 +153,16 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
     const rsvps = data.rsvps.filter((r) => r.userId === u.id).map((r) => eventView(data.events.find((e) => e.id === r.eventId && !e.removed), u.id)).filter(Boolean)
       .sort((a, b) => a.startsAt - b.startsAt);
     const today = new Date(now()); today.setHours(0, 0, 0, 0);
-    // Günlük sınır yalnızca doğrulanan katkılara uygulanır; tek seferlik görevler sayılmaz.
-    const todayPts = ledger.filter((e) => e.at >= today.getTime() && e.points > 0 && e.rule !== 'task').reduce((a, e) => a + e.points, 0);
+    // Tek seferlik görevler ve etkinlik puanları günlük sınıra sayılmaz (policy.js, CAP_EXEMPT).
+    const todayPts = ledger.filter((e) => e.at >= today.getTime() && e.points > 0 && !CAP_EXEMPT.includes(e.rule)).reduce((a, e) => a + e.points, 0);
     return {
       id: u.id, firstName: u.firstName, lastName: u.lastName || '', dept: u.dept || '', year: u.year ?? null, verified: !!u.verified, demo: !!u.demo,
       deptFromSchool: !!u.deptFromSchool, yearFromSchool: !!u.yearFromSchool,
       interests: u.interests, follows: u.follows, createdAt: u.createdAt,
-      email: u.email || null, approval: approvalOf(u), approvalNote: approvalOf(u) === 'rejected' ? u.approvalNote || null : null, admin: isAdmin(u),
+      email: u.email || null, admin: isAdmin(u),
       moderator: !!u.roles?.includes('moderator'), organizes: u.organizes || [], publishesAs: u.roles?.includes('duyuru_yayinci') ? u.publishesAs || 'Avlu' : null,
       points: pts, level: lv, nextLevel: next, todayPoints: todayPts, dailyCap: DAILY_TOTAL_CAP,
-      stamps, tasks, rsvps, unreadNotifications: unreadOf(u.id),
+      stamps, tasks, rsvps, attendances: att.myAttendances(u.id), unreadNotifications: unreadOf(u.id),
       suspendedUntil: activeSuspension(u.id)?.until || null,
       sanctions: data.sanctions.filter((x) => x.userId === u.id).sort((a, b) => b.createdAt - a.createdAt).map(sanctionView),
       helpedCount: ledger.filter((e) => e.rule === 'help_resolved' || e.rule === 'answer_accepted').length,
@@ -171,7 +170,7 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
   }
 
   function refTitle(e) {
-    if (e.rule === 'event_checkin') return data.events.find((x) => x.id === e.ref)?.title;
+    if (e.rule === 'event_checkin' || e.rule === 'event_full') return data.events.find((x) => x.id === e.ref)?.title;
     if (['help_resolved', 'answer_accepted', 'note_useful'].includes(e.rule)) return data.posts.find((x) => x.id === e.ref)?.title;
     if (e.rule === 'swap_completed') { const o = data.offers.find((x) => x.id === e.ref); return o && data.listings.find((l) => l.id === o.listingId)?.title; }
     if (['place_published', 'tip_useful', 'place_fix'].includes(e.rule)) return cv.refTitle(e);
@@ -181,23 +180,15 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
   function updateProfile(actor, body) {
     const u = mustUser(actor);
     body = body && typeof body === 'object' ? body : {};
-    if (body.dept != null) {
-      const dept = str(body.dept, { min: 2, max: 80, name: 'Bölüm' });
-      if (u.deptFromSchool && dept !== u.dept) throw bad('Bölümün okul hesabından gelir; yanlışsa öğrenci işlerine başvur.', { field: 'dept' });
-      u.dept = dept;
-    }
-    if (body.year !== undefined) {
-      const year = body.year === null || body.year === '' ? null : Number(body.year);
-      if (year !== null && (!Number.isInteger(year) || year < 0 || year > 7)) throw bad('Sınıf geçersiz.', { field: 'year' });
-      if (u.yearFromSchool && year !== u.year) throw bad('Sınıfın okul hesabından gelir; yanlışsa öğrenci işlerine başvur.', { field: 'year' });
-      u.year = year;
-    }
+    // Bölüm ve sınıf okul kaydından gelir (okul girişi ya da kayıt formu); hiçbir hesap profilden değiştiremez.
+    if (body.dept != null && body.dept !== (u.dept || '')) throw bad('Bölüm profilden değiştirilemez; yanlışsa öğrenci işlerine başvur.', { field: 'dept' });
+    if (body.year !== undefined && body.year !== (u.year ?? null)) throw bad('Sınıf profilden değiştirilemez; yanlışsa öğrenci işlerine başvur.', { field: 'year' });
     if (body.interests != null) {
       if (!Array.isArray(body.interests) || body.interests.length > 8) throw bad('İlgi alanları en fazla 8 tane olabilir.');
       u.interests = body.interests.map((x) => str(x, { min: 2, max: 30, name: 'İlgi alanı' }));
     }
     let task = null;
-    if (u.dept && u.interests?.length) task = completeTask(data, { userId: u.id, taskId: 'profile', now: now(), newId });
+    if (u.interests?.length) task = completeTask(data, { userId: u.id, taskId: 'profile', now: now(), newId });
     store.save();
     return { me: me(actor), award: task?.entry || null };
   }
@@ -214,100 +205,22 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
     return { levels: LEVELS, rules: RULES, features: FEATURES, tasks: TASKS, dailyCap: DAILY_TOTAL_CAP, catalog: CATALOG, code: { length: CODE_LENGTH, periodMs: CODE_PERIOD } };
   }
 
-  /* ---------- e-posta ve şifreyle kayıt, yetkili onayı ---------- */
-  /*
-   * Öğrenci okul e-postası ve şifreyle hesap açar. Hesap hemen kullanılır (etkinlik, mesaj, soru gibi giriş
-   * isteyen özellikler açıktır) ama öğrenci kimliği DOĞRULANMAMIŞ sayılır: takas, ilan, etkinlik önerisi gibi
-   * doğrulama isteyen özellikler, bir yetkili (roles: ['yetkili']) kaydı onaylayana kadar kilitlidir.
-   * Reddedilen hesap giriş yapamaz. Şifrenin yalnızca scrypt özeti saklanır (server/passwords.js).
-   */
+  /* ---------- yetkili ve görevler ---------- */
+  /** Yetkili: okulun görevlendirdiği kişi (roles: ['yetkili']); moderatör, yayıncı ve kulüp görevlisi atar. */
   const isAdmin = (u) => !!u?.roles?.includes('yetkili');
-  const approvalOf = (u) => u.approval || (u.verified ? 'approved' : 'pending');
-  const normEmail = (v) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
-  const EMAIL_RE = /^[a-z0-9._%+-]+@([a-z0-9-]+\.)+[a-z]{2,}$/;
-  const domains = (emailDomains || []).map((d) => d.trim().toLowerCase().replace(/^@/, '')).filter(Boolean);
-  const emailAllowed = (email) => {
-    const d = email.split('@')[1] || '';
-    return !domains.length || domains.some((x) => d === x || d.endsWith('.' + x));
-  };
-  // Hesap yoksa da şifre doğrulaması yapılır; yanıt süresinden hangi e-postaların kayıtlı olduğu anlaşılmasın.
-  let dummyHash = null;
-
-  function authOptions() {
-    // Kendi kendine kayıt varsayılan olarak kapalı: öğrenciler okul hesabıyla (OIDC) gelir, bilgileri okuldan alınır.
-    // Okulla entegrasyon yoksa AVLU_KAYIT=acik ile açılır; altyapı (form, yetkili onayı) hazır durur.
-    // Şifreyle giriş, şifresi olan hesap varsa (ör. kayıt açıkken açılmış hesaplar) yine çalışır.
-    const login = !!passwords && (selfRegister || data.users.some((u) => u.passwordHash));
-    return { login, register: !!passwords && selfRegister, domains };
-  }
-
-  function register(body) {
-    if (!passwords || !selfRegister) throw forbidden('Bu ortamda kayıt kapalı; okul hesabınla giriş yap.');
-    body = body && typeof body === 'object' ? body : {};
-    const firstName = str(body.firstName, { min: 2, max: 40, name: 'Ad' });
-    const lastName = str(body.lastName, { min: 2, max: 40, name: 'Soyad' });
-    const email = normEmail(body.email);
-    if (!EMAIL_RE.test(email) || email.length > 120) throw bad('Geçerli bir e-posta adresi yaz.', { field: 'email' });
-    if (!emailAllowed(email)) throw bad(`Yalnızca okul e-postasıyla kayıt olunur (${domains.map((d) => '…' + d).join(', ')}).`, { field: 'email' });
-    const studentNo = str(body.studentNo, { min: 5, max: 12, name: 'Öğrenci numarası' });
-    if (!/^\d+$/.test(studentNo)) throw bad('Öğrenci numarası yalnızca rakamlardan oluşur.', { field: 'studentNo' });
-    const dept = str(body.dept, { min: 2, max: 80, name: 'Bölüm' });
-    const year = Number(body.year);
-    if (!Number.isInteger(year) || year < 0 || year > 7) throw bad('Sınıf geçersiz.', { field: 'year' });
-    const password = typeof body.password === 'string' ? body.password : '';
-    if (password.length < 8) throw bad('Şifre en az 8 karakter olmalı.', { field: 'password' });
-    if (password.length > 128) throw bad('Şifre en fazla 128 karakter olabilir.', { field: 'password' });
-    if (!/\p{L}/u.test(password) || !/\d/.test(password)) throw bad('Şifrede en az bir harf ve bir rakam olmalı.', { field: 'password' });
-    if (password.toLowerCase().includes(studentNo) || password.toLowerCase() === email) throw bad('Şifren öğrenci numaranı ya da e-postanı içermesin.', { field: 'password' });
-    if (body.kvkk !== true) throw bad('Kayıt için aydınlatma metnini onaylaman gerekiyor.', { field: 'kvkk' });
-    if (data.users.some((u) => normEmail(u.email) === email)) throw conflict('Bu e-postayla açılmış bir hesap var. Giriş yapmayı dene.');
-    if (data.users.some((u) => u.studentNo === studentNo)) throw conflict('Bu öğrenci numarasıyla açılmış bir hesap var. Numaranı kontrol et ya da Öğrenci İşleri\'ne başvur.');
-    rate('kayit', 'tum', 60, 3600000); // toplu sahte kayda karşı genel sınır (saatte 60)
-
-    const u = {
-      id: newId(), firstName, lastName, email, studentNo, dept, year,
-      verified: false, approval: 'pending', passwordHash: passwords.hash(password),
-      createdAt: now(), lastLoginAt: now(), interests: [], follows: [], roles: [], organizes: [],
-    };
-    data.users.push(u);
-    for (const a of data.users.filter(isAdmin)) notify(a.id, 'mod', `Yeni kayıt onay bekliyor: ${firstName} ${lastName[0]}. (${dept}).`, '/yonetim');
-    store.save();
-    return u.id;
-  }
-
-  function loginWithPassword(body) {
-    if (!passwords) throw forbidden('Bu ortamda şifreyle giriş kapalı.');
-    const email = normEmail(body?.email);
-    const password = typeof body?.password === 'string' ? body.password : '';
-    if (!email || !password) throw bad('E-posta ve şifreni yaz.');
-    rate(`giris:${email}`, 'deneme', 10, 15 * 60000); // aynı hesaba 15 dakikada en fazla 10 deneme
-    const u = data.users.find((x) => x.passwordHash && normEmail(x.email) === email);
-    dummyHash ||= passwords.hash('avlu-sahte-sifre-1');
-    const ok = passwords.verify(password, u ? u.passwordHash : dummyHash) && !!u;
-    if (!ok) throw new ApiError(401, 'bad_credentials', 'E-posta ya da şifre hatalı.');
-    if (approvalOf(u) === 'rejected') {
-      throw forbidden(`Kaydın onaylanmadı${u.approvalNote ? `: ${u.approvalNote}` : '.'} Bilgi için Öğrenci İşleri'ne başvurabilirsin.`);
-    }
-    u.lastLoginAt = now();
-    store.save();
-    return u.id;
-  }
 
   function adminUserView(u) {
     return {
       id: u.id, firstName: u.firstName, lastName: u.lastName || '', email: u.email || null, studentNo: u.studentNo || null,
       dept: u.dept || '', year: u.year ?? null, createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null,
-      verified: !!u.verified, approval: approvalOf(u), approvalNote: u.approvalNote || null,
-      approvedBy: u.approvedBy ? nameOf(u.approvedBy) : null, approvedAt: u.approvedAt || null,
       roles: u.roles || [], publishesAs: u.publishesAs || null, organizes: u.organizes || [],
-      demo: !!u.demo, points: pointsOf(data, u.id), hasPassword: !!u.passwordHash,
+      demo: !!u.demo, points: pointsOf(data, u.id),
     };
   }
 
   function adminOverview(actor, query = {}) {
     const me = requireFeature(actor, 'admin.users');
     const q = typeof query.q === 'string' ? query.q.trim().toLocaleLowerCase('tr-TR') : '';
-    const pending = data.users.filter((u) => approvalOf(u) === 'pending').sort((a, b) => a.createdAt - b.createdAt);
     const match = (u) => !q || [`${u.firstName} ${u.lastName || ''}`, u.email || '', u.studentNo || '', u.dept || '']
       .some((x) => x.toLocaleLowerCase('tr-TR').includes(q));
     const list = data.users.filter(match)
@@ -315,40 +228,10 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
     return {
       me: me.id,
       roles: ROLE_LABELS,
-      counts: {
-        total: data.users.length,
-        approved: data.users.filter((u) => approvalOf(u) === 'approved').length,
-        pending: pending.length,
-        rejected: data.users.filter((u) => approvalOf(u) === 'rejected').length,
-      },
-      pending: pending.map(adminUserView),
+      total: data.users.length,
       users: list.slice(0, 100).map(adminUserView),
       more: Math.max(0, list.length - 100),
     };
-  }
-
-  /** Kaydı onaylar ya da reddeder. Reddedilen hesabın oturumları kapanır. */
-  function adminDecide(actor, userId, body) {
-    const me = requireFeature(actor, 'admin.users');
-    const u = userById(userId);
-    if (!u) throw notFound('Hesap bulunamadı.');
-    if (u.id === me.id) throw forbidden('Kendi hesabın hakkında karar veremezsin.');
-    const decision = oneOf(body?.decision, ['approve', 'reject'], 'Karar');
-    const cur = approvalOf(u);
-    if (decision === 'approve') {
-      if (cur === 'approved') throw conflict('Bu kayıt zaten onaylı.');
-      Object.assign(u, { verified: true, approval: 'approved', approvedBy: me.id, approvedAt: now() });
-      delete u.approvalNote;
-      notify(u.id, 'mod', 'Kaydın onaylandı: öğrenci kimliğin doğrulandı. Doğrulama isteyen özellikler puan koşulları sağlanınca açılır.', '/ben');
-    } else {
-      if (cur === 'rejected') throw conflict('Bu kayıt zaten reddedilmiş.');
-      if (isAdmin(u)) throw forbidden('Bir yetkilinin hesabı reddedilemez; önce yetkili görevi kaldırılmalı.');
-      const note = str(body?.note, { min: 5, max: 300, name: 'Gerekçe' });
-      Object.assign(u, { verified: false, approval: 'rejected', approvalNote: note, approvedBy: me.id, approvedAt: now() });
-      data.sessions = data.sessions.filter((x) => x.userId !== u.id);
-    }
-    store.save();
-    return adminUserView(u);
   }
 
   /** Görev verir ya da alır: moderatör, duyuru yayıncısı (birim adıyla), kulüp görevlisi, yetkili. */
@@ -363,7 +246,6 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
     if (u.id === me.id && !roles.includes('yetkili')) throw forbidden('Kendi yetkili görevini kaldıramazsın; başka bir yetkili yapmalı.');
     const organizes = Array.isArray(body.organizes) ? [...new Set(body.organizes.map((x) => str(x, { min: 2, max: 60, name: 'Kulüp adı' })))] : (u.organizes || []);
     if (organizes.length > 5) throw bad('Bir kişi en fazla 5 kulübün görevlisi olabilir.');
-    if ((roles.length || organizes.length) && approvalOf(u) !== 'approved') throw conflict('Görev vermeden önce kaydı onayla.');
     let publishesAs = null;
     if (roles.includes('duyuru_yayinci')) publishesAs = str(body.publishesAs, { min: 2, max: 60, name: 'Yayımlayan birim' });
 
@@ -395,7 +277,7 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
       oidcSubject: p.subject, firstName: p.firstName, lastName: p.lastName || '', email: p.email || u.email || null,
       studentNo: p.studentNo || u.studentNo || null, verified: !!p.student, lastLoginAt: now(),
     });
-    // Bölüm ve sınıf okuldan geliyorsa her girişte güncellenir (yatay geçiş, sınıf atlama) ve profilde kilitlenir.
+    // Bölüm ve sınıf okuldan geliyorsa her girişte güncellenir (yatay geçiş, sınıf atlama).
     if (p.dept) Object.assign(u, { dept: p.dept, deptFromSchool: true });
     if (Number.isInteger(p.year)) Object.assign(u, { year: p.year, yearFromSchool: true });
     store.save();
@@ -406,14 +288,15 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
   function exportData(actor) {
     const u = mustUser(actor);
     const mine = (arr, key) => (arr || []).filter((x) => x[key] === u.id);
-    const { oidcSubject, passwordHash, ...profile } = u;
+    const { oidcSubject, ...profile } = u;
     return {
       exportedAt: now(),
       note: 'Avlu hesabındaki veriler. Başka öğrencilerin kişisel bilgileri bu dosyaya eklenmez.',
       profile,
       points: pointsOf(data, u.id),
-      ledger: mine(data.ledger, 'userId').map(({ pairWith, ...e }) => e),
+      ledger: mine(data.ledger, 'userId').map(({ pairWith, approvedBy, ...e }) => e),
       rsvps: mine(data.rsvps, 'userId'),
+      attendances: mine(data.attendances, 'userId').map(({ scannedBy, decidedBy, entryDevice, exitDevice, entryNet, exitNet, ...r }) => r),
       eventMessages: mine(data.eventMessages, 'authorId'),
       eventProposals: mine(data.eventProposals, 'proposedBy'),
       listings: mine(data.listings, 'ownerId'),
@@ -433,7 +316,7 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
   }
 
   /**
-   * Hesabı siler (KVKK: silme hakkı). Kişisel kayıt, oturumlar, bildirimler, katılım bildirimleri, fiyat bildirimleri
+   * Hesabı siler (KVKK: silme hakkı). Kişisel kayıt, oturumlar, bildirimler, katılım bildirimleri, yoklamalar, fiyat bildirimleri
    * ve puan defteri silinir. Açık ilanlar kaldırılır, açık teklifler geri çekilir, kabul edilmiş takaslar iptal olur.
    * Yazılan gönderi, yanıt ve mesajlar konuşmaların anlamı bozulmasın diye kalır ama "Silinmiş hesap" adıyla görünür
    * ve kimseyle ilişkilendirilemez. Silme geri alınamaz.
@@ -467,6 +350,7 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
     data.sessions = data.sessions.filter((x) => x.userId !== id);
     data.notifications = data.notifications.filter((x) => x.userId !== id);
     data.rsvps = data.rsvps.filter((x) => x.userId !== id);
+    data.attendances = data.attendances.filter((x) => x.userId !== id);
     data.ledger = data.ledger.filter((x) => x.userId !== id);
     if (data.placePrices) data.placePrices = data.placePrices.filter((x) => x.userId !== id);
     for (const k of Object.keys(data.rate || {})) if (k.startsWith(`${id}:`)) delete data.rate[k];
@@ -480,7 +364,9 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
     if (!e) return null;
     const going = data.rsvps.filter((r) => r.eventId === e.id).length;
     // Gizli anahtar ve iç kimlikler yanıtta yer almaz; öneren öğrenci yalnızca adı ve soyadının baş harfiyle görünür.
-    const { checkinSecret, organizerIds, proposedBy, publishedBy, proposalId, ...pub } = e;
+    const { checkinSecret, organizerIds, proposedBy, publishedBy, proposalId, finalizedBy, finalizedAt, autoPostedAt, reviewNotifiedAt, ...pub } = e;
+    const attendance = att.infoFor(e);
+    const myRow = uid ? att.mineView(e.id, uid) : null;
     return {
       ...pub, going,
       proposed: !!proposedBy,
@@ -489,9 +375,10 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
       seatsLeft: e.capacity ? Math.max(0, e.capacity - going) : null,
       mine: uid ? {
         going: data.rsvps.some((r) => r.eventId === e.id && r.userId === uid),
-        checkedIn: data.ledger.some((l) => l.userId === uid && l.rule === 'event_checkin' && l.ref === e.id),
+        checkedIn: myRow ? myRow.status !== 'rejected' : data.ledger.some((l) => l.userId === uid && l.rule === 'event_checkin' && l.ref === e.id),
+        attendance: myRow,
       } : null,
-      checkinOpen: checkinWindow(e, now()),
+      attendance,
       messageCount: data.eventMessages.filter((m) => m.eventId === e.id && !m.removed).length,
       // Haritadaki konum (bulunamazsa null). Düzenleyen açıkça koordinat verdiyse o kullanılır.
       loc: cv.locate(e.place, e.loc),
@@ -534,7 +421,7 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
       }
     } else if (i >= 0) data.rsvps.splice(i, 1);
     store.save();
-    // Katılacağını bildirmek puan kazandırmaz: katkı, yoklama ile doğrulanan katılımdır.
+    // Katılacağını bildirmek puan kazandırmaz; puan yoklamadan gelir.
     return eventView(e, u.id);
   }
 
@@ -559,37 +446,6 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
     }
     if (sent) store.save();
     return sent;
-  }
-
-  /** Görevli ekranı: güncel yoklama kodu. Yalnızca etkinliği düzenleyen kulübün görevlisine. */
-  function eventCode(actor, id) {
-    const u = mustUser(actor);
-    const e = liveEvent(id);
-    if (!isOrganizer(u.id, e)) throw forbidden('Yoklama kodunu yalnızca etkinliği düzenleyen kulübün görevlileri görebilir.');
-    const t = now();
-    if (!checkinWindow(e, t)) {
-      throw conflict(t < e.startsAt ? 'Yoklama etkinlik başlamadan 30 dakika önce açılır.' : 'Bu etkinliğin yoklama süresi doldu.');
-    }
-    const checkedIn = data.ledger.filter((l) => l.rule === 'event_checkin' && l.ref === e.id).length;
-    return { code: codeAt(e.checkinSecret, t, sha256), changesAt: codeValidUntil(t), periodMs: CODE_PERIOD, checkedIn, now: t };
-  }
-
-  function checkin(actor, id, code) {
-    const u = requireFeature(actor, 'events.checkin');
-    rate(u.id, 'checkin', 8, 10 * 60000);
-    const e = liveEvent(id);
-    // Öğrencinin önerdiği etkinlikte kodu öneren görür; kendi etkinliğinden puan alamaz.
-    if (e.organizerIds?.includes(u.id)) throw forbidden('Kendi düzenlediğin etkinlik için yoklama puanı alamazsın.');
-    const t = now();
-    if (t < e.startsAt - 30 * 60000) throw conflict('Yoklama etkinlik başlamadan 30 dakika önce açılır.');
-    if (t > e.endsAt + 60 * 60000) throw conflict('Bu etkinliğin yoklama süresi doldu.');
-    if (!verifyCode(e.checkinSecret, code, t, sha256)) throw bad('Yoklama kodu doğru değil ya da süresi geçti. Görevlinin ekranındaki güncel kodu gir; kod 5 dakikada bir değişir.');
-    const r = awardAndTask({ userId: u.id, rule: 'event_checkin', ref: e.id });
-    if (!r) throw conflict('Bu etkinlik için katılımın zaten kayıtlı.');
-    if (!data.rsvps.some((x) => x.eventId === id && x.userId === u.id)) data.rsvps.push({ eventId: id, userId: u.id, at: t });
-    completeTask(data, { userId: u.id, taskId: 'first_event', now: t, newId });
-    store.save();
-    return { event: eventView(e, u.id), award: r.entry };
   }
 
   /*
@@ -672,8 +528,8 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
 
   /*
    * Öğrenci etkinliği önerisi (events.propose: 120 puan, doğrulanmış hesap).
-   * Öneri moderatör onayına düşer; yayımlanınca takvime girer, yoklama anahtarı o anda üretilir ve kodu
-   * öneren öğrenci görür. Öneri puan kazandırmaz; öneren kendi etkinliğinden yoklama puanı alamaz.
+   * Öneri moderatör onayına düşer; yayımlanınca takvime girer, yoklama anahtarı o anda üretilir ve
+   * yoklamayı öneren öğrenci alır. Öneri puan kazandırmaz; öneren kendi etkinliğinden puan alamaz.
    * Yayımlanan öğrenci etkinliği şikâyet edilebilir; moderatör kaldırırsa o etkinlikten kazanılan
    * yoklama puanları geri alınır (sahte etkinlikle arkadaşlara puan dağıtmayı önler).
    */
@@ -694,6 +550,7 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
   const proposalView = (p, uid) => ({
     id: p.id, status: p.status, title: p.title, category: p.category, org: p.org, place: p.place, summary: p.summary,
     startsAt: p.startsAt, endsAt: p.endsAt, capacity: p.capacity, art: p.art, createdAt: p.createdAt,
+    size: p.size || null, checkRadius: p.checkRadius || null,
     decidedAt: p.decidedAt || null, decisionNote: p.decisionNote || null,
     eventSlug: p.eventId ? data.events.find((e) => e.id === p.eventId)?.slug || null : null,
     by: publicPerson(p.proposedBy), isMine: p.proposedBy === uid,
@@ -719,6 +576,15 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
       capacity = Number(body.capacity);
       if (!Number.isInteger(capacity) || capacity < 2 || capacity > 2000) throw bad('Kontenjan 2 ile 2000 arasında bir sayı olmalı.');
     }
+    // Beklenen kişi sayısı yoklama yöntemini belirler: küçükte QR okutulur, büyükte giriş ve çıkış kodu yansıtılır.
+    const size = oneOf(body.size, Object.keys(SIZES), 'Beklenen kişi sayısı');
+    if (size === 'kucuk' && capacity > SMALL_MAX) throw bad(`Küçük etkinlikte kontenjan en fazla ${SMALL_MAX} olabilir.`);
+    if (size === 'kucuk') capacity ??= SMALL_MAX;
+    let loc = null, checkRadius = null;
+    if (body.loc != null) {
+      loc = { at: cv.checkSpot(body.loc.at), name: place };
+      checkRadius = oneOf(body.radius == null ? RADIUS_DEFAULT : Number(body.radius), RADII, 'Yarıçap');
+    }
     const a = body.art && typeof body.art === 'object' ? body.art : {};
     const wordRaw = typeof a.word === 'string' && a.word.trim() ? a.word : title.split(' ')[0];
     const art = {
@@ -729,7 +595,7 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
     if (/https?:\/\/|www\./i.test(`${title} ${summary} ${place}`)) throw bad('Öneride bağlantı paylaşılamaz; ayrıntıları açıklamaya yaz.');
     if (data.eventProposals.filter((p) => p.proposedBy === u.id && p.status === 'pending').length >= 3) throw conflict('Aynı anda en fazla 3 önerin moderatör kontrolünde bekleyebilir.');
     rate(u.id, 'event_propose', 3, DAY);
-    const p = { id: newId(), status: 'pending', proposedBy: u.id, createdAt: t, title, category, org, place, summary, startsAt, endsAt, capacity, art };
+    const p = { id: newId(), status: 'pending', proposedBy: u.id, createdAt: t, title, category, org, place, summary, startsAt, endsAt, capacity, art, size, ...(loc ? { loc, checkRadius } : {}) };
     data.eventProposals.push(p);
     store.save();
     return proposalView(p, u.id);
@@ -743,7 +609,7 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
   function modEvents(actor) {
     const u = requireFeature(actor, 'mod.review');
     return data.eventProposals.filter((p) => p.status === 'pending').sort((a, b) => a.startsAt - b.startsAt)
-      .map((p) => ({ ...proposalView(p, u.id), loc: cv.locate(p.place) }));
+      .map((p) => ({ ...proposalView(p, u.id), loc: cv.locate(p.place, p.loc) }));
   }
 
   function decideEventProposal(actor, id, body) {
@@ -758,11 +624,12 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
       event = {
         id: newId(), slug: slugFor(p.title), title: p.title, org: p.org, category: p.category, place: p.place, summary: p.summary,
         startsAt: p.startsAt, endsAt: p.endsAt, capacity: p.capacity, featured: false, art: p.art,
+        ...(p.size ? { size: p.size } : {}), ...(p.loc ? { loc: p.loc, checkRadius: p.checkRadius } : {}),
         checkinSecret: newSecret(), organizerIds: [p.proposedBy], proposedBy: p.proposedBy, publishedBy: u.id, proposalId: p.id,
       };
       data.events.push(event);
       p.status = 'published'; p.eventId = event.id;
-      notify(p.proposedBy, 'event', `Önerdiğin "${p.title}" etkinliği yayımlandı. Yoklama kodunu etkinlik panelinde görürsün.`, `/etkinlikler/${event.slug}`);
+      notify(p.proposedBy, 'event', `Önerdiğin "${p.title}" etkinliği yayımlandı. Yoklamayı etkinlik panelinden alırsın.`, `/etkinlikler/${event.slug}`);
     } else if (body.action === 'reject') {
       p.decisionNote = str(body.note, { min: 5, max: 200, name: 'Ret nedeni' }); // önce doğrula, sonra değiştir
       p.status = 'rejected';
@@ -858,6 +725,10 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
     excerpt: it.detail ? schoolExcerpt(it.detail.blocks) : null, files: it.detail ? it.detail.links.filter((l) => l.file).length : 0,
     followed: !!u?.follows?.includes(it.category),
   });
+  /** Şehirdeki konser ve sahne etkinlikleri (server/providers/sehir-etkinlik.js): Avlu etkinliği değildir, puanı ve katılımı yoktur. */
+  async function cityEvents() {
+    return city ? cityUpcoming(await city.list(), now()) : { available: false, items: [] };
+  }
   async function schoolAnnouncements(actor) {
     if (!school) return { available: false, items: [] };
     const u = actor ? userById(actor) : null;
@@ -1417,7 +1288,7 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
     } else if (type === 'event_message') {
       entries = []; // etkinlik mesajı puan kazandırmaz
     } else if (type === 'event') {
-      entries = data.ledger.filter((e) => e.rule === 'event_checkin' && e.ref === id);
+      entries = data.ledger.filter((e) => ['event_checkin', 'event_full'].includes(e.rule) && e.ref === id);
     } else if (type === 'swap_message') {
       entries = []; // takas mesajı puan kazandırmaz
     } else {
@@ -1553,7 +1424,8 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
     if (action === 'remove' && t && !t.removed) {
       // Önce puanları hesapla (içerik kaldırılınca bağlantılar kaybolmasın), sonra kaldır.
       for (const e of pointsEarnedVia(type, id)) {
-        const r = award(data, { userId: e.userId, rule: 'reversal', ref: e.id, points: -e.points, now: now(), newId });
+        const r = award(data, { userId: e.userId, rule: 'reversal', ref: e.id, points: -e.points, now: now(), newId,
+          ...(type === 'event' ? { approvedBy: u.id, reason: 'Etkinlik moderatör kararıyla kaldırıldı', eventId: id } : {}) });
         if (r) { r.entry.note = `Kaldırılan içerikten kazanılmıştı: ${RULES[e.rule].label}`; reversed.push({ person: publicPerson(e.userId).name, points: e.points }); }
       }
       if (type === 'listing') {
@@ -1637,14 +1509,20 @@ export function createService(store, { now = () => Date.now(), sha256, civar, ph
   /* ---------- civar ---------- */
   const cv = createCivar({ data, store, now, newId, requireFeature, mustUser, publicPerson, rate, award: awardAndTask, notify }, civar);
 
+  /* ---------- yoklama ---------- */
+  const att = createAttendance({ data, store, now, newId, sha256, requireFeature, mustUser, userById, publicPerson, subject, rate, notify, liveEvent, isOrganizer, eventView, locate: cv.locate });
+
   return {
     requireFeature, me, updateProfile, access, rules, pulse,
-    listEvents, getEvent, rsvp, checkin, eventCode, eventMessages, postEventMessage, deleteEventMessage,
+    listEvents, getEvent, rsvp, eventMessages,
+    myQr: att.myQr, checkin: att.checkin, scanAttendee: att.scan, eventCode: att.eventCode, attendance: att.roster,
+    decideAttendance: att.decide, approveRestAttendance: att.approveRest, finalizeAttendance: att.finalize, settleAttendance: att.settle,
+    postEventMessage, deleteEventMessage,
     proposeEvent, myEventProposals, modEvents, decideEventProposal, sendReminders,
     notifications, unreadCount, markNotificationsRead,
     userFromIdentity, exportData, deleteAccount,
-    authOptions, register, loginWithPassword, adminOverview, adminDecide, adminSetRoles,
-    listAnnouncements, schoolAnnouncements, schoolAnnouncement, setFollows, createAnnouncement, updateAnnouncement, removeAnnouncement,
+    adminOverview, adminSetRoles,
+    cityEvents, listAnnouncements, schoolAnnouncements, schoolAnnouncement, setFollows, createAnnouncement, updateAnnouncement, removeAnnouncement,
     listListings, getListing, createListing, removeListing, photo, makeOffer, withdrawOffer, declineOffer, acceptOffer, cancelSwap, confirmSwap,
     swapMessages, postSwapMessage,
     listPosts, getPost, createPost, updatePost, deletePost, deleteResponse, respond, resolve, markUseful, updateListing,

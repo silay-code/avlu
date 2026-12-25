@@ -34,11 +34,14 @@ test('servis üzerinden yapılan işlemler yeniden açılışta kalıcıdır', (
   const d = tmp(); t.after(d.done);
   const start = Date.now();
   const s1 = new SqliteStore(d.file, () => seed(start, sha256));
-  const svc = createService(s1, { sha256, now: () => start });
-  // e1 sürüyor; Deniz (u1) yoklama koduyla katılır ve puan kazanır
+  let clock = start;
+  const svc = createService(s1, { sha256, now: () => clock });
+  // e1 sürüyor; Deniz (u1) yoklama verir, etkinlik bitince Elif (u2) sonuçları kesinleştirir
   const before = pointsOf(s1.data, 'u1');
-  const r = svc.checkin('u1', 'e1', codeFor(s1.data, 'e1', start));
-  assert.ok(r.award.points > 0);
+  svc.checkin('u1', 'e1', { code: codeFor(s1.data, 'e1', start) });
+  clock += 6 * 3600000;
+  svc.approveRestAttendance('u2', 'e1');
+  svc.finalizeAttendance('u2', 'e1');
   s1.close(); // bekleyen yazım kapanışta tamamlanır
 
   const s2 = new SqliteStore(d.file, noInit);

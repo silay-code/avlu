@@ -1,10 +1,11 @@
 import { h, fill, announce } from '../lib/dom.js';
 import { icon } from '../ui/map-icons.js';
 import { api, ApiErr } from '../lib/api.js';
-import { dateShort, time } from '../lib/format.js';
+import { dateShort } from '../lib/format.js';
 import { routeChip } from './civar-place.js';
 import { normName } from '../../shared/civar.js';
 import { distance, walkMinutes } from '../../shared/geo.js';
+import { PORTAL, portalStop } from '../../shared/portal.js';
 
 /*
  * Belediyenin CBS servisinden gelen veriler (Ulaşım sekmesi): şehirdeki bütün duraklar, hat güzergâhları ve
@@ -14,8 +15,7 @@ import { distance, walkMinutes } from '../../shared/geo.js';
  * Hangi hattın hangi duraktan geçtiği belediyenin kaydında yok; sunucu bunu güzergâh çizgisinin durağa
  * uzaklığından çıkarır ve arayüz her yerde "tahmini" diye yazar.
  */
-const PORTAL = 'https://ulasim.denizli.bel.tr/';
-const PORTAL_NOTE = 'Sefer saatleri, duyurular, canlı otobüs ve varış süreleri yalnızca belediyenin ulaşım portalında. Portalın verisini başka uygulamada göstermek belediyenin iznini (API anahtarı) gerektiriyor; izin olmadan Avlu bu bilgileri göstermez.';
+const PORTAL_NOTE = 'Sefer saatleri ve canlı otobüs:';
 
 let cache = null; // { promise } ya da { data }
 /** Genel bakış bir kez yüklenir; hata olursa bir sonraki çağrı yeniden dener. */
@@ -39,14 +39,21 @@ const coords = (at) => `${at[0].toFixed(5)}, ${at[1].toFixed(5)}`;
 const howFar = (from, at) => { const d = distance(from, at); return d < 3000 ? `${walkMinutes(from, at)} dk yürüme` : `${(d / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} km`; };
 const errText = (e) => (e instanceof ApiErr ? e.message : 'Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene.');
 
-function sourceNote(src, extra) {
-  return h('p.cv-tnote', h('b', 'Belediye kaydı. '), `${src.attribution} Alındı: ${dateShort(src.fetchedAt)} ${time(src.fetchedAt)}.`, extra ? ` ${extra}` : '');
-}
 function staleNote(src) {
   return src.stale ? h('p.cv-tnote.is-warn', `Belediyenin servisine şu an ulaşılamadı; ${dateShort(src.fetchedAt)} tarihli kayıtlı kopya gösteriliyor.`) : null;
 }
-function portalNote(lead) {
-  return h('p.cv-tnote', lead ? h('b', lead) : null, PORTAL_NOTE, ' ', h('a', { href: PORTAL, target: '_blank', rel: 'noopener' }, 'ulasim.denizli.bel.tr'));
+function portalNote() {
+  return h('p.cv-tnote', PORTAL_NOTE, ' ', h('a', { href: PORTAL, target: '_blank', rel: 'noopener' }, 'ulasim.denizli.bel.tr'));
+}
+
+/** Kalan dakika için durağın belediye portalındaki sayfası (yeni sekme). Durak Denizli'de değilse null. */
+export function portalLink(s) {
+  const p = portalStop(s);
+  if (!p) return null;
+  return h('a.portal-link', { href: p.url, target: '_blank', rel: 'noopener' },
+    h('span', h('b', 'Kaç dakika kaldı?'),
+      h('small', p.exact ? 'Akıllı Durak’ta gör' : 'En yakın durağı bul')),
+    h('span.portal-go', { 'aria-hidden': 'true' }, '↗'), h('span.sr-only', ' (yeni sekmede açılır)'));
 }
 
 /* ---------- Ulaşım sekmesindeki bölüm: arama, dolum noktaları, bütün hatlar ---------- */
@@ -92,14 +99,12 @@ export function cbsSection(ctx) {
 
     fill(sec,
       h('h2.cv-sub', { id: 'cbs-h' }, 'Belediye hatları ve durakları'),
-      h('p.fine', `Denizli'deki ${o.stops.length} durak ve ${o.lines.length} hattın güzergâhı belediyenin CBS servisinden. Haritayı yakınlaştırınca bütün duraklar görünür.`),
       staleNote(o.source),
       h('label.sr-only', { for: 'cbs-q' }, 'Belediye hattı ya da durağı ara'), input,
       out,
       h('div.cv-toggles', topupToggle),
       h('details.cbs-all', h('summary', `Bütün hatlar (${o.lines.length})`), h('ul.cv-routes', o.lines.map(lineRow))),
-      portalNote(),
-      sourceNote(o.source));
+      portalNote());
     results();
   };
 
@@ -147,12 +152,9 @@ export async function renderCbsLine(body, no, ctx) {
     h('p.cv-card-kicker', 'Belediye hattı', routeChip(lineRef(l.no, l.name))),
     h('h2.cv-card-title', l.name || `Hat ${l.no}`),
     staleNote(l.source),
-    h('p.cv-tnote.is-warn', h('b', 'Sefer saati yok. '), 'Belediyenin CBS servisi yalnızca güzergâh çizgisini veriyor; kalkış saatleri ve otobüsün nerede olduğu bu kayıtta yok.'),
     dirChips,
-    h('p.fine', 'Belediyenin kaydı yönlere ad vermiyor. Yön başı ve sonu, güzergâh boyunca yakından geçilen duraklardan yazıldı.'),
-    h('section.cv-sec', h('h3.cv-sec-title', 'Güzergâh boyunca duraklar (tahmini)'), h('p.fine', l.inferredNote), list),
-    portalNote(),
-    sourceNote(l.source)));
+    h('section.cv-sec', h('h3.cv-sec-title', 'Güzergâh boyunca duraklar (tahmini)'), list),
+    portalNote()));
   draw();
   ctx.redraw();
   fit();
@@ -178,7 +180,7 @@ export async function renderCbsStop(body, id, ctx) {
     h('header.stop-head',
       h('span.stop-sign', { 'aria-hidden': 'true' }),
       h('div',
-        h('p.cv-card-kicker', 'Otobüs durağı · belediye kaydı', s.code ? h('span.stop-no', `Durak no ${s.code}`) : null),
+        h('p.cv-card-kicker', 'Otobüs durağı', s.code ? h('span.stop-no', `Durak no ${s.code}`) : null),
         h('h2.cv-card-title', s.name))),
     staleNote(s.source),
     h('dl.cbs-facts',
@@ -190,21 +192,18 @@ export async function renderCbsStop(body, id, ctx) {
       h('button.btn.btn-quiet', { type: 'button', onClick: () => { ctx.back(); ctx.planFrom({ name: s.name, at: s.at }); } }, 'Buradan başla')),
     s.osmStopId ? h('p.fine', 'Bu durak Avlu haritasında da kayıtlı: ', h('button.link-btn', { type: 'button', onClick: () => ctx.select('stop', s.osmStopId) }, 'öğrenci notları ve durak panosu'), '.') : null,
     h('section.cv-sec',
-      h('h3.cv-sec-title', 'Yakından geçen hatlar (tahmini)'),
-      s.lines.length
-        ? h('ul.cv-routes', s.lines.map((l) => h('li.cv-route', h('button.cv-route-head', { type: 'button', onClick: () => ctx.select('line', l.no) },
-          routeChip(lineRef(l.no, l.name)), h('span', h('b', l.name || `Hat ${l.no}`), h('small', l.dirs.length > 1 ? 'Güzergâhın iki yönü de yakından geçiyor' : `Güzergâhın ${l.dirs[0]}. yönü yakından geçiyor`))))))
-        : h('p.fine', 'Hiçbir hattın güzergâhı bu durağın yakınından geçmiyor.'),
-      h('p.fine', s.inferredNote)),
-    h('section.cv-sec',
       h('h3.cv-sec-title', 'Varış süreleri'),
       s.live
         ? (deps.length
           ? h('ul.cbs-live', deps.map((d) => h('li', routeChip(d), ` ${d.headsign || ''} `, h('b', d.next.map((n) => (n.inMin <= 0 ? 'geliyor' : `${n.inMin} dk`)).join(', ')), h('span.live-mark', 'canlı'))))
           : h('p.fine', 'Belediyenin ulaşım servisine göre şu an bu durağa yaklaşan otobüs yok.'))
-        : h('p.fine', s.notice ? `${s.notice} ` : '', 'Bu durak için canlı varış süresi yok.'),
-      s.live ? h('p.cv-tnote', h('b', 'Canlı. '), s.liveSource?.note || '') : portalNote()),
-    sourceNote(s.source)));
+        : [s.notice ? h('p.fine', s.notice) : null, portalLink(s) || portalNote()]),
+    h('section.cv-sec',
+      h('h3.cv-sec-title', 'Yakından geçen hatlar (tahmini)'),
+      s.lines.length
+        ? h('ul.cv-routes', s.lines.map((l) => h('li.cv-route', h('button.cv-route-head', { type: 'button', onClick: () => ctx.select('line', l.no) },
+          routeChip(lineRef(l.no, l.name)), h('span', h('b', l.name || `Hat ${l.no}`), h('small', l.dirs.length > 1 ? 'Güzergâhın iki yönü de yakından geçiyor' : `Güzergâhın ${l.dirs[0]}. yönü yakından geçiyor`))))))
+        : h('p.fine', 'Hiçbir hattın güzergâhı bu durağın yakınından geçmiyor.'))));
 }
 
 /* ---------- kart dolum noktası ---------- */
@@ -230,7 +229,5 @@ export async function renderTopup(body, id, ctx) {
       k.note ? [h('dt', 'Açıklama'), h('dd', k.note)] : null,
       h('dt', 'Koordinat'), h('dd', coords(k.at)),
       h('dt', 'Kampüse'), h('dd', `${howFar(ctx.ref.at, k.at)} (kuş uçuşundan tahmin)`)),
-    h('div.cv-actions', h('button.btn.btn-ink', { type: 'button', onClick: () => { ctx.back(); ctx.planTo({ name: k.name, at: k.at }); } }, 'Buraya git')),
-    h('p.fine', 'Çalışma saatleri belediyenin kaydında yok.'),
-    sourceNote(o.source, 'Aynı liste açık lisansla (KML/SHP) acikveri.denizli.bel.tr adresinde de yayımlanıyor.')));
+    h('div.cv-actions', h('button.btn.btn-ink', { type: 'button', onClick: () => { ctx.back(); ctx.planTo({ name: k.name, at: k.at }); } }, 'Buraya git'))));
 }

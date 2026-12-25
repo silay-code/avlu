@@ -141,7 +141,7 @@ test('hesap silme: onay ister, demo hesap silinmez; açık ilan ve teklifler kap
   assert.equal(svc.getListing('u3', 'l3').status, 'reserved');
 });
 
-test('bölüm ve sınıf okuldan: her girişte güncellenir, profilde değiştirilemez; okuldan gelmeyen alan serbest', () => {
+test('bölüm ve sınıf okuldan: her girişte güncellenir, hiçbir hesapta profilden değiştirilemez', () => {
   const { svc } = fresh();
   const p = { subject: `${ISS}|ece`, firstName: 'Ece', lastName: 'Kurt', email: 'ece@ogr.okul.test', studentNo: '2024777', dept: 'Makine Mühendisliği', year: 2, student: true };
   const id = svc.userFromIdentity(p);
@@ -157,10 +157,12 @@ test('bölüm ve sınıf okuldan: her girişte güncellenir, profilde değiştir
   // Okul sınıfı göndermediyse son bilinen değer kalır.
   svc.userFromIdentity({ ...p, dept: 'Bilgisayar Programcılığı', year: null });
   assert.equal(svc.me(id).year, 0);
-  // Demo hesap (okuldan bilgi yok): bölüm ve sınıf profilden değişir.
-  svc.updateProfile('u1', { dept: 'İç Mimarlık', year: 2 });
-  assert.deepEqual([svc.me('u1').dept, svc.me('u1').year], ['İç Mimarlık', 2]);
-  assert.throws(() => svc.updateProfile('u1', { year: 9 }), { status: 400 });
+  // Demo hesap (okuldan bilgi yok): yine değişmez; ilgi alanları serbest.
+  const { dept, year } = svc.me('u1');
+  assert.throws(() => svc.updateProfile('u1', { dept: 'İç Mimarlık' }), { status: 400 });
+  assert.throws(() => svc.updateProfile('u1', { year: 2 }), { status: 400 });
+  svc.updateProfile('u1', { interests: ['Bisiklet'] });
+  assert.deepEqual([svc.me('u1').dept, svc.me('u1').year, svc.me('u1').interests], [dept, year, ['Bisiklet']]);
 });
 
 test('okulun sınıf alanı farklı yazımlarla anlaşılır', async () => {

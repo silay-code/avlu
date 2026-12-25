@@ -14,5 +14,5 @@ export function fresh(start = Date.now()) {
   return { svc, data: store.data, now: () => t, advance: (ms) => (t += ms) };
 }
 
-/** Görevlinin ekranında o an görünen kod (testte anahtara doğrudan erişerek). */
-export const codeFor = (data, eventId, t) => codeAt(data.events.find((e) => e.id === eventId).checkinSecret, t, sha256);
+/** Ekranda o an görünen giriş ya da çıkış kodu (testte anahtara doğrudan erişerek). */
+export const codeFor = (data, eventId, t, kind = 'giris') => codeAt(data.events.find((e) => e.id === eventId).checkinSecret, kind, t, sha256);

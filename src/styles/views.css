@@ -234,6 +234,93 @@
 .projector-hint { font-size: clamp(1rem, 2vw, 1.5rem); opacity: 0.8; }
 .projector .code-big { font-size: clamp(4rem, 18vw, 14rem); color: #ff4fa3; }
 .projector .code-left { font-size: clamp(1rem, 2.4vw, 1.8rem); }
+.projector-code { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px clamp(24px, 5vw, 72px); }
+.projector-code > div:last-child { display: grid; gap: 12px; }
+.projector .qr-box { width: min(46vh, 80vw); }
+.projector .projector-code .code-big { font-size: clamp(3rem, 9vw, 8.5rem); }
+.code-kind { font-weight: 700; }
+.projector .code-kind { font-size: clamp(1.1rem, 2.6vw, 2rem); }
+.organizer .seg { justify-self: start; background: color-mix(in srgb, var(--paper) 16%, transparent); }
+.organizer .seg-btn { color: var(--paper); min-height: 44px; }
+.organizer .seg-btn[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+.organizer .btn-quiet { border-color: color-mix(in srgb, var(--paper) 50%, transparent); }
+.organizer { gap: 12px; }
+.organizer-code { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 18px; }
+.organizer-code > div:last-child { display: grid; gap: 8px; }
+.organizer-code .code-big { font-size: clamp(1.8rem, 7vw, 2.8rem); }
+
+/* Yoklama: öğrencinin kutusu */
+.checkin { gap: 14px; }
+.att-form { display: grid; gap: 16px; }
+.att-loc { display: grid; gap: 4px; margin: 0; padding: 0; border: 0; }
+.att-loc legend { padding: 0; margin-bottom: 4px; font-weight: 700; font-size: 14px; }
+.att-loc .hint, .propose-size .hint { font-size: 13px; color: var(--ink-2); }
+.att-loc .check { min-height: 44px; }
+.att-loc .fine:empty { display: none; }
+.att-status { display: flex; gap: 12px; align-items: flex-start; }
+.att-mark { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; border: 1.5px solid var(--ink); }
+.att-status[data-status='approved'] .att-mark { background: var(--ink); color: var(--paper); }
+.att-status[data-status='rejected'] .att-mark { background: var(--danger); border-color: var(--danger); color: var(--sheet); }
+.att-sub { display: block; font-size: 14px; color: var(--ink-2); }
+.my-att-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.my-att-list > li { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.my-att-title { font-weight: 700; }
+
+/* QR penceresi ve okuyucu */
+.qr-box { aspect-ratio: 1; width: 100%; border-radius: 4px; background: #fff; overflow: hidden; }
+.qr { width: 100%; height: 100%; }
+.qr-modal { width: min(400px, calc(100% - 24px)); max-height: calc(100% - 24px); margin: auto; padding: 0; border: 0; border-top: 8px solid var(--pink); border-radius: 14px; background: var(--sheet); color: var(--ink); overflow-y: auto; }
+.qr-modal::backdrop { background: rgba(18, 20, 24, 0.6); }
+.qr-modal-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px; }
+.my-qr .code-left { text-align: center; min-height: 1.55em; }
+.scan-view { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #17191e; }
+.scan-view::after { content: ''; position: absolute; inset: 14%; border: 3px solid #f6f7f4; border-radius: 12px; }
+.scan-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.no-camera .scan-view { display: none; }
+.scan-status { min-height: 3.1em; font-weight: 700; }
+.scan-status[data-tone='error'] { color: var(--danger); }
+#scan-file:focus-visible + .btn { outline: 2.5px solid var(--ink); outline-offset: 3px; }
+
+/* Etkinlik oluşturma: boyut ve haritadan yer */
+.propose-size { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; }
+.propose-size legend { padding: 0; margin-bottom: 4px; font-weight: 700; font-size: 14px; }
+.propose-size .check { min-height: 44px; }
+.place-pick { display: grid; gap: 10px; }
+.place-pick-done { font-weight: 700; }
+.place-pick-map { position: relative; height: 280px; border-radius: 12px; overflow: hidden; background: var(--map-water); touch-action: none; cursor: grab; --pad-b: 0px; }
+.place-pick-map .cv-attrib { position: absolute; z-index: 3; }
+
+/* Yoklama sonuçları (etkinlik sahibi) */
+.att-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.att-view .section-head { padding-bottom: 0; }
+.att-stats { margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 24px; padding-block: 16px; border-block: 1.5px solid var(--ink); }
+.att-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; }
+.att-stats dt { font-size: 14px; color: var(--ink-2); }
+.att-stats dd { margin: 0; font-family: var(--display); font-weight: 800; font-stretch: 110%; font-size: 2rem; line-height: 1; }
+.att-list { list-style: none; margin: 0; padding: 0; }
+.att-row { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 1.9fr) 150px 210px; gap: 8px 24px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.att-who, .att-facts, .att-state { display: grid; gap: 4px; }
+.att-facts, .att-state { font-size: 15px; }
+.att-flags { display: flex; flex-wrap: wrap; gap: 6px; }
+.att-flag { white-space: normal; border-color: var(--danger); }
+.att-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.att-actions .btn { padding-inline: 16px; }
+.att-row[data-status='rejected'] .att-who b { text-decoration: line-through; }
+.att-reject { grid-column: 1 / -1; display: grid; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--paper-2); }
+.att-note { max-width: 68ch; }
+.att-finish { display: grid; gap: 14px; padding-top: 4px; }
+.att-finish-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+@media (max-width: 900px) {
+  .att-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .att-facts { grid-column: 1 / -1; }
+  .att-who { grid-row: 1; }
+  .att-state { grid-row: 1; justify-items: end; text-align: right; }
+  .att-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  .att-actions .btn { min-width: 108px; }
+}
+@media (max-width: 760px) { .att-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .organizer-code { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; } }
+
 .projector-close { position: absolute; top: 24px; right: 24px; color: #f6f7f4; border-color: rgba(246, 247, 244, 0.5); }
 
 /* ========== Duyurular ========== */
@@ -327,8 +414,7 @@
 .ann-more { display: grid; justify-items: center; gap: 10px; margin-top: 14px; }
 .ann-more-btn { min-width: 220px; }
 .ann-quiet { font-size: 14px; color: var(--ink-2); }
-.ann-credit { font-size: 13px; color: var(--ink-2); text-align: center; max-width: 60ch; }
-@media (min-width: 961px) { .ann-credit { display: none; } }
+
 @media (max-width: 640px) {
   .ann-card-link { padding: 14px 14px; border-radius: 12px; }
   .ann-card-title { font-size: 1.02rem; }
@@ -354,11 +440,7 @@
 .follow-details[open] > summary::after { transform: rotate(45deg); }
 .follow-details[open] > summary { margin-bottom: 12px; }
 .follow-n { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--ink-2); }
-.src-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.src-list li { display: grid; gap: 4px; justify-items: start; }
-.src-warn { font-size: 13px; font-weight: 700; color: var(--danger); }
 @media (max-width: 960px) {
-  .ann-sources { display: none !important; }
   .ann-aside > div { padding: 12px 16px; }
 }
 
@@ -563,10 +645,9 @@
 .my-ev { width: 100%; display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border: 0; border-top: 1px solid var(--rule); background: none; text-align: left; }
 .my-ev b { display: block; }
 .my-ev-when { font-size: 14px; color: var(--ink-2); }
-.school-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 12px; border-radius: 10px; background: var(--paper-2); font-size: 14px; color: var(--ink-2); }
-.school-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
-.school-badge::before { content: '✓'; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 10px; }
-.input[readonly], .select:disabled { background: var(--paper-2); color: var(--ink-2); cursor: not-allowed; }
+.profile-facts { margin: 0; }
+.profile-facts dt { font-weight: 700; font-size: 14px; }
+.profile-facts dd { margin: 0; display: flex; align-items: center; overflow-wrap: anywhere; background: var(--paper-2); }
 .profile-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .rules-block { display: grid; gap: 16px; padding-top: 28px; border-top: 1.5px solid var(--ink); }
 .rule-defs { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 32px; }
@@ -751,43 +832,26 @@ a.note-file:hover { box-shadow: inset 0 0 0 1.5px var(--green); }
 .note-file .photo-remove { position: static; }
 
 /* ---------- Giriş ve kayıt ---------- */
-.login-tabs { margin-top: 4px; }
-.login-tabs .seg-btn { flex: 1; }
 .login-pane { display: grid; gap: 18px; }
 .login-form { display: grid; gap: 14px; }
 .login-form .check { align-items: flex-start; font-size: 14px; line-height: 1.45; }
 .login-form .check input { flex: none; margin-top: 2px; }
-.register-steps { padding: 12px 14px; border-radius: 10px; background: var(--paper-2); font-size: 14px; }
-.register-steps ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
 
 /* ---------- Kayıt onayı bekleyen öğrenci ---------- */
-.approval-banner { margin-bottom: 20px; padding: 16px 18px; border-radius: 14px; border: 1.5px dashed var(--ink); background: var(--paper-2); display: grid; gap: 8px; }
-.approval-kicker { font-weight: 800; font-size: 1.05rem; }
-.approval-now { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
 
 /* ---------- Yönetim (yetkili) ---------- */
-.admin-stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 28px; }
-.admin-stat { padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--rule-strong); background: var(--paper); }
-.admin-stat dt { font-size: 13px; color: var(--ink-2); }
-.admin-stat dd { margin: 2px 0 0; font-size: 1.6rem; font-weight: 800; }
-.admin-stat.is-hot { border-color: var(--ink); background: var(--paper-2); }
-@media (max-width: 620px) { .admin-stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .admin-list { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 10px; }
 .admin-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: start; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--rule-strong); background: var(--paper); }
-.admin-item > .admin-reject, .admin-item > .admin-roles { grid-column: 1 / -1; }
+.admin-item > .admin-roles { grid-column: 1 / -1; }
 @media (max-width: 620px) { .admin-item { grid-template-columns: 1fr; } }
 .admin-who { display: grid; gap: 2px; min-width: 0; }
 .admin-name { font-weight: 700; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .admin-meta { font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
 .admin-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
-.admin-status { font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1.5px solid var(--rule-strong); }
-.admin-status[data-status='pending'] { border-style: dashed; border-color: var(--ink); }
-.admin-status[data-status='rejected'] { color: var(--danger); border-color: currentColor; }
-.admin-reject, .admin-roles { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--rule); }
-.admin-reject[hidden], .admin-roles[hidden] { display: none; }
+.admin-roles[hidden] { display: none; }
+.admin-roles { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--rule); }
 .admin-role-boxes { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.admin-search { margin-bottom: 12px; max-width: 480px; }
-.admin-users-title { margin-top: 8px; }
+.admin-search { margin: 14px 0 12px; max-width: 480px; }
 
 /* ---------- KVKK aydınlatma metni ---------- */
 .kvkk-view { max-width: 78ch; padding-bottom: 64px; }

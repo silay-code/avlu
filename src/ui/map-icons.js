@@ -60,7 +60,7 @@ export function icon(name) {
   return el.cloneNode(true);
 }
 /** Kampüs noktası türü → simge (shared/kampus.js POINT_TYPES). */
-export const POINT_ICON = { kapi: 'gate', guvenlik: 'shield', acil: 'cross' };
+export const POINT_ICON = { kapi: 'gate', guvenlik: 'shield', acil: 'cross', kafe: 'cup' };
 export const pointIcon = (type) => icon(POINT_ICON[type] || 'dot');
 export const placeIcon = (kind) => icon(PLACE_ICON[kind] || 'dot');
 export const buildingIcon = (kind) => icon(BUILDING_ICON[kind] || 'building');

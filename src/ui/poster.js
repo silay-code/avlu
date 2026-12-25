@@ -203,10 +203,12 @@ export function posterLayers(ev, w = 600) {
   const h = Math.round(w / POSTER_ASPECT);
   const a = document.createElement('canvas'); a.width = w; a.height = h;
   const b = document.createElement('canvas'); b.width = w; b.height = h;
-  shapeLayer(a.getContext('2d'), w, h, ev.art || {}, seedOf(ev.id));
-  textLayer(b.getContext('2d'), w, h, ev);
+  // Pikseller hemen geri okunacağı için tuval bellekte tutulur (ekran kartından okumak yavaş).
+  const read = { willReadFrequently: true };
+  shapeLayer(a.getContext('2d', read), w, h, ev.art || {}, seedOf(ev.id));
+  textLayer(b.getContext('2d', read), w, h, ev);
   const out = document.createElement('canvas'); out.width = w; out.height = h;
-  const octx = out.getContext('2d');
+  const octx = out.getContext('2d', read);
   const da = a.getContext('2d').getImageData(0, 0, w, h).data;
   const db = b.getContext('2d').getImageData(0, 0, w, h).data;
   const img = octx.createImageData(w, h);

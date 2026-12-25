@@ -77,11 +77,12 @@ export function centroid(poly) {
   return [+(y / (3 * a)).toFixed(6), +(x / (3 * a)).toFixed(6)];
 }
 
-/** Kampüs noktaları (bina olmayan yerler): giriş kapıları, güvenlik, acil girişi. */
+/** Kampüs noktaları (bina olmayan yerler): giriş kapıları, güvenlik, acil girişi, bahçedeki kafe. */
 export const POINT_TYPES = {
   kapi: { label: 'Giriş kapısı', ink: 'orange' },
   guvenlik: { label: 'Güvenlik', ink: 'blue' },
   acil: { label: 'Acil servis girişi', ink: 'pink' },
+  kafe: { label: 'Kafe', ink: 'orange' },
 };
 const isPt = (a) => Array.isArray(a) && a.length === 2 && a.every(Number.isFinite) && Math.abs(a[0]) <= 90 && Math.abs(a[1]) <= 180;
 
@@ -153,6 +154,8 @@ export function mergeCampus(geo, info = {}) {
     // bölümünden yerleşkesini bulmak için. { "Birim adı": ["Program", ...] }
     programs: Object.entries(info.programlar && typeof info.programlar === 'object' ? info.programlar : {})
       .map(([unit, list]) => ({ unit: str(unit, 120), items: strList(list, 120, 60) })).filter((x) => x.unit && x.items.length).slice(0, 30),
+    // Yıkılmış ama OpenStreetMap'te hâlâ kayıtlı binaların tabanları: harita altlığında çizilmez.
+    removed: Array.isArray(geo.removed?.polys) ? geo.removed.polys.filter((p) => Array.isArray(p) && p.length > 2 && p.every(isPt)) : [],
     paths: geo.paths || [],
     areas: geo.areas || [],
     missing,

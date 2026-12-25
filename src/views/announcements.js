@@ -64,7 +64,6 @@ export async function mount(root, params = {}) {
   const list = h('div.ann-feed', { 'aria-live': 'polite', 'aria-busy': 'true' }, h('p.fine', 'Duyurular yükleniyor…'));
   const more = h('div.ann-more');
   const followBox = h('div.follow-box');
-  const sourceBox = h('div.ann-sources');
 
   el.append(
     h('div.wrap', sectionHead({ domain: 'duyuru', title: 'Duyurular', lead: 'Okulun sitesindeki ve kampüs birimlerinin duyuruları tek yerde. Ara, süz, takip ettiğin kategorileri işaretle.', aside: publishSlot })),
@@ -76,7 +75,7 @@ export async function mount(root, params = {}) {
           h('div.ann-cats-wrap', catBar)),
         pinned,
         h('section.ann-feed-wrap', { 'aria-labelledby': 'ann-feed-h' }, listHead, list, more)),
-      h('aside.ann-aside', { 'aria-label': 'Takip ve kaynaklar' }, followBox, sourceBox)),
+      h('aside.ann-aside', { 'aria-label': 'Takip' }, followBox)),
   );
 
   /* ---------- veri ---------- */
@@ -90,7 +89,7 @@ export async function mount(root, params = {}) {
     if (s.status === 'fulfilled') school = s.value; // okulun sitesi yoksa bölüm sessizce kapanır
     loaded = true;
     list.setAttribute('aria-busy', 'false');
-    renderFilters(); renderPinned(); renderList(); renderFollow(); renderSources();
+    renderFilters(); renderPinned(); renderList(); renderFollow();
   }
 
   /* ---------- süzgeç ---------- */
@@ -183,9 +182,7 @@ export async function mount(root, params = {}) {
     fill(more,
       items.length > f.limit ? h('button.btn.btn-quiet.ann-more-btn', { type: 'button', onClick: () => { f.limit += PAGE; renderList(); } }, `Daha fazla göster (${items.length - f.limit})`) : null,
       quiet.length ? h('p.ann-quiet', `${quiet.length} personel ilanı gizlendi.`, ' ',
-        h('button.linkish', { type: 'button', onClick: () => { f.quiet = true; renderList(); } }, 'Göster')) : null,
-      // Telefonda yan sütun (kaynaklar) gizli; kaynak bilgisi listenin altında.
-      school.available ? h('p.ann-credit', `PAÜ sitesi etiketli duyurular pau.edu.tr'den alınır${school.source?.fetchedAt ? ` (son alım ${dateShort(school.source.fetchedAt)} ${time(school.source.fetchedAt)})` : ''}; bağlayıcı olan okulun sayfasıdır.`) : null);
+        h('button.linkish', { type: 'button', onClick: () => { f.quiet = true; renderList(); } }, 'Göster')) : null);
   }
 
   function resetFilters() {
@@ -234,9 +231,9 @@ export async function mount(root, params = {}) {
     const shareBtn = h('button.btn.btn-quiet', { type: 'button', onClick: () => share(a) }, 'Paylaş');
     if (a.kind === 'avlu') {
       fill(body, h('p.ann-sheet-text', a.body));
-      body.append(h('p.ann-sheet-fine',
+      if (a.until || a.editedAt) body.append(h('p.ann-sheet-fine',
         a.until ? `${a.expired ? 'Geçerliliği doldu' : 'Geçerli'}: ${dateShort(a.until)}. ` : '',
-        `Kaynak: ${a.source}, Avlu'da yayımlandı.`, a.editedAt ? ` Güncellendi ${ago(a.editedAt)}.` : ''));
+        a.editedAt ? `Güncellendi ${ago(a.editedAt)}.` : ''));
       fill(actions, shareBtn, a.canManage ? h('div.owner-tools',
         h('button.btn.btn-quiet', { type: 'button', onClick: () => openEditor(a) }, 'Düzenle'),
         confirmAction({ label: 'Kaldır', question: 'Duyuru listeden kalkar. Bu geri alınamaz.', confirmLabel: 'Evet, kaldır',
@@ -259,8 +256,7 @@ export async function mount(root, params = {}) {
           h('h3.label', 'Bağlantılar ve dosyalar'),
           h('ul', d.links.map((l) => h('li', h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer', class: l.file ? 'ann-file' : 'text-link' },
             l.file ? h('span.ann-file-type', l.file.toUpperCase()) : null, h('span', l.text)))))) : null,
-        h('p.ann-sheet-fine', `Kaynak: ${d.source?.name || 'okulun sitesi'}. Metin okulun sayfasından aktarıldı, biçimi sadeleştirildi; bağlayıcı olan okulun sayfasıdır.`,
-          d.updatedAt ? ` Okulun sayfasında güncellendi: ${dateShort(d.updatedAt)}.` : ''));
+        d.updatedAt ? h('p.ann-sheet-fine', `Okulun sayfasında güncellendi: ${dateShort(d.updatedAt)}.`) : null);
     }).catch((e) => { if (openId === a.id) fill(body, h('p.ann-sheet-note', e.message || 'Duyuru alınamadı. Okulun sayfasından okuyabilirsin.')); });
   }
 
@@ -285,7 +281,7 @@ export async function mount(root, params = {}) {
     } catch (e) { if (e?.name !== 'AbortError') toast('Bağlantı kopyalanamadı: ' + url); }
   }
 
-  /* ---------- yan sütun: takip ve kaynaklar ---------- */
+  /* ---------- yan sütun: takip ---------- */
   function renderFollow() {
     if (!session.me) {
       fill(followBox, h('h2.aside-title', 'Takip et'),
@@ -316,20 +312,6 @@ export async function mount(root, params = {}) {
     // Telefonda takip ayarları açılır kutuda durur; listeyi aşağı itmez.
     fill(followBox, h('details.follow-details', { open: matchMedia('(min-width: 961px)').matches },
       h('summary', h('span', 'Takip ayarları'), h('span.follow-n', session.me.follows.length ? `${session.me.follows.length} kategori` : 'kapalı')), form));
-  }
-
-  function renderSources() {
-    const st = school.source;
-    fill(sourceBox, h('h2.aside-title', 'Kaynaklar'),
-      h('ul.src-list',
-        h('li', h('span.ann-src', { dataset: { kind: 'avlu' } }, 'Kampüs birimleri'),
-          h('span.fine', 'Öğrenci İşleri, Öğrenci Konseyi gibi birimler Avlu\'da yayımlar.')),
-        school.available ? h('li', h('span.ann-src', { dataset: { kind: 'okul' } }, 'PAÜ sitesi'),
-          h('span.fine', 'Okulun sitesindeki duyurular ',
-            h('a.text-link', { href: st.url, target: '_blank', rel: 'noopener noreferrer' }, 'pau.edu.tr'),
-            st.snapshot ? ' adresinden alınmış bir kopyadan gösteriliyor' : ' adresinden saatte bir alınıyor',
-            st.fetchedAt ? ` (son alım ${dateShort(st.fetchedAt)} ${time(st.fetchedAt)}).` : '.'),
-          st.error ? h('span.src-warn', `Son denemede siteye ulaşılamadı; son kopya gösteriliyor.`) : null) : null));
   }
 
   /* Duyuru yayımlama ve düzenleme formu (yayıncı rolü). */

@@ -4,6 +4,8 @@ import { session, can } from '../lib/session.js';
 import { dayLabel, time, ago } from '../lib/format.js';
 import { sheet, toast, lockPanel, link } from '../ui/components.js';
 import { posterComposite } from '../ui/poster.js';
+import { placePicker } from '../ui/place-picker.js';
+import { RADIUS_DEFAULT, SMALL_MAX } from '../../shared/checkin.js';
 import { openLogin } from '../ui/login.js';
 
 /*
@@ -53,6 +55,22 @@ export function openPropose({ onDone } = {}) {
   const from = h('input.input', { id: id('from'), type: 'time', required: true, value: '18:00' });
   const to = h('input.input', { id: id('to'), type: 'time', required: true, value: '20:00' });
   const capacity = h('input.input', { id: id('cap'), type: 'number', min: '2', max: '2000', inputmode: 'numeric', placeholder: 'Sınırsız' });
+  // Beklenen kişi sayısı yoklama yöntemini belirler.
+  const SIZE_HINT = {
+    kucuk: 'Yoklama: öğrenciler kişisel QR kodunu gösterir, sen telefonunla okutursun.',
+    buyuk: 'Yoklama: giriş ve çıkış kodunu ekrana yansıtırsın, öğrenciler kendileri okutur.',
+  };
+  const sizeHint = h('p.hint', { id: id('size-hint') }, 'Yoklamanın nasıl alınacağını belirler.');
+  const sizeField = h('fieldset.propose-size', { 'aria-describedby': id('size-hint') }, h('legend.label', 'Beklenen kişi sayısı'),
+    Object.entries(session.rules.catalog.EVENT_SIZES).map(([v, l]) => h('label.check', h('input', {
+      type: 'radio', name: 'size', value: v, required: true,
+      onChange: () => { sizeHint.textContent = SIZE_HINT[v]; capacity.max = v === 'kucuk' ? String(SMALL_MAX) : '2000'; capacity.placeholder = v === 'kucuk' ? String(SMALL_MAX) : 'Sınırsız'; radiusField.hidden = v === 'kucuk' || !picker.value(); },
+    }), h('span', l))), sizeHint);
+  const radius = h('select.select', { id: id('radius') }, session.rules.catalog.EVENT_RADII.map((m) => h('option', { value: m, selected: m === RADIUS_DEFAULT }, `${m} m`)));
+  const radiusField = h('div.field', { hidden: true }, h('label', { for: id('radius') }, 'Etkinlik alanının yarıçapı'),
+    h('p.hint', 'Konumunu paylaşan öğrenci bu alanın içindeyse yoklaması otomatik onaylanır.'), radius);
+  const sizeOf = () => sizeField.querySelector('input:checked')?.value;
+  const picker = placePicker({ onChange: (at) => { radiusField.hidden = !at || sizeOf() === 'kucuk'; } });
   const summary = h('textarea.textarea', { id: id('sum'), required: true, minlength: '20', maxlength: '600', rows: '4', placeholder: 'Ne yapılacak, kimler gelebilir, yanına ne almalı?' });
   const ink = h('select.select', { id: id('ink') }, INKS.map(([v, l]) => h('option', { value: v }, l)));
   const shape = h('select.select', { id: id('shape') }, SHAPES.map(([v, l]) => h('option', { value: v }, l)));
@@ -88,7 +106,8 @@ export function openPropose({ onDone } = {}) {
       try {
         await api.post('/api/event-proposals', {
           title: title.value, category: category.value, org: org.value, place: place.value, summary: summary.value,
-          ...tm, capacity: capacity.value ? Number(capacity.value) : null,
+          ...tm, capacity: capacity.value ? Number(capacity.value) : null, size: sizeOf(),
+          loc: picker.value() ? { at: picker.value() } : null, radius: Number(radius.value),
           art: { ink: ink.value, shape: shape.value, word: word.value },
         });
         toast('Önerin moderatörlere iletildi. Yayımlanınca takvimde görünür.');
@@ -101,19 +120,21 @@ export function openPropose({ onDone } = {}) {
     h('div.form-row',
       h('div.field', h('label', { for: id('cat') }, 'Kategori'), category),
       h('div.field', h('label', { for: id('org') }, 'Düzenleyen'), org)),
-    h('div.field', h('label', { for: id('place') }, 'Nerede?'), h('p.hint', 'Kampüsteki bir bina ya da yer adı yazarsan etkinlik haritada da görünür.'), place),
+    h('div.field', h('label', { for: id('place') }, 'Nerede?'), h('p.hint', 'Kampüsteki bir bina ya da yer adı yazarsan etkinlik haritada da görünür. İstersen yeri haritadan da seçebilirsin.'), place, picker.el),
+    radiusField,
     h('div.form-row.propose-times',
       h('div.field', h('label', { for: id('date') }, 'Tarih'), date),
       h('div.field', h('label', { for: id('from') }, 'Başlangıç'), from),
       h('div.field', h('label', { for: id('to') }, 'Bitiş'), to)),
-    h('div.field', h('label', { for: id('cap') }, 'Kontenjan'), h('p.hint', 'İsteğe bağlı. Boş bırakırsan sınırsız.'), capacity),
+    sizeField,
+    h('div.field', h('label', { for: id('cap') }, 'Kontenjan'), h('p.hint', 'İsteğe bağlı.'), capacity),
     h('div.field', h('label', { for: id('sum') }, 'Açıklama'), h('p.hint', 'Bağlantı paylaşılamaz. En az 20, en fazla 600 karakter.'), summary),
     h('fieldset.propose-art', h('legend.label', 'Afiş'),
       h('div.form-row',
         h('div.field', h('label', { for: id('ink') }, 'Mürekkep'), ink),
         h('div.field', h('label', { for: id('shape') }, 'Desen'), shape),
         h('div.field', h('label', { for: id('word') }, 'Kelime'), word))),
-    h('p.fine', 'Öneriler moderatör kontrolünden sonra takvime girer; en fazla 3 önerin aynı anda bekleyebilir. Yayımlanınca yoklama kodunu sen görürsün. Kendi etkinliğinden yoklama puanı alamazsın; kurallara aykırı bulunan etkinlik kaldırılır ve o etkinlikten kazanılan puanlar geri alınır.'),
+    h('p.fine', 'Öneriler moderatör kontrolünden sonra takvime girer; en fazla 3 önerin aynı anda bekleyebilir. Yayımlanınca yoklamayı sen alırsın ve sonuçları sen kesinleştirirsin. Kendi etkinliğinden puan alamazsın; kurallara aykırı bulunan etkinlik kaldırılır ve o etkinlikten kazanılan puanlar geri alınır.'),
     err, send);
 
   fill(s.body, h('div.propose-layout', form, h('aside.propose-side', h('p.label', 'Takvimde böyle görünecek'), preview)), myProposals());

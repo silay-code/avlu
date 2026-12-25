@@ -139,7 +139,7 @@ export async function mount(root) {
   /* ---------- Öğrenci etkinliği önerileri ---------- */
   function renderEvents(list) {
     if (!list.length) { fill(eventsEl, emptyState('Bekleyen etkinlik önerisi yok.')); return; }
-    fill(eventsEl, h('p.fine', 'Yayımlanan etkinlik takvime girer ve yoklama kodunu öneren öğrenci görür. Yer, saat ve açıklamanın gerçekçi olduğuna bak; sahte etkinlikle puan dağıtılabilir.'),
+    fill(eventsEl, h('p.fine', 'Yayımlanan etkinlik takvime girer ve yoklamayı öneren öğrenci alır. Yer, saat ve açıklamanın gerçekçi olduğuna bak; sahte etkinlikle puan dağıtılabilir.'),
       h('ol.mod-list', list.map((p) => {
         const note = h('textarea.textarea', { rows: '2', maxlength: '200', placeholder: 'Ret nedeni (öneren öğrenci görür). Ör. Saat ve yer belirsiz.' });
         const err = h('p.form-error', { role: 'alert' });
@@ -147,10 +147,11 @@ export async function mount(root) {
           h('p.mod-kind', h('span', `Etkinlik önerisi · ${p.category}`), h('span', `${p.by.name}, ${ago(p.createdAt)}`)),
           h('p.mod-title', p.title),
           h('p.fine', `${dayLabel(p.startsAt)} ${time(p.startsAt)}–${time(p.endsAt)} · ${p.place} · ${p.org}${p.capacity ? ` · ${p.capacity} kişi` : ''}`),
+          p.size ? h('p.fine', `Beklenen: ${session.rules.catalog.EVENT_SIZES[p.size]}${p.checkRadius ? ` · Konum kontrolü: ${p.checkRadius} m` : ''}`) : null,
           h('p.mod-text', p.summary),
           h('p.fine', p.loc ? `Haritada: ${p.loc.name}` : 'Yer haritadaki bir binayla eşleşmedi; etkinlikte "haritada göster" olmaz.'),
           p.isMine ? h('p.fine', 'Bu öneri senin; başka bir moderatör karar vermeli.') : h('div.offer-actions',
-            confirmAction({ label: 'Yayımla', question: 'Etkinlik takvime girer; yoklama kodunu öneren öğrenci görür.', confirmLabel: 'Evet, yayımla',
+            confirmAction({ label: 'Yayımla', question: 'Etkinlik takvime girer; yoklamayı öneren öğrenci alır.', confirmLabel: 'Evet, yayımla',
               onConfirm: () => decideCivar(`/api/mod/event-proposals/${p.id}`, { action: 'publish' }, 'Etkinlik takvimde.') }),
             h('details.mod-reject', h('summary', 'Yayımlama'), note, err,
               h('button.btn.btn-danger', { type: 'button', onClick: async () => { err.textContent = ''; const r = await decideCivar(`/api/mod/event-proposals/${p.id}`, { action: 'reject', note: note.value }, 'Öneri yayımlanmadı; öğrenciye nedeni gösterilecek.'); if (r?.error) err.textContent = r.error; } }, 'Reddet'))));
@@ -182,7 +183,7 @@ export async function mount(root) {
         h('p.fine', [sg.address && `Adres tarifi: ${sg.address}`, sg.hoursText && `Saatler: ${sg.hoursText}`].filter(Boolean).join(' · ') || 'Adres ve saat bilgisi yok.'),
         box,
         sg.isMine ? h('p.fine', 'Bu öneri senin; başka bir moderatör karar vermeli.') : h('div.offer-actions',
-          confirmAction({ label: 'Yayımla', question: 'Mekân haritada "öğrenci önerisi" olarak görünür, öneren öğrenci 10 puan kazanır.', confirmLabel: 'Evet, yayımla',
+          confirmAction({ label: 'Yayımla', question: 'Mekân haritada görünür, öneren öğrenci 10 puan kazanır.', confirmLabel: 'Evet, yayımla',
             onConfirm: () => decideCivar(`/api/mod/suggestions/${sg.id}`, { action: 'publish' }, 'Öneri yayımlandı.') }),
           h('details.mod-reject', h('summary', 'Yayımlama'), note, err,
             h('button.btn.btn-danger', { type: 'button', onClick: async () => { err.textContent = ''; const r = await decideCivar(`/api/mod/suggestions/${sg.id}`, { action: 'reject', note: note.value }, 'Öneri yayımlanmadı; öğrenciye nedeni gösterilecek.'); if (r?.error) err.textContent = r.error; } }, 'Reddet'))));
@@ -204,8 +205,8 @@ export async function mount(root) {
             confirmAction({ label: 'Geçersiz say', question: 'Kart değişmez; bildirim kapanır.', confirmLabel: 'Evet, kapat', onConfirm: () => decideCivar(`/api/mod/fixes/${f.id}`, { action: 'dismiss' }, 'Bildirim kapatıldı.') }))));
     });
     fill(civarEl,
-      h('p.fine', 'Öğrencilerin önerdiği yeni yerler ve yanlış bilgi bildirimleri. Yayımlanan öneriler haritada "öğrenci önerisi" etiketiyle görünür.'),
-      sug.length || fixes.length ? h('ol.mod-list', sug, fixes) : emptyState('Bekleyen öneri ya da bildirim yok.'));
+      h('p.fine', 'Yanlış bilgi bildirimleri. Öğrencilerin eklediği yerler onay beklemez; şikâyet edilirse şikâyetler arasında görünür.'),
+      sug.length || fixes.length ? h('ol.mod-list', sug, fixes) : emptyState('Bekleyen bildirim yok.'));
   }
 
   async function decideCivar(url, body, okText) {

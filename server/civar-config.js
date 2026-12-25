@@ -106,7 +106,7 @@ export function loadCivar(env = process.env) {
       dataKind: 'real',
       city: f.city || null,
       dataNote: [f.note, transit.source?.note].filter(Boolean).join(' ') || null,
-      basemap: basemapOf(tilesUrl, attribution, f.tiles, env),
+      basemap: { ...basemapOf(tilesUrl, attribution, f.tiles, env), hide: (yerleskeler || []).flatMap((y) => y.campus.removed) },
       reference: { name: name || 'Kampüs', at },
       outline,
       realtime: provider ? provider.id : null,
