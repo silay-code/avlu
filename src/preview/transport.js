@@ -8,6 +8,8 @@ import { ApiErr } from '../lib/api.js';
 import { staticSchool } from '../../server/core/school-static.js';
 import pauSnapshot from '../../kampusler/denizli/pau-duyuru.json';
 import citySnapshot from '../../kampusler/denizli/sehir-etkinlik.json';
+import real from './kampus-verisi.js';
+import { realCivar, useRealPlaces } from './civar.js';
 
 /*
  * SUNUCUSUZ ÖNİZLEME. Sunucunun rota tablosunu ve alan mantığını tarayıcıda çalıştırır.
@@ -15,9 +17,12 @@ import citySnapshot from '../../kampusler/denizli/sehir-etkinlik.json';
  * güvenlik sağlamaz; gerçek kullanımda aynı kurallar Node sunucusunda uygulanır.
  */
 export function createPreviewTransport() {
-  const store = new MemoryStore(() => seed(Date.now(), sha256));
+  const store = new MemoryStore(() => {
+    const data = seed(Date.now(), sha256);
+    return real ? useRealPlaces(data, structuredClone(real.places)) : data;
+  });
   // Okulun duyuruları: tarayıcı okulun sitesine istek atamaz; projeyle gelen anlık kopya gösterilir.
-  const svc = createService(store, { sha256, school: staticSchool(pauSnapshot), city: { list: async () => citySnapshot } });
+  const svc = createService(store, { sha256, civar: realCivar(real), school: staticSchool(pauSnapshot), city: { list: async () => citySnapshot } });
   let actor = null;
   try { actor = sessionStorage.getItem('avlu-preview-user'); } catch {}
 

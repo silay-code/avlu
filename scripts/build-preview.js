@@ -3,12 +3,14 @@
 import { build } from 'vite';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { previewCivarPlugin } from './preview-civar.js';
 
 const out = 'dist-preview';
 process.env.VITE_PREVIEW = '1';
 await build({
   configFile: false,
   logLevel: 'warn',
+  plugins: [previewCivarPlugin()],
   define: { 'import.meta.env.VITE_PREVIEW': JSON.stringify('1') },
   build: {
     outDir: out, emptyOutDir: true, target: 'es2022', assetsInlineLimit: 0, cssCodeSplit: false,
