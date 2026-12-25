@@ -14,7 +14,7 @@ await build({
   define: { 'import.meta.env.VITE_PREVIEW': JSON.stringify('1') },
   build: {
     outDir: out, emptyOutDir: true, target: 'es2022', assetsInlineLimit: 0, cssCodeSplit: false,
-    rollupOptions: { external: ['three'], output: { inlineDynamicImports: true, format: 'es' } },
+    rollupOptions: { output: { inlineDynamicImports: true, format: 'es' } },
   },
 });
 
@@ -24,12 +24,12 @@ const js = readFileSync(join(assets, files.find((f) => f.endsWith('.js'))), 'utf
 let css = readFileSync(join(assets, files.find((f) => f.endsWith('.css'))), 'utf8');
 css = css.replace(/@font-face\{[^}]*\}/g, ''); // yazı tipleri önizlemede Google Fonts'tan gelir
 
-const html = `<meta charset="utf-8">
+const html = `<!doctype html>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avlu</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>${css}</style>
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" } }</script>
 <a class="skip" href="#view">İçeriğe geç</a>
 <div id="app"></div>
 <p id="live" class="sr-only" aria-live="polite"></p>

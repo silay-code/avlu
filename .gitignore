@@ -6,4 +6,3 @@ data
 *.db-*
 .env
 .env.*
-.claude
